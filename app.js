@@ -1,0 +1,394 @@
+(() => {
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const el = (id) => document.getElementById(id);
+
+  function svgEl(tag, attrs = {}) {
+    const n = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+    return n;
+  }
+
+  // Smooth cubic Bezier path through points
+  function smoothPath(points) {
+    if (points.length < 2) return '';
+    let d = `M${points[0][0].toFixed(1)},${points[0][1].toFixed(1)}`;
+    for (let i = 0; i < points.length - 1; i++) {
+      const p0 = points[i === 0 ? i : i - 1];
+      const p1 = points[i];
+      const p2 = points[i + 1];
+      const p3 = points[i + 2 < points.length ? i + 2 : i + 1];
+      const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += ` C${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+    }
+    return d;
+  }
+
+  // 1. 4 Distinct Website Themes (Стекло, Графит, Лето, Светло-серый Асфальт)
+  document.querySelectorAll('.th-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.documentElement.dataset.ltheme = btn.dataset.lt;
+      document.querySelectorAll('.th-pill').forEach((b) => b.classList.toggle('active', b === btn));
+    });
+  });
+
+
+
+  // 3. Scroll Reveal Observer
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.reveal').forEach((node) => io.observe(node));
+
+  // 4. Hero Panorama Interactive Desktop Demo + Draggable Widget
+  const SIMS = {
+    normal: { val: '6.2', arrow: '→', meta: 'Δ +0.1 · 1 мин назад · стабильно', color: '#0F9D78', stale: false, path: 'M3,21 C24,20 44,17 66,18 C84,19 98,15 113,15', notif: null },
+    rising: { val: '8.8', arrow: '↗', meta: 'Δ +0.5 · 1 мин назад · повышение', color: '#D97706', stale: false, path: 'M3,27 C28,25 52,20 76,14 C94,10 104,7 113,6', notif: null },
+    low: {
+      val: '3.5',
+      arrow: '↘',
+      meta: 'Δ -0.4 · 1 мин назад · ниже цели',
+      color: '#DC2626',
+      stale: false,
+      path: 'M3,10 C28,12 52,18 76,23 C92,26 104,28 113,30',
+      notif: { title: 'Низкий сахар: 3.5 ммоль/л ↘', msg: 'Уровень ниже цели (3.9) — проверьте самочувствие и сверьтесь с датчиком.' }
+    },
+    stale: {
+      val: '6.0',
+      arrow: '?',
+      meta: '22 мин назад · данные устарели',
+      color: '#64748B',
+      stale: true,
+      path: 'M3,17 C36,17 74,17 113,17',
+      notif: { title: 'GlucoSta: нет свежих данных', msg: 'Последнее измерение было 22 мин назад. Проверьте связь телефона с датчиком.' }
+    }
+  };
+
+  function applyPanoramaSim(id) {
+    const s = SIMS[id] || SIMS.normal;
+    el('pan-badge').textContent = s.stale ? '6.0?' : s.val;
+    el('pan-badge').style.background = s.color;
+    el('pan-dot').style.background = s.color;
+    el('pan-val').textContent = s.val;
+    el('pan-arrow').textContent = s.arrow;
+    el('pan-meta').textContent = s.meta;
+    el('pan-path').setAttribute('d', s.path);
+    el('pan-path').setAttribute('stroke', s.color);
+    el('pan-widget').classList.toggle('stale', s.stale);
+
+    const notif = el('pan-notif');
+    if (s.notif) {
+      el('pan-notif-title').textContent = s.notif.title;
+      el('pan-notif-msg').textContent = s.notif.msg;
+      notif.classList.remove('hidden');
+    } else {
+      notif.classList.add('hidden');
+    }
+  }
+
+  document.querySelectorAll('.pf-btns .chip-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pf-btns .chip-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      applyPanoramaSim(btn.dataset.sim);
+    });
+  });
+  el('pan-notif-close').addEventListener('click', () => el('pan-notif').classList.add('hidden'));
+
+  // Drag inside Panorama
+  const pw = el('pan-widget');
+  const pc = el('pan-canvas');
+  let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
+  pw.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    sx = e.clientX;
+    sy = e.clientY;
+    const r = pw.getBoundingClientRect();
+    const cr = pc.getBoundingClientRect();
+    ol = r.left - cr.left;
+    ot = r.top - cr.top;
+    try { pw.setPointerCapture(e.pointerId); } catch {}
+  });
+  pw.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const cr = pc.getBoundingClientRect();
+    const nx = Math.max(10, Math.min(cr.width - pw.offsetWidth - 10, ol + (e.clientX - sx)));
+    const ny = Math.max(10, Math.min(cr.height - pw.offsetHeight - 10, ot + (e.clientY - sy)));
+    pw.style.left = `${Math.round(nx)}px`;
+    pw.style.top = `${Math.round(ny)}px`;
+    pw.style.right = 'auto';
+    pw.style.bottom = 'auto';
+  });
+  pw.addEventListener('pointerup', () => { dragging = false; });
+
+  // 5. Widget Lab
+  let wlForm = 'medium';
+  let wlStyle = 'glass';
+  function updateWidgetLab() {
+    const isRing = wlForm === 'ring';
+    el('wl-widget').className = `wl form-${wlForm} style-${wlStyle}`;
+    el('wl-ring-note')?.classList.toggle('hidden', !isRing);
+    ['wl-t-chart', 'wl-t-delta', 'wl-t-fc', 'wl-t-can'].forEach((id) => {
+      const inp = el(id);
+      if (!inp) return;
+      inp.disabled = isRing;
+      inp.closest('.tog-pill')?.classList.toggle('disabled', isRing);
+    });
+    el('wl-spark').classList.toggle('hidden', !el('wl-t-chart').checked);
+    el('wl-delta').classList.toggle('hidden', !el('wl-t-delta').checked);
+    el('wl-fc').classList.toggle('hidden', !el('wl-t-fc').checked);
+    el('wl-can').classList.toggle('hidden', !el('wl-t-can').checked);
+    syncCornerDemo();
+  }
+  el('wl-forms').querySelectorAll('.chip-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      wlForm = b.dataset.form;
+      el('wl-forms').querySelectorAll('.chip-btn').forEach((x) => x.classList.toggle('active', x === b));
+      updateWidgetLab();
+    });
+  });
+  el('wl-styles').querySelectorAll('.chip-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      wlStyle = b.dataset.style;
+      el('wl-styles').querySelectorAll('.chip-btn').forEach((x) => x.classList.toggle('active', x === b));
+      updateWidgetLab();
+    });
+  });
+  ['wl-t-chart', 'wl-t-delta', 'wl-t-fc', 'wl-t-can'].forEach((id) => el(id).addEventListener('change', updateWidgetLab));
+
+  // 6. Clean Smooth Statistics Comparison Chart (Replaces ugly "3.3 (гипо!)" chart!)
+  const smoothSeries = [6.3, 6.1, 5.6, 5.0, 4.9, 5.4, 5.9, 6.2, 6.4, 6.1];
+  const detailSeries = [6.3, 6.0, 4.7, 3.3, 3.8, 5.2, 6.0, 6.3, 6.4, 6.1];
+  const timeLabels = ['13:00', '13:20', '13:45', '14:15', '14:30', '14:50', '15:15', '15:40', '16:00', '16:30'];
+
+  function renderStatsChart(mode) {
+    const svg = el('st-svg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    const W = 860, H = 210, pL = 46, pR = 24, pT = 28, pB = 30;
+    const pW = W - pL - pR, pH = H - pT - pB;
+    const arr = mode === 'detail' ? detailSeries : smoothSeries;
+
+    const sx = (i) => pL + (i / (arr.length - 1)) * pW;
+    const sy = (v) => pT + pH - ((v - 2.4) / 5.8) * pH;
+    const coords = arr.map((v, i) => [sx(i), sy(v)]);
+
+    // Gradient fill under curve
+    const defs = svgEl('defs');
+    const grad = svgEl('linearGradient', { id: 'stAreaGrad', x1: '0', y1: '0', x2: '0', y2: '1' });
+    grad.appendChild(svgEl('stop', { offset: '0%', 'stop-color': mode === 'detail' ? '#10B981' : '#94A3B8', 'stop-opacity': '0.26' }));
+    grad.appendChild(svgEl('stop', { offset: '100%', 'stop-color': mode === 'detail' ? '#10B981' : '#94A3B8', 'stop-opacity': '0.0' }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    // Subtle target zone corridor (3.9 - 7.8)
+    svg.appendChild(svgEl('rect', { x: pL, y: sy(7.8), width: pW, height: sy(3.9) - sy(7.8), fill: 'rgba(16,185,129,0.08)', rx: 6 }));
+
+    // Clean 3.9 threshold line
+    svg.appendChild(svgEl('line', { x1: pL, y1: sy(3.9), x2: pL + pW, y2: sy(3.9), stroke: '#EF4444', 'stroke-opacity': 0.55, 'stroke-dasharray': '5,5' }));
+    const lbl39 = svgEl('text', { x: pL - 8, y: sy(3.9) + 4, 'text-anchor': 'end', fill: '#EF4444', 'font-size': 11.5, 'font-weight': 600 });
+    lbl39.textContent = '3.9';
+    svg.appendChild(lbl39);
+
+    const curveD = smoothPath(coords);
+    const areaD = `${curveD} L${coords[coords.length - 1][0].toFixed(1)},${(pT + pH).toFixed(1)} L${coords[0][0].toFixed(1)},${(pT + pH).toFixed(1)} Z`;
+    svg.appendChild(svgEl('path', { d: areaD, fill: 'url(#stAreaGrad)' }));
+    svg.appendChild(svgEl('path', { d: curveD, fill: 'none', stroke: mode === 'detail' ? '#10B981' : '#94A3B8', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+
+    // Clean minimalist pin + pill callout for the brief dip in detail mode (NO ugly text below dots!)
+    if (mode === 'detail') {
+      const dipIdx = 3; // 14:15 -> 3.3
+      const [dx, dy] = coords[dipIdx];
+      svg.appendChild(svgEl('line', { x1: dx, y1: dy - 6, x2: dx, y2: pT + 14, stroke: '#EF4444', 'stroke-width': 1.2, 'stroke-dasharray': '3,3' }));
+      svg.appendChild(svgEl('circle', { cx: dx, cy: dy, r: 9, fill: 'rgba(239,68,68,0.22)' }));
+      svg.appendChild(svgEl('circle', { cx: dx, cy: dy, r: 4.5, fill: '#EF4444', stroke: '#FFFFFF', 'stroke-width': 1.5 }));
+
+      // Crisp floating badge above the dip
+      svg.appendChild(svgEl('rect', { x: dx - 72, y: pT - 12, width: 144, height: 26, rx: 13, fill: '#EF4444' }));
+      const badgeTxt = svgEl('text', { x: dx, y: pT + 5, 'text-anchor': 'middle', fill: '#FFFFFF', 'font-size': 11.5, 'font-weight': 700 });
+      badgeTxt.textContent = '14:15 · 3.3 ммоль/л';
+      svg.appendChild(badgeTxt);
+    }
+
+    // Time ticks on X axis
+    [0, 3, 6, 9].forEach((idx) => {
+      const t = svgEl('text', { x: sx(idx), y: H - 6, 'text-anchor': idx === 0 ? 'start' : idx === 9 ? 'end' : 'middle', fill: '#64748B', 'font-size': 11.5 });
+      t.textContent = timeLabels[idx];
+      svg.appendChild(t);
+    });
+
+    el('st-caption').textContent =
+      mode === 'detail'
+        ? 'Детальная статистика GlucoSta сохранила кратковременную просадку до 3.3 ммоль/л в 14:15 (до купирования) — эти данные останутся в дневнике и попадут в PDF-отчёт.'
+        : 'На усреднённом графике короткая просадка сгладилась до 4.9 ммоль/л. Обе картины полезны: общая динамика показывает тренд, а детальная статистика — реальные пики и провалы.';
+  }
+
+  el('st-btn-detail').addEventListener('click', () => {
+    el('st-btn-detail').classList.add('active');
+    el('st-btn-smooth').classList.remove('active');
+    renderStatsChart('detail');
+  });
+  el('st-btn-smooth').addEventListener('click', () => {
+    el('st-btn-smooth').classList.add('active');
+    el('st-btn-detail').classList.remove('active');
+    renderStatsChart('smooth');
+  });
+
+  // 7. Interactive Forecast Calculator (Starts at 6.2 mmol/L!)
+  function renderCalc() {
+    const cur = Number(el('c-cur').value);
+    const ins = Number(el('c-ins').value);
+    const xe = Number(el('c-xe').value);
+    el('c-cur-v').textContent = `${cur.toFixed(1)} ммоль/л`;
+    el('c-ins-v').textContent = `${ins.toFixed(1)} ед.`;
+    el('c-xe-v').textContent = `${xe.toFixed(1)} ХЕ`;
+
+    const rawEnd = cur + xe * 2.0 - ins * 2.0;
+    const verdict = el('c-verdict');
+    if (rawEnd < 1.8) {
+      verdict.textContent = '⚠️ Внимание: расчётный прогноз < 1.8 ммоль/л (критическое снижение!)';
+      verdict.classList.add('danger');
+    } else if (rawEnd > 30.0) {
+      verdict.textContent = '⚠️ Внимание: расчётный прогноз > 30.0 ммоль/л (критический рост!)';
+      verdict.classList.add('danger');
+    } else {
+      verdict.textContent = `Сейчас ${cur.toFixed(1)} → ожидается ~${rawEnd.toFixed(1)} ммоль/л через 4 ч`;
+      verdict.classList.toggle('danger', rawEnd < 3.9 || rawEnd > 13.9);
+    }
+
+    const svg = el('c-svg');
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const W = 430, H = 210, pL = 38, pR = 16, pT = 16, pB = 26;
+    const pW = W - pL - pR, pH = H - pT - pB;
+
+    const pts = [];
+    for (let m = 0; m <= 240; m += 20) {
+      const fIns = m <= 15 ? 0 : Math.min(1, Math.pow((m - 15) / 225, 1.35));
+      const fCarb = m <= 10 ? 0 : Math.min(1, 0.5 * (1 - Math.cos(Math.PI * Math.min(1, (m - 10) / 170))));
+      const val = Math.max(1.6, Math.min(24, cur + xe * 2.0 * fCarb - ins * 2.0 * fIns));
+      pts.push({ m, val });
+    }
+
+    const yMin = 1.8;
+    const yMax = Math.max(14, ...pts.map((p) => p.val)) + 1.2;
+    const sx = (m) => pL + (m / 240) * pW;
+    const sy = (v) => pT + pH - ((v - yMin) / (yMax - yMin)) * pH;
+    const coords = pts.map((p) => [sx(p.m), sy(p.val)]);
+
+    svg.appendChild(svgEl('rect', { x: pL, y: sy(10), width: pW, height: Math.max(2, sy(3.9) - sy(10)), fill: 'rgba(16,185,129,0.13)', rx: 5 }));
+    svg.appendChild(svgEl('line', { x1: pL, y1: sy(3.9), x2: pL + pW, y2: sy(3.9), stroke: '#EF4444', 'stroke-opacity': 0.6, 'stroke-dasharray': '4,4' }));
+    const l39 = svgEl('text', { x: pL - 6, y: sy(3.9) + 4, 'text-anchor': 'end', fill: '#94A3B8', 'font-size': 11 });
+    l39.textContent = '3.9';
+    svg.appendChild(l39);
+
+    const strokeCol = rawEnd < 3.9 || rawEnd > 13.9 ? '#EF4444' : '#38BDF8';
+    svg.appendChild(svgEl('path', { d: smoothPath(coords), fill: 'none', stroke: strokeCol, 'stroke-width': 3, 'stroke-dasharray': '6,4', 'stroke-linecap': 'round' }));
+    svg.appendChild(svgEl('circle', { cx: coords[0][0], cy: coords[0][1], r: 5, fill: '#10B981' }));
+    const last = coords[coords.length - 1];
+    svg.appendChild(svgEl('circle', { cx: last[0], cy: last[1], r: 5, fill: strokeCol }));
+
+    [0, 60, 120, 180, 240].forEach((m) => {
+      const t = svgEl('text', { x: sx(m), y: H - 5, 'text-anchor': m === 0 ? 'start' : m === 240 ? 'end' : 'middle', fill: '#94A3B8', 'font-size': 11 });
+      t.textContent = m === 0 ? 'сейчас' : `+${m / 60}ч`;
+      svg.appendChild(t);
+    });
+  }
+
+  ['c-cur', 'c-ins', 'c-xe'].forEach((id) => el(id).addEventListener('input', renderCalc));
+  el('calc-presets').querySelectorAll('.chip-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      el('calc-presets').querySelectorAll('.chip-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      const p = btn.dataset.p;
+      if (p === 'lunch') { el('c-cur').value = 6.2; el('c-ins').value = 4.0; el('c-xe').value = 4.0; }
+      if (p === 'chips') { el('c-cur').value = 6.2; el('c-ins').value = 2.0; el('c-xe').value = 3.5; }
+      if (p === 'corr') { el('c-cur').value = 9.4; el('c-ins').value = 2.0; el('c-xe').value = 0; }
+      if (p === 'extreme') { el('c-cur').value = 6.2; el('c-ins').value = 14.0; el('c-xe').value = 0; }
+      renderCalc();
+    });
+  });
+
+
+  // Interactive Dwina Medallion (1 тип / 2 тип)
+  document.querySelectorAll('[data-med]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-med]').forEach((b) => b.classList.toggle('active', b === btn));
+      const isT1 = btn.dataset.med === '1';
+      const svgType = el('med-svg-type');
+      if (svgType) svgType.textContent = isT1 ? 'ТИП 1' : 'ТИП 2';
+    });
+  });
+
+  // Interactive Skvorling Live Demo
+  let skvOn = true;
+  const skvBtn = el('skv-toggle');
+  const skvTip = el('skv-tooltip');
+  const skvWords = Array.from(document.querySelectorAll('.skv-w'));
+  function renderSkv() {
+    skvBtn.classList.toggle('active', skvOn);
+    skvBtn.setAttribute('aria-pressed', String(skvOn));
+    skvBtn.textContent = skvOn ? 'Вкл' : 'Выкл';
+    skvWords.forEach((w) => {
+      w.textContent = skvOn ? w.dataset.en : w.dataset.ru;
+      w.classList.toggle('off', !skvOn);
+      w.classList.remove('active');
+    });
+    skvTip.textContent = skvOn
+      ? 'Наведите или нажмите на подсвеченное слово'
+      : 'Обычный русский текст — включите Скворлинг, чтобы увидеть магию';
+  }
+  if (skvBtn) {
+    skvBtn.addEventListener('click', () => { skvOn = !skvOn; renderSkv(); });
+    skvWords.forEach((w) => {
+      const show = () => {
+        if (!skvOn) return;
+        skvWords.forEach((x) => x.classList.toggle('active', x === w));
+        skvTip.textContent = `Перевод: ${w.dataset.tr}`;
+      };
+      w.addEventListener('mouseenter', show);
+      w.addEventListener('click', show);
+    });
+  }
+
+
+  // "Ещё нагляднее" — mirror selected Widget Lab design straight into bottom-right screen corner
+  let cornerActive = false;
+  function syncCornerDemo() {
+    const host = el('wl-live-corner');
+    const slot = el('wl-corner-slot');
+    const btn = el('wl-btn-corner');
+    if (!host || !slot || !btn) return;
+    host.classList.toggle('hidden', !cornerActive);
+    btn.classList.toggle('active', cornerActive);
+    btn.textContent = cornerActive
+      ? 'Убрать виджет из угла экрана'
+      : 'Ещё нагляднее — поставить в угол экрана';
+    if (!cornerActive) return;
+    const clone = el('wl-widget').cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
+    slot.replaceChildren(clone);
+  }
+  el('wl-btn-corner')?.addEventListener('click', () => {
+    cornerActive = !cornerActive;
+    syncCornerDemo();
+  });
+  el('wl-corner-close')?.addEventListener('click', () => {
+    cornerActive = false;
+    syncCornerDemo();
+  });
+
+  // Init
+  applyPanoramaSim('normal');
+  updateWidgetLab();
+  renderStatsChart('detail');
+  renderCalc();
+})();
