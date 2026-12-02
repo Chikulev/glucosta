@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru" data-ltheme="glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Редактор статей — GlucoSta.ru</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css?v=388">
+</head>
+<body>
+  <header class="portal-header">
+    <div class="ph-inner">
+      <a href="index.html" class="brand"><span class="brand-mark">G</span><span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span></a>
+      <nav class="portal-nav"><a href="index.html">Обзор</a><a href="guides.html">Инструкции</a><a href="articles.html">Статьи</a></nav>
+      <div class="theme-bar" role="group" aria-label="Тема портала">
+        <button type="button" class="th-pill active" data-lt="glass" title="Фарфор">○</button>
+        <button type="button" class="th-pill" data-lt="graphite" title="Графит">■</button>
+        <button type="button" class="th-pill" data-lt="summer" title="Тёплая">▲</button>
+        <button type="button" class="th-pill" data-lt="asphalt" title="Асфальт">◆</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 40px 28px 72px; max-width: 920px;">
+    <!-- Passphrase Gate -->
+    <section id="ed-gate" class="doc-article" style="max-width: 440px; margin: 40px auto; text-align: center;">
+      <span class="cell-k">Служебный раздел</span>
+      <h2 style="margin-top: 6px;">Генератор статей GlucoSta</h2>
+      <p style="font-size:13.5px;">Введите код доступа (по умолчанию: <code>glucosta</code> — можно поменять в <code>editor.js</code>).</p>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <input id="ed-pass" type="password" placeholder="Код доступа" style="flex:1; padding:10px 12px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-2); color:var(--ink); font-size:14px;">
+        <button type="button" id="ed-unlock" class="btn-primary" style="padding:10px 18px;">Войти</button>
+      </div>
+      <p id="ed-err" style="color:var(--danger); font-size:12.5px; margin-top:8px;" class="hidden">Неверный код доступа</p>
+    </section>
+
+    <!-- Main Editor Studio -->
+    <section id="ed-app" class="hidden">
+      <div class="eyebrow"><span class="live-dot"></span><span>Скрытый генератор статей</span></div>
+      <h1 style="font-size: 32px; margin-bottom: 10px;">Создать готовую SEO-статью</h1>
+      <p class="hero-lead" style="margin-bottom: 24px;">Заполните поля и вставьте текст (подзаголовки начинайте с <code>## </code>, списки с <code>- </code>, заметки с <code>&gt; </code>) — генератор сразу соберёт готовый HTML-файл статьи, карточку для <code>articles.html</code> и строчку для <code>sitemap.xml</code>.</p>
+
+      <div class="doc-article" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="xe-mc-grid" style="grid-template-columns: 2fr 1fr;">
+          <label class="xe-mc-field">Заголовок статьи (H1)<input id="f-title" type="text" placeholder="Например: Ночной сахар при диабете: причины и контроль"></label>
+          <label class="xe-mc-field">Имя файла (slug, латиница)<input id="f-slug" type="text" placeholder="night-glucose"></label>
+        </div>
+        <div class="xe-mc-grid">
+          <label class="xe-mc-field">Категория<input id="f-cat" type="text" value="Практика и контроль"></label>
+          <label class="xe-mc-field">Время чтения<input id="f-read" type="text" value="5 мин чтения"></label>
+          <label class="xe-mc-field">Иконка карточки
+            <select id="f-icon" style="padding:9px 11px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:14px;">
+              <option value="ring">Кольцо TIR + метрики</option>
+              <option value="waves">3 кривые графика</option>
+              <option value="sliders">Ползунки настройки</option>
+              <option value="pulse">Пульс и баланс</option>
+            </select>
+          </label>
+        </div>
+        <label class="xe-mc-field">Короткое SEO-описание (meta description и анонс)<input id="f-desc" type="text" placeholder="1–2 предложения с ключевыми словами для Яндекса и Google"></label>
+        <label class="xe-mc-field">Ключевые слова (через запятую)<input id="f-kw" type="text" placeholder="диабет, ночной сахар, мониторинг глюкозы, FreeStyle Libre 2"></label>
+        <label class="xe-mc-field">Текст статьи (<code>## Заголовок</code>, <code>- пункт</code>, <code>&gt; важная заметка</code>)
+          <textarea id="f-body" rows="12" style="width:100%; padding:12px; border-radius:9px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-family:inherit; font-size:14px; line-height:1.55;" placeholder="## 1. Первый раздел&#10;Обычный абзац текста.&#10;&#10;- Первый пункт списка&#10;- Второй пункт списка&#10;&#10;&gt; Важная подсказка или формула"></textarea>
+        </label>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:4px;">
+          <button type="button" id="btn-gen-dl" class="btn-primary">Сгенерировать и скачать HTML ↓</button>
+          <button type="button" id="btn-gen-code" class="btn-secondary">Показать готовый код ниже</button>
+        </div>
+      </div>
+
+      <div id="ed-out-wrap" class="doc-article hidden" style="margin-top:20px; display:flex; flex-direction:column; gap:14px;">
+        <h3 style="margin:0;">1. Вставьте эту карточку в <code>articles.html</code></h3>
+        <textarea id="out-card" rows="6" readonly style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-2); color:var(--ink); font-family:monospace; font-size:12px;"></textarea>
+        <h3 style="margin:0;">2. Добавьте строчку в <code>sitemap.xml</code></h3>
+        <input id="out-sitemap" type="text" readonly style="width:100%; padding:9px 10px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-2); color:var(--ink); font-family:monospace; font-size:12px;">
+        <h3 style="margin:0;">3. Полный код файла статьи</h3>
+        <textarea id="out-html" rows="10" readonly style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--line-strong); background:var(--surface-2); color:var(--ink); font-family:monospace; font-size:12px;"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js?v=388"></script>
+  <script src="editor.js?v=388"></script>
+</body>
+</html>

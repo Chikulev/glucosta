@@ -26,12 +26,23 @@
     return d;
   }
 
-  // 1. 4 Distinct Website Themes (Стекло, Графит, Лето, Светло-серый Асфальт)
+  // 1. 4 Distinct Portal Themes with full localStorage persistence across reloads & pages
+  const THEME_KEY = 'glucosta_portal_theme';
+  const VALID_THEMES = ['glass', 'graphite', 'summer', 'asphalt'];
+  function applyPortalTheme(theme, save = false) {
+    const t = VALID_THEMES.includes(theme) ? theme : 'glass';
+    document.documentElement.dataset.ltheme = t;
+    document.querySelectorAll('.th-pill').forEach((b) => b.classList.toggle('active', b.dataset.lt === t));
+    if (save) {
+      try { localStorage.setItem(THEME_KEY, t); } catch {}
+    }
+  }
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved) applyPortalTheme(saved, false);
+  } catch {}
   document.querySelectorAll('.th-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.documentElement.dataset.ltheme = btn.dataset.lt;
-      document.querySelectorAll('.th-pill').forEach((b) => b.classList.toggle('active', b === btn));
-    });
+    btn.addEventListener('click', () => applyPortalTheme(btn.dataset.lt, true));
   });
 
 
