@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru" data-ltheme="glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Как правильно настроить GlucoSta под себя: пороги, дизайн, калькулятор и семья — GlucoSta.ru</title>
+  <meta name="description" content="Практическое руководство по настройке GlucoSta.ru под себя: целевые пороги, защита от устаревших цифр, выбор форм-фактора виджета, калькулятор ФЧИ/ХЕ, канюля и перенос настроек семье.">
+  <meta name="keywords" content="настройка GlucoSta, как настроить FreeStyle Libre 2 на компьютере, виджет глюкозы в браузере, пороги глюкозы, трекер канюли помпы, glucosta конфиг ссылка">
+  <link rel="canonical" href="https://glucosta.ru/article-setup-glucosta.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://glucosta.ru/article-setup-glucosta.html">
+  <meta property="og:title" content="Как правильно настроить GlucoSta под себя за 3 минуты">
+  <meta property="og:description" content="Подбираем удобный виджет, честные пороги уведомлений, параметры калькулятора и семейный режим без лишних деталей.">
+  <meta property="og:image" content="https://glucosta.ru/assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Как правильно настроить GlucoSta под себя: пороги, дизайн, калькулятор, канюля и семья",
+    "description": "Пошаговый гайд по персонализации расширения GlucoSta.ru: от порогов и тем оформления до семейного доступа одной ссылкой.",
+    "inLanguage": "ru",
+    "author": { "@type": "Person", "name": "GlucoSta.ru", "url": "https://chikulev.ru" },
+    "publisher": { "@type": "Organization", "name": "GlucoSta.ru", "url": "https://glucosta.ru" },
+    "datePublished": "2026-12-02"
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="portal-header">
+    <div class="ph-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">G</span>
+        <span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span>
+      </a>
+      <nav class="portal-nav" aria-label="Основная навигация">
+        <a href="index.html">Обзор</a>
+        <a href="guides.html">Инструкции</a>
+        <a href="articles.html" class="active">Статьи</a>
+        <a href="index.html#changelog">Обновления</a>
+        <a href="index.html#ecosystem">Проекты</a>
+      </nav>
+      <div class="theme-bar" role="group" aria-label="Тема портала">
+        <button type="button" class="th-pill active" data-lt="glass" title="Тема: Фарфор" aria-label="Фарфор">○</button>
+        <button type="button" class="th-pill" data-lt="graphite" title="Тема: Графит" aria-label="Графит">■</button>
+        <button type="button" class="th-pill" data-lt="summer" title="Тема: Тёплая" aria-label="Тёплая">▲</button>
+        <button type="button" class="th-pill" data-lt="asphalt" title="Тема: Асфальт" aria-label="Асфальт">◆</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container docs-layout">
+    <aside class="docs-toc" aria-label="Содержание статьи">
+      <div class="toc-title">В этой статье</div>
+      <nav>
+        <a href="#step1">1. Пороги и спокойные уведомления</a>
+        <a href="#step2">2. Подбор формы и стиля виджета</a>
+        <a href="#step3">3. Исключения сайтов</a>
+        <a href="#step4">4. Калькулятор и канюля</a>
+        <a href="#step5">5. Перенос на ПК родных</a>
+      </nav>
+    </aside>
+
+    <article class="docs-main">
+      <div class="doc-article article-body">
+        <div class="art-meta-row">
+          <a href="articles.html" class="foot-link" style="text-decoration:none;">← Все статьи</a>
+          <span class="eco-tag">Практика GlucoSta</span>
+          <span class="ac-read">5 мин чтения</span>
+        </div>
+
+        <h1>Как правильно настроить GlucoSta под себя: пороги, дизайн, калькулятор и семья</h1>
+        <p class="hero-lead" style="margin-bottom: 22px; max-width: none;">
+          GlucoSta работает сразу после входа, но 3 минуты тонкой настройки превращают его из простого индикатора в идеального незаметного помощника, который не раздражает и подстроен ровно под ваш ритм.
+        </p>
+
+        <section id="step1" class="art-sec">
+          <h2>1. Выставьте комфортные пороги и защиту от устаревания</h2>
+          <p>
+            Откройте вкладку <strong>«Контроль, пороги и помпа»</strong>:
+          </p>
+          <ul class="art-list">
+            <li><strong>Целевой коридор:</strong> стандартно стоит <code>3.9 – 10.0 ммоль/л</code>. Если вы предпочитаете реагировать чуть раньше (например, на <code>4.4</code> до начала гипо), поднимите нижнюю границу — уведомление придёт заранее, когда достаточно пары глотков сока.</li>
+            <li><strong>Интервал опроса:</strong> для FreeStyle Libre 2 оптимально <code>1 мин</code> — нагрузка на браузер нулевая, а данные всегда свежие.</li>
+            <li><strong>Порог устаревания:</strong> <code>15 мин</code> — если телефон остался в другой комнате и потерял Bluetooth с датчиком, цифра сразу посереет и перечеркнётся.</li>
+          </ul>
+        </section>
+
+        <section id="step2" class="art-sec">
+          <h2>2. Выберите «свой» форм-фактор виджета</h2>
+          <p>
+            Менять дизайн удобно двумя способами: подробно во вкладке «Оформление и виджет» (с живым превью прямо в реальном углу экрана) или мгновенно по иконке <code>◐</code> в правом верхнем углу попапа.
+          </p>
+          <ul class="art-list">
+            <li><strong>Для минималистов:</strong> «Кольцо» (только цифра, стрелка и цветной ореол зоны) или «Капсула».</li>
+            <li><strong>Для повседневной работы:</strong> «Средняя карточка» — цифра, 10-минутная дельта и компактный мини-график.</li>
+            <li><strong>Для больших мониторов и родителей:</strong> «Большая панель» — крупная цифра, прогноз, канюля и подробный график на 3–6 часов.</li>
+          </ul>
+        </section>
+
+        <section id="step3" class="art-sec">
+          <h2>3. Скройте виджет там, где он не нужен</h2>
+          <p>
+            Если вы смотрите фильмы, делаете дизайн в Figma или проводите созвоны с демонстрацией экрана, впишите нужные домены (например <code>youtube.com</code>, <code>figma.com</code>, <code>meet.google.com</code>) в поле <strong>«Скрыть виджет на доменах»</strong>. На остальных сайтах виджет останется на месте, а цифра на иконке браузера будет видна всегда.
+          </p>
+        </section>
+
+        <section id="step4" class="art-sec">
+          <h2>4. Отключите лишние модули — оставьте только нужное</h2>
+          <ul class="art-list">
+            <li><strong>Вы на шприц-ручках без помпы?</strong> Снимите галочку «Трекер канюли помпы» — напоминания и подпись <code>Кан.</code> полностью исчезнут из интерфейса.</li>
+            <li><strong>Нужен калькулятор прогноза?</strong> Включите модуль, укажите свои <strong>ФЧИ (ЧУИ)</strong>, цену 1 ХЕ и профиль вашего инсулина (Фиасп/Люмжев, Новорапид/Хумалог или короткий). После этого прямо с виджета по клику <code>+ Ввод</code> можно быстро заносить инсулин и еду по весу (г) + углеводам/100 г.</li>
+          </ul>
+        </section>
+
+        <section id="step5" class="art-sec">
+          <h2>5. Перенесите готовые настройки на компьютер семьи за 5 секунд</h2>
+          <p>
+            Когда всё настроено идеально, откройте вкладку <strong>«Подключение» → «Перенос настроек одной ссылкой»</strong> и нажмите «Скопировать конфиг-ссылку». Вставьте полученную строку <code>glucosta://v1/...</code> на компьютере жены, мужа, родителей или на рабочем ноутбуке — перенесутся и подключение, и пороги, и весь дизайн.
+          </p>
+
+          <div class="native-cta">
+            <div>
+              <strong>Используйте GlucoSta.ru бесплатно</strong>
+              <p style="margin:4px 0 0; font-size:13.5px; color:var(--ink-2);">Все инструкции по первому подключению FreeStyle Libre 2 (РФ) и других датчиков собраны в одном разделе.</p>
+            </div>
+            <a href="guides.html#libre-ru" class="btn-primary">Открыть инструкции →</a>
+          </div>
+        </section>
+
+        <div class="art-next-grid">
+          <a href="article-fchi-he.html" class="art-next-card">
+            <span>← Справочник показателей</span>
+            <strong>ФЧИ (ЧУИ), ХЕ, УК, IOB, TIR и GMI: понятный справочник</strong>
+          </a>
+          <a href="article-carbs-speed.html" class="art-next-card">
+            <span>← Питание и профиль</span>
+            <strong>Быстрые, средние и медленные углеводы: таблица и примеры</strong>
+          </a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="pf-inner">
+      <div><strong>GlucoSta.ru</strong> — Статус и статистика Вашей глюкозы · <a href="index.html" class="foot-link">Главная</a> · <a href="articles.html" class="foot-link">Статьи</a> · <a href="guides.html" class="foot-link">Инструкции</a> · <a href="privacy.html" class="foot-link">Конфиденциальность</a></div>
+      <span>Автор: <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="foot-link">chikulev.ru</a></span>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

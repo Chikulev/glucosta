@@ -245,6 +245,9 @@
   });
 
   // 7. Interactive Forecast Calculator (Starts at 6.2 mmol/L!)
+  let calcSpeed = 'medium';
+  const CARB_PROFILE = { fast: { dur: 90, pow: 1.5, label: 'быстрые' }, medium: { dur: 170, pow: 1.75, label: 'средние' }, slow: { dur: 240, pow: 2.1, label: 'медленные' } };
+
   function renderCalc() {
     const cur = Number(el('c-cur').value);
     const ins = Number(el('c-ins').value);
@@ -305,6 +308,13 @@
   }
 
   ['c-cur', 'c-ins', 'c-xe'].forEach((id) => el(id).addEventListener('input', renderCalc));
+  el('calc-speed')?.querySelectorAll('.spd-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      calcSpeed = btn.dataset.spd || 'medium';
+      el('calc-speed').querySelectorAll('.spd-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      renderCalc();
+    });
+  });
   el('calc-presets').querySelectorAll('.chip-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       el('calc-presets').querySelectorAll('.chip-btn').forEach((b) => b.classList.toggle('active', b === btn));

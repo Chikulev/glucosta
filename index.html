@@ -133,25 +133,25 @@
         </div>
       </div>
 
-      <div class="split-table">
+            <div class="split-table">
         <div class="st-col">
           <span class="st-tag bad">Без GlucoSta</span>
-          <h3>Постоянные отвлечения и слепые зоны</h3>
+          <h3>Неизвестность и страх лишний раз посмотреть</h3>
           <ul class="st-list">
-            <li><span class="st-ico bad">×</span>Каждые 15 минут тянетесь к телефону, чтобы просто глянуть цифру.</li>
-            <li><span class="st-ico bad">×</span>Если телефон потерял связь, легко не заметить, что показание давно устарело.</li>
-            <li><span class="st-ico bad">×</span>Короткие просадки сглаживаются в облаке и исчезают из истории к визиту врача.</li>
-            <li><span class="st-ico bad">×</span>Близкие переживают и лишний раз звонят с вопросом «как сахар?».</li>
+            <li><span class="st-ico bad">×</span>Вы не видите текущий сахар — и психологически начинаете бояться лишний раз открывать приложение.</li>
+            <li><span class="st-ico bad">×</span>Когда не знаешь цифру, проще «зарыться головой в песок» — а в итоге страдает здоровье и компенсация.</li>
+            <li><span class="st-ico bad">×</span>Близкие тоже не видят ситуацию в реальном времени и переживают вслепую.</li>
+            <li><span class="st-ico bad">×</span>Еду и углеводы приходится прикидывать «на глаз», потому что нет удобного калькулятора под рукой, не отвлекающего от работы.</li>
           </ul>
         </div>
         <div class="st-col">
           <span class="st-tag good">С GlucoSta</span>
-          <h3>Спокойствие за 0.2 секунды взгляда</h3>
+          <h3>Видеть всегда лучше, чем не видеть</h3>
           <ul class="st-list">
-            <li><span class="st-ico good">✓</span>Актуальный баланс, тренд и 10-минутная дельта спокойно лежат в углу экрана.</li>
-            <li><span class="st-ico good">✓</span>При обрыве связи цифра мгновенно сереет, перечёркивается и предупреждает.</li>
-            <li><span class="st-ico good">✓</span>Минутные данные сохраняются локально и выгружаются в готовый PDF / Excel отчёт.</li>
-            <li><span class="st-ico good">✓</span>Родные видят ваш статус на своём ПК, а снимок тревоги копируется в 1 клик.</li>
+            <li><span class="st-ico good">✓</span>Баланс спокойно виден в углу экрана — пропадает тревога неизвестности, и вы вовремя реагируете.</li>
+            <li><span class="st-ico good">✓</span>Даже если цифра сейчас не идеальна, увидеть её сразу и спокойно скорректировать всегда лучше, чем пропустить.</li>
+            <li><span class="st-ico good">✓</span>Родные видят ваш статус у себя на компьютере, а при необходимости снимок отправляется в 1 клик.</li>
+            <li><span class="st-ico good">✓</span>Удобный калькулятор инсулина, ХЕ и веса еды открывается прямо с виджета — без отвлечения от дел.</li>
           </ul>
         </div>
       </div>
@@ -328,6 +328,15 @@
           <div class="sl-item">
             <div class="sl-head"><span>Еда (1 ХЕ = +2.0 ммоль/л)</span><strong id="c-xe-v">4.0 ХЕ</strong></div>
             <input id="c-xe" type="range" min="0" max="16" step="0.5" value="4.0">
+          </div>
+
+          <div class="speed-row-lab">
+            <span>Углеводы:</span>
+            <div class="speed-seg" id="calc-speed" role="group" aria-label="Скорость усвоения углеводов">
+              <button type="button" class="spd-btn" data-spd="fast">Быстрые</button>
+              <button type="button" class="spd-btn active" data-spd="medium">Средние</button>
+              <button type="button" class="spd-btn" data-spd="slow">Медленные</button>
+            </div>
           </div>
 
           <div id="c-verdict" class="c-verdict">Ожидается ~6.2 ммоль/л через 4 ч</div>

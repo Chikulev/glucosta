@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ФЧИ (ЧУИ), ХЕ, УК, TIR и GMI: понятный справочник показателей при диабете — GlucoSta.ru</title>
+  <title>ФЧИ (ЧУИ), ХЕ, УК, TIR и GMI: понятный справочник при диабете — GlucoSta.ru</title>
   <meta name="description" content="Что такое ФЧИ (ЧУИ), хлебная единица (ХЕ), углеводный коэффициент (УК), активный инсулин (IOB), время в целевом диапазоне (TIR) и GMI. Понятное руководство с примерами расчётов при диабете.">
   <meta name="keywords" content="ФЧИ, фактор чувствительности к инсулину, ЧУИ, ХЕ, хлебная единица, как считать ХЕ, УК, углеводный коэффициент, IOB, активный инсулин, TIR, время в целевом диапазоне, GMI, вариабельность глюкозы, диабет 1 типа, FreeStyle Libre 2">
   <link rel="canonical" href="https://glucosta.ru/article-fchi-he.html">
@@ -28,14 +28,13 @@
   </script>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-track-article="fchi-he-guide">
+<body>
   <header class="portal-header">
     <div class="ph-inner">
       <a href="index.html" class="brand">
         <span class="brand-mark">G</span>
         <span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span>
       </a>
-
       <nav class="portal-nav" aria-label="Основная навигация">
         <a href="index.html">Обзор</a>
         <a href="guides.html">Инструкции</a>
@@ -43,7 +42,6 @@
         <a href="index.html#changelog">Обновления</a>
         <a href="index.html#ecosystem">Проекты</a>
       </nav>
-
       <div class="theme-bar" role="group" aria-label="Тема портала">
         <button type="button" class="th-pill active" data-lt="glass" title="Тема: Фарфор" aria-label="Фарфор">○</button>
         <button type="button" class="th-pill" data-lt="graphite" title="Тема: Графит" aria-label="Графит">■</button>
@@ -58,141 +56,123 @@
       <div class="toc-title">В этой статье</div>
       <nav>
         <a href="#xe">1. Что такое ХЕ и как считать</a>
-        <a href="#gi">2. Быстрые и медленные углеводы</a>
-        <a href="#fchi">3. ФЧИ / ЧУИ (чувствительность)</a>
-        <a href="#uk">4. Углеводный коэффициент (УК)</a>
-        <a href="#iob">5. Активный инсулин (IOB)</a>
-        <a href="#tir">6. TIR, GMI и вариабельность CV</a>
-        <a href="#practice">7. Как применять на практике</a>
+        <a href="#fchi">2. ФЧИ / ЧУИ (чувствительность)</a>
+        <a href="#uk">3. Углеводный коэффициент (УК)</a>
+        <a href="#iob">4. Активный инсулин (IOB)</a>
+        <a href="#tir">5. TIR, GMI и вариабельность CV</a>
+        <a href="#practice">6. Как применять на практике</a>
       </nav>
     </aside>
 
     <article class="docs-main">
       <div class="doc-article article-body">
-        <div class="ac-top" style="margin-bottom: 14px;">
+        <div class="art-meta-row">
           <a href="articles.html" class="foot-link" style="text-decoration:none;">← Все статьи</a>
-          <div class="ac-stats">
-            <span class="stat-pill" title="Просмотры">👁 <b data-views-for="fchi-he-guide">1</b></span>
-            <button type="button" class="like-pill" data-like-btn="fchi-he-guide" aria-pressed="false" title="Понравилась статья">
-              <span class="like-heart">♡</span> <b data-likes-for="fchi-he-guide">0</b>
-            </button>
-          </div>
+          <span class="eco-tag">Основы и показатели</span>
+          <span class="ac-read">7 мин чтения</span>
         </div>
 
-        <h1 style="font-size: clamp(26px, 3.4vw, 38px); margin-bottom: 14px;">
-          ФЧИ (ЧУИ), ХЕ, УК, TIR и GMI: понятный справочник главных показателей при диабете
-        </h1>
+        <h1>ФЧИ (ЧУИ), ХЕ, УК, TIR и GMI: понятный справочник при диабете</h1>
         <p class="hero-lead" style="margin-bottom: 22px; max-width: none;">
-          Когда человек или его семья впервые сталкиваются с диабетом и непрерывным мониторингом глюкозы (НМГ / CGM), вокруг сразу появляется десяток аббревиатур: <strong>ХЕ</strong>, <strong>ФЧИ</strong>, <strong>ЧУИ</strong>, <strong>УК</strong>, <strong>IOB</strong>, <strong>TIR</strong>, <strong>GMI</strong>. В этой статье собрали всё самое нужное в одном месте — простым языком и с наглядными примерами.
+          Когда человек или его семья сталкиваются с диабетом и непрерывным мониторингом глюкозы (НМГ / CGM), вокруг сразу появляется десяток терминов: <strong>ХЕ</strong>, <strong>ФЧИ</strong>, <strong>ЧУИ</strong>, <strong>УК</strong>, <strong>IOB</strong>, <strong>TIR</strong>, <strong>GMI</strong>. Собрали всё самое нужное в одном месте — простым языком и с наглядными примерами.
         </p>
 
         <section id="xe" class="art-sec">
-          <h2>1. ХЕ (хлебная единица) — как считать углеводы без таблиц</h2>
+          <h2>1. ХЕ (хлебная единица) — как считать без сложных таблиц</h2>
           <p>
-            <strong>Хлебная единица (ХЕ)</strong> — это условная мера, которая помогает оценивать количество углеводов в еде. В России и странах СНГ чаще всего за <strong>1 ХЕ принимают 10 г углеводов</strong> (реже — 12 г; важно выбрать один стандарт и всегда держаться его).
+            <strong>Хлебная единица (ХЕ)</strong> — это условная мера, которая помогает оценивать количество углеводов в еде. В России чаще всего за <strong>1 ХЕ принимают 10 г углеводов</strong> (реже — 12 г; важно выбрать один стандарт и всегда держаться его).
           </p>
           <p>
-            Самый точный и удобный способ счёта сегодня — смотреть на упаковке строчку <strong>«Углеводы на 100 г»</strong> и взвешивать порцию:
+            Самый точный способ счёта — смотреть на упаковке строчку <strong>«Углеводы на 100 г»</strong> и взвешивать порцию:
           </p>
           <div class="doc-note">
             <strong>Формула:</strong> <code>ХЕ = (Вес порции в г × Углеводы на 100 г) ÷ 100 ÷ 10</code><br>
-            <strong>Пример (пачка чипсов 70 г, 52 г углеводов на 100 г):</strong> <code>(70 × 52) ÷ 100 = 36.4 г углеводов ≈ 3.6 ХЕ</code>.
+            <strong>Пример (чипсы 70 г, 52 г углеводов на 100 г):</strong> <code>(70 × 52) ÷ 100 = 36.4 г углеводов ≈ 3.6 ХЕ</code>.
           </div>
           <p style="margin-top: 12px;">
-            Ориентировочно 1 ХЕ повышает уровень глюкозы примерно на <strong>1.5–2.2 ммоль/л</strong> (у детей и при разной массе тела цифра индивидуальна).
+            Ориентировочно 1 ХЕ повышает уровень глюкозы примерно на <strong>1.5–2.2 ммоль/л</strong> (у детей и при разной массе тела цифра индивидуальна). Подробнее о том, почему одинаковые ХЕ из разных продуктов по-разному влияют на график, читайте в статье <a href="article-carbs-speed.html" class="foot-link">«Быстрые, средние и медленные углеводы»</a>.
           </p>
-        </section>
-
-        <section id="gi" class="art-sec">
-          <h2>2. Скорость усвоения: быстрые, средние и медленные углеводы</h2>
-          <p>
-            Одинаковые 3 ХЕ из виноградного сока и из гречки с курицей ведут себя на графике совершенно по-разному:
-          </p>
-          <ul class="art-list">
-            <li><strong>Быстрые углеводы</strong> (сок, сахар, мёд, сдоба, сладкие напитки) — поднимают глюкозу за 10–25 минут, пик резкий. Именно ими купируют низкий сахар.</li>
-            <li><strong>Средние углеводы</strong> (каши, картофель, фрукты, обычный хлеб, чипсы) — дают плавный подъём за 40–90 минут.</li>
-            <li><strong>Медленные углеводы и жирная еда</strong> (макароны аль денте, бобовые, пицца, творог с орехами) — могут тянуться 3–5 часов, давая «вторую волну» роста позже обычного.</li>
-          </ul>
         </section>
 
         <section id="fchi" class="art-sec">
-          <h2>3. ФЧИ / ЧУИ — фактор чувствительности к инсулину</h2>
+          <h2>2. ФЧИ / ЧУИ — фактор чувствительности к инсулину</h2>
           <p>
-            <strong>ФЧИ</strong> (в зарубежных системах <em>ISF — Insulin Sensitivity Factor</em>, также часто называют <strong>ЧУИ</strong> — чувствительность к инсулину) показывает, <strong>на сколько ммоль/л снижает уровень глюкозы 1 единица ультракороткого инсулина</strong>.
+            <strong>ФЧИ</strong> (в зарубежных системах <em>ISF — Insulin Sensitivity Factor</em>, также называют <strong>ЧУИ</strong>) показывает, <strong>на сколько ммоль/л снижает уровень глюкозы 1 единица ультракороткого инсулина</strong>.
           </p>
           <p>
             Например, если ваш ФЧИ = <strong>2.0 ммоль/л</strong>, а текущий сахар <strong>9.4 ммоль/л</strong>, то 2 единицы инсулина на коррекцию ориентировочно снизят его на ~4.0 ммоль/л — к значению <strong>~5.4 ммоль/л</strong> за время полного действия инсулина (обычно 3–4 часа).
           </p>
           <div class="doc-note">
-            <strong>Важно помнить:</strong> ФЧИ не одинаков круглые сутки — утром из-за гормонов («феномен утренней зари») чувствительность часто ниже, а после физической нагрузки или вечером — заметно выше. Свои коэффициенты всегда подбирайте и уточняйте вместе с эндокринологом.
+            <strong>Важно помнить:</strong> ФЧИ не одинаков круглые сутки — утром из-за гормонов («феномен утренней зари») чувствительность часто ниже, а после физической нагрузки или вечером — заметно выше. Свои коэффициенты всегда уточняйте с эндокринологом.
           </div>
         </section>
 
         <section id="uk" class="art-sec">
-          <h2>4. УК — углеводный коэффициент</h2>
+          <h2>3. УК — углеводный коэффициент</h2>
           <p>
             <strong>Углеводный коэффициент (УК / К1)</strong> показывает, <strong>сколько единиц инсулина требуется на компенсацию 1 ХЕ</strong>. Например, при УК = 1.0 на обед из 4 ХЕ требуется 4 единицы инсулина, а при УК = 1.5 — 6 единиц. Как и ФЧИ, УК часто отличается на завтрак, обед и ужин.
           </p>
         </section>
 
         <section id="iob" class="art-sec">
-          <h2>5. Активный инсулин (IOB) и почему нельзя «докалывать вслепую»</h2>
+          <h2>4. Активный инсулин (IOB) и риск «наслаивания»</h2>
           <p>
-            <strong>IOB (Insulin On Board — активный инсулин)</strong> — это количество ранее введённого болюсного инсулина, который всё ещё работает в организме. Даже ультрабыстрые инсулины (Фиасп, Люмжев, Новорапид, Хумалог, Апидра) действуют в среднем <strong>3–4 часа</strong> с пиком около 45–75 минут.
+            <strong>IOB (Insulin On Board — активный инсулин)</strong> — это часть ранее введённого болюсного инсулина, которая всё ещё продолжает действовать. Даже ультрабыстрые инсулины (Фиасп, Люмжев, Новорапид, Хумалог, Апидра) работают в среднем <strong>3–4 часа</strong> с пиком около 45–75 минут.
           </p>
           <p>
-            Одна из самых частых ошибок — увидеть высокий сахар через час после еды и сделать повторную подколку, забыв про ещё не отработавший первый укол. Через два часа оба пика складываются (эффект «наслаивания» / stacking) и вызывают резкое падение.
+            Частая ошибка — увидеть высокий сахар через час после еды и сделать повторную подколку, забыв про ещё работающий первый укол. Через два часа два пика складываются и вызывают резкое падение.
           </p>
         </section>
 
         <section id="tir" class="art-sec">
-          <h2>6. TIR, GMI и CV — главные метрики мониторинга для визита к врачу</h2>
+          <h2>5. TIR, GMI и CV — главные метрики мониторинга для врача</h2>
           <div class="bento-3" style="margin: 14px 0;">
             <div class="bento-cell" style="padding: 18px;">
               <span class="cell-k">TIR</span>
               <h3>Время в цели</h3>
-              <p>Процент времени, когда глюкоза держалась в коридоре <strong>3.9–10.0 ммоль/л</strong>. Международный ориентир для большинства взрослых — от <strong>70%</strong> и выше.</p>
+              <p>Процент времени в коридоре <strong>3.9–10.0 ммоль/л</strong>. Международный ориентир для большинства взрослых — от <strong>70%</strong> и выше.</p>
             </div>
             <div class="bento-cell" style="padding: 18px;">
               <span class="cell-k">GMI</span>
               <h3>Индикатор глюкозы</h3>
-              <p>Расчётный аналог гликированного гемоглобина (HbA1c) по данным датчика: <code>3.31 + 0.02392 × среднее (мг/дл)</code>. Помогает оценить тренд между анализами.</p>
+              <p>Расчётный аналог гликированного гемоглобина (HbA1c) по данным датчика: <code>3.31 + 0.02392 × среднее (мг/дл)</code>.</p>
             </div>
             <div class="bento-cell" style="padding: 18px;">
               <span class="cell-k">CV</span>
               <h3>Вариабельность</h3>
-              <p>Насколько сильно «качает» график вверх-вниз. Спокойной и стабильной считается вариабельность <strong>ниже 36%</strong>.</p>
+              <p>Насколько сильно «качает» график. Спокойной считается вариабельность <strong>ниже 36%</strong>.</p>
             </div>
           </div>
         </section>
 
         <section id="practice" class="art-sec">
-          <h2>7. Как удобно держать баланс перед глазами каждый день</h2>
+          <h2>6. Как держать баланс перед глазами каждый день</h2>
           <p>
-            Теория работает лучше всего, когда актуальные цифры не приходится выискивать каждые 15 минут в телефоне. Если вы много времени проводите за компьютером, бесплатное локальное расширение <strong><a href="index.html" class="foot-link">GlucoSta.ru</a></strong> держит уровень глюкозы, 10-минутную дельту, тренд и расчёт активного инсулина прямо в углу экрана — и само считает <strong>TIR, GMI и CV</strong> в готовый PDF-отчёт для эндокринолога.
+            Теория работает лучше всего, когда цифры не приходится искать в телефоне. Бесплатное локальное расширение <strong><a href="index.html" class="foot-link">GlucoSta.ru</a></strong> показывает уровень глюкозы, 10-минутную дельту, тренд и активный инсулин прямо в углу экрана — и само считает <strong>TIR, GMI и CV</strong> в готовый PDF-отчёт для эндокринолога.
           </p>
 
           <div class="native-cta">
             <div>
-              <strong>Попробуйте GlucoSta.ru бесплатно</strong>
-              <p style="margin:4px 0 0; font-size:13.5px; color:var(--ink-2);">Работает с FreeStyle Libre 2 (Россия · api.libreview.ru) и Nightscout. 0 серверов — всё хранится строго локально в вашем браузере.</p>
+              <strong>Используйте GlucoSta.ru бесплатно</strong>
+              <p style="margin:4px 0 0; font-size:13.5px; color:var(--ink-2);">FreeStyle Libre 2 (Россия · api.libreview.ru) и Nightscout. 0 серверов — всё хранится строго локально в браузере.</p>
             </div>
             <a href="guides.html#libre-ru" class="btn-primary">Инструкция подключения →</a>
           </div>
 
           <p style="margin-top: 16px; font-size: 12.5px; color: var(--mute);">
-            <em>Дисклеймер: материал носит справочно-образовательный характер, не является медицинской рекомендацией и не заменяет консультацию лечащего врача-эндокринолога.</em>
+            <em>Дисклеймер: материал носит справочно-образовательный характер, не является медицинской рекомендацией и не заменяет консультацию эндокринолога.</em>
           </p>
         </section>
 
-        <div class="article-bottom-bar">
-          <span>Была ли статья полезной?</span>
-          <div class="ac-stats">
-            <span class="stat-pill">👁 <b data-views-for="fchi-he-guide">1</b></span>
-            <button type="button" class="like-pill" data-like-btn="fchi-he-guide" aria-pressed="false">
-              <span class="like-heart">♡</span> Полезно · <b data-likes-for="fchi-he-guide">0</b>
-            </button>
-          </div>
+        <div class="art-next-grid">
+          <a href="article-carbs-speed.html" class="art-next-card">
+            <span>Следующая статья →</span>
+            <strong>Быстрые, средние и медленные углеводы: почему одинаковые ХЕ дают разный график</strong>
+          </a>
+          <a href="article-setup-glucosta.html" class="art-next-card">
+            <span>Практика настройки →</span>
+            <strong>Как правильно настроить GlucoSta под себя: пороги, дизайн, калькулятор и семья</strong>
+          </a>
         </div>
       </div>
     </article>
@@ -200,13 +180,10 @@
 
   <footer class="portal-footer">
     <div class="pf-inner">
-      <div>
-        <strong>GlucoSta.ru</strong> — Статус и статистика Вашей глюкозы · <a href="index.html" class="foot-link">Главная</a> · <a href="articles.html" class="foot-link">Статьи</a> · <a href="guides.html" class="foot-link">Инструкции</a> · <a href="privacy.html" class="foot-link">Конфиденциальность</a>
-      </div>
+      <div><strong>GlucoSta.ru</strong> — Статус и статистика Вашей глюкозы · <a href="index.html" class="foot-link">Главная</a> · <a href="articles.html" class="foot-link">Статьи</a> · <a href="guides.html" class="foot-link">Инструкции</a> · <a href="privacy.html" class="foot-link">Конфиденциальность</a></div>
       <span>Автор: <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="foot-link">chikulev.ru</a></span>
     </div>
   </footer>
-
   <script src="app.js"></script>
 </body>
 </html>
