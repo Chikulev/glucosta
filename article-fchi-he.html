@@ -89,6 +89,14 @@
             <strong>Формула:</strong> <code>ХЕ = (Вес порции в г × Углеводы на 100 г) ÷ 100 ÷ 10</code><br>
             <strong>Пример (чипсы 70 г, 52 г углеводов на 100 г):</strong> <code>(70 × 52) ÷ 100 = 36.4 г углеводов ≈ 3.6 ХЕ</code>.
           </div>
+                    <div class="xe-mini-calc">
+            <div class="xe-mc-title">Живой калькулятор ХЕ прямо в статье (1 ХЕ = 10 г угл.)</div>
+            <div class="xe-mc-grid">
+              <label class="xe-mc-field">Вес порции (г)<input id="xe-mc-weight" type="number" min="0" step="5" value="70"></label>
+              <label class="xe-mc-field">Углеводов на 100 г<input id="xe-mc-carbs" type="number" min="0" max="100" step="1" value="52"></label>
+              <div id="xe-mc-out" class="xe-mc-res">3.6 ХЕ (36.4 г угл.)</div>
+            </div>
+          </div>
           <p style="margin-top: 12px;">
             Ориентировочно 1 ХЕ повышает уровень глюкозы примерно на <strong>1.5–2.2 ммоль/л</strong> (у детей и при разной массе тела цифра индивидуальна). Подробнее о том, почему одинаковые ХЕ из разных продуктов по-разному влияют на график, читайте в статье <a href="article-carbs-speed.html" class="foot-link">«Быстрые, средние и медленные углеводы»</a>.
           </p>
@@ -144,6 +152,26 @@
             </div>
           </div>
         </section>
+
+                  <div class="doc-note" style="margin-top: 16px;">
+            <strong>Разбор реального примера (обед):</strong> текущий сахар <code>8.4 ммоль/л</code>, цель — <code>6.0</code>. В тарелке 180 г варёной гречки (~3.6 ХЕ) + яблоко 140 г (~1.4 ХЕ) = <strong>5.0 ХЕ</strong>. При УК = 1.0 на еду уходит 5.0 ед., а на коррекцию лишних 2.4 ммоль/л при ФЧИ = 2.0 — ещё ~1.2 ед. (с учётом того, что активного инсулина IOB = 0). <em>Всегда уточняйте свои коэффициенты с врачом!</em>
+          </div>
+
+          <h3 style="margin: 22px 0 8px; font-size: 16.5px;">Шпаргалка по всем 7 терминам (удобно сохранить)</h3>
+          <div class="art-table-wrap">
+            <table class="art-table">
+              <thead><tr><th>Термин</th><th>Расшифровка</th><th>На что смотреть</th></tr></thead>
+              <tbody>
+                <tr><td><strong>ХЕ</strong></td><td>Хлебная единица (10 г углеводов)</td><td>Помогает считать еду по весу и этикетке</td></tr>
+                <tr><td><strong>ФЧИ / ЧУИ</strong></td><td>Фактор чувствительности к инсулину</td><td>На сколько ммоль/л снижает 1 ед. инсулина</td></tr>
+                <tr><td><strong>УК (К1)</strong></td><td>Углеводный коэффициент</td><td>Сколько ед. инсулина нужно на 1 ХЕ</td></tr>
+                <tr><td><strong>IOB</strong></td><td>Активный инсулин в организме</td><td>Защищает от «наслаивания» подколок</td></tr>
+                <tr><td><strong>TIR</strong></td><td>Время в целевом диапазоне (3.9–10.0)</td><td>Ориентир ≥ 70% для взрослых</td></tr>
+                <tr><td><strong>GMI</strong></td><td>Расчётный индикатор глюкозы</td><td>Приблизительный ориентир HbA1c по датчику</td></tr>
+                <tr><td><strong>CV</strong></td><td>Коэффициент вариабельности</td><td>Ориентир &lt; 36% (спокойная линия без качелей)</td></tr>
+              </tbody>
+            </table>
+          </div>
 
         <section id="practice" class="art-sec">
           <h2>6. Как держать баланс перед глазами каждый день</h2>

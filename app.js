@@ -105,6 +105,24 @@
   el('pan-notif-close').addEventListener('click', () => el('pan-notif').classList.add('hidden'));
 
   // Drag inside Panorama
+  
+  // Inline XE Mini-Calculator on article-fchi-he.html
+  const xeW = el('xe-mc-weight');
+  const xeC = el('xe-mc-carbs');
+  const xeOut = el('xe-mc-out');
+  if (xeW && xeC && xeOut) {
+    const updXe = () => {
+      const w = Math.max(0, Number(xeW.value) || 0);
+      const c = Math.max(0, Math.min(100, Number(xeC.value) || 0));
+      const gramsCarbs = (w * c) / 100;
+      const xe = gramsCarbs / 10;
+      xeOut.textContent = `${xe.toFixed(1)} ХЕ (${gramsCarbs.toFixed(1)} г угл.)`;
+    };
+    xeW.addEventListener('input', updXe);
+    xeC.addEventListener('input', updXe);
+    updXe();
+  }
+
   const pw = el('pan-widget');
   if (!pw) return;
   const pc = el('pan-canvas');
@@ -246,7 +264,11 @@
 
   // 7. Interactive Forecast Calculator (Starts at 6.2 mmol/L!)
   let calcSpeed = 'medium';
-  const CARB_PROFILE = { fast: { dur: 90, pow: 1.5, label: 'быстрые' }, medium: { dur: 170, pow: 1.75, label: 'средние' }, slow: { dur: 240, pow: 2.1, label: 'медленные' } };
+  const CARB_PROFILE = {
+    fast:   { onset: 5,  dur: 70,  pow: 1.12, label: 'быстрые (пик ~35 мин)' },
+    medium: { onset: 15, dur: 155, pow: 1.55, label: 'средние (пик ~75 мин)' },
+    slow:   { onset: 40, dur: 235, pow: 2.05, label: 'медленные (хвост 3–4 ч)' }
+  };
 
   function renderCalc() {
     const cur = Number(el('c-cur').value);
@@ -256,34 +278,45 @@
     el('c-ins-v').textContent = `${ins.toFixed(1)} ед.`;
     el('c-xe-v').textContent = `${xe.toFixed(1)} ХЕ`;
 
+    const cp = CARB_PROFILE[calcSpeed] || CARB_PROFILE.medium;
+    const pts = [];
+    for (let m = 0; m <= 240; m += 10) {
+      const fIns = m <= 15 ? 0 : Math.min(1, Math.pow((m - 15) / 225, 1.35));
+      const fCarb = m <= cp.onset ? 0 : Math.min(1, Math.pow((m - cp.onset) / cp.dur, cp.pow));
+      const rawVal = cur + xe * 2.0 * fCarb - ins * 2.0 * fIns;
+      pts.push({ m, rawVal, val: Math.max(1.8, Math.min(30, rawVal)) });
+    }
+
     const rawEnd = cur + xe * 2.0 - ins * 2.0;
+    const peakPt = pts.reduce((a, b) => (b.val > a.val ? b : a), pts[0]);
+    const minPt = pts.reduce((a, b) => (b.val < a.val ? b : a), pts[0]);
+
     const verdict = el('c-verdict');
-    if (rawEnd < 1.8) {
+    if (rawEnd < 1.8 || minPt.rawVal < 1.8) {
       verdict.textContent = '⚠️ Внимание: расчётный прогноз < 1.8 ммоль/л (критическое снижение!)';
       verdict.classList.add('danger');
-    } else if (rawEnd > 30.0) {
+    } else if (rawEnd > 30.0 || peakPt.rawVal > 30.0) {
       verdict.textContent = '⚠️ Внимание: расчётный прогноз > 30.0 ммоль/л (критический рост!)';
       verdict.classList.add('danger');
     } else {
-      verdict.textContent = `Сейчас ${cur.toFixed(1)} → ожидается ~${rawEnd.toFixed(1)} ммоль/л через 4 ч`;
-      verdict.classList.toggle('danger', rawEnd < 3.9 || rawEnd > 13.9);
+      const midNote = xe > 0
+        ? (calcSpeed === 'fast'
+            ? ` · пик ~${peakPt.val.toFixed(1)} через ${peakPt.m}м`
+            : calcSpeed === 'slow'
+              ? ` · мин. ~${minPt.val.toFixed(1)} в ${minPt.m}м`
+              : ` · пик ~${peakPt.val.toFixed(1)}`)
+        : '';
+      verdict.textContent = `Сейчас ${cur.toFixed(1)} → ~${rawEnd.toFixed(1)} через 4 ч${midNote}`;
+      verdict.classList.toggle('danger', rawEnd < 3.9 || rawEnd > 13.9 || minPt.val < 3.9);
     }
 
     const svg = el('c-svg');
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    const W = 430, H = 210, pL = 38, pR = 16, pT = 16, pB = 26;
+    const W = 430, H = 210, pL = 38, pR = 16, pT = 18, pB = 26;
     const pW = W - pL - pR, pH = H - pT - pB;
 
-    const pts = [];
-    for (let m = 0; m <= 240; m += 20) {
-      const fIns = m <= 15 ? 0 : Math.min(1, Math.pow((m - 15) / 225, 1.35));
-      const fCarb = m <= 10 ? 0 : Math.min(1, 0.5 * (1 - Math.cos(Math.PI * Math.min(1, (m - 10) / 170))));
-      const val = Math.max(1.6, Math.min(24, cur + xe * 2.0 * fCarb - ins * 2.0 * fIns));
-      pts.push({ m, val });
-    }
-
     const yMin = 1.8;
-    const yMax = Math.max(14, ...pts.map((p) => p.val)) + 1.2;
+    const yMax = Math.max(14, ...pts.map((p) => p.val)) + 1.4;
     const sx = (m) => pL + (m / 240) * pW;
     const sy = (v) => pT + pH - ((v - yMin) / (yMax - yMin)) * pH;
     const coords = pts.map((p) => [sx(p.m), sy(p.val)]);
@@ -293,6 +326,15 @@
     const l39 = svgEl('text', { x: pL - 6, y: sy(3.9) + 4, 'text-anchor': 'end', fill: '#94A3B8', 'font-size': 11 });
     l39.textContent = '3.9';
     svg.appendChild(l39);
+
+    // Highlight peak / trough point on curve when XE > 0
+    if (xe > 0 && peakPt.m > 0 && peakPt.m < 240) {
+      const mark = calcSpeed === 'slow' && minPt.val < cur - 0.3 ? minPt : peakPt;
+      svg.appendChild(svgEl('circle', { cx: sx(mark.m), cy: sy(mark.val), r: 4.5, fill: '#F59E0B' }));
+      const ml = svgEl('text', { x: sx(mark.m), y: Math.max(12, sy(mark.val) - 8), 'text-anchor': 'middle', fill: '#D97706', 'font-size': 11, 'font-weight': '700' });
+      ml.textContent = `${mark.val.toFixed(1)}`;
+      svg.appendChild(ml);
+    }
 
     const strokeCol = rawEnd < 3.9 || rawEnd > 13.9 ? '#EF4444' : '#38BDF8';
     svg.appendChild(svgEl('path', { d: smoothPath(coords), fill: 'none', stroke: strokeCol, 'stroke-width': 3, 'stroke-dasharray': '6,4', 'stroke-linecap': 'round' }));

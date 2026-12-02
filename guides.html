@@ -52,11 +52,20 @@
         <a href="#family-link">4. Семейный доступ ссылкой</a>
         <a href="#reports-guide">5. Статистика и PDF врачу</a>
         <a href="#calc-cannula">6. Инсулин, ХЕ и канюля</a>
-        <a href="#faq">7. Частые вопросы (FAQ)</a>
+        <a href="#troubleshooting">7. Решение проблем</a>
+        <a href="#faq">8. Частые вопросы (FAQ)</a>
       </nav>
     </aside>
 
     <div class="docs-main">
+      <div class="dl-banner">
+        <div>
+          <strong style="font-size:16px; display:block; margin-bottom:3px;">Скачать актуальную версию GlucoSta v3.8.5 (ZIP)</strong>
+          <span style="font-size:13px; color:var(--ink-2);">Пока расширение проходит модерацию в Chrome Web Store — установите его вручную за 1 минуту по шагам ниже.</span>
+        </div>
+        <a href="downloads/glucosta-v3.8.5.zip" download class="btn-primary">Скачать v3.8.5 ↓</a>
+      </div>
+
       <article id="install" class="doc-article">
         <span class="cell-k">Шаг 01</span>
         <h2>Установка в Chrome, Яндекс Браузер и Edge</h2>
@@ -132,6 +141,40 @@
           <li><strong>Защита от опечаток:</strong> если расчёт уходит ниже <code>1.8</code> или выше <code>30.0 ммоль/л</code>, калькулятор выведет явное предупреждение.</li>
           <li><strong>Канюля помпы:</strong> отмечайте замену кнопкой «Сейчас» или выбирайте дату и время суток («Утро / День / Вечер / Ночь»).</li>
         </ol>
+      </article>
+
+      <article id="troubleshooting" class="doc-article">
+        <span class="cell-k">Диагностика</span>
+        <h2>Если что-то пошло не так — быстрые решения</h2>
+        <div class="art-table-wrap">
+          <table class="art-table">
+            <thead>
+              <tr><th>Ситуация</th><th>Причина</th><th>Как исправить за 10 секунд</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ошибка входа / 401 в LibreLinkUp</strong></td>
+                <td>Выбран не российский сервер или не принято соглашение в мобильном приложении.</td>
+                <td>Выберите регион <code>Россия (api.libreview.ru)</code>, откройте приложение LibreLinkUp на телефоне и проверьте, что показания датчика там видны.</td>
+              </tr>
+              <tr>
+                <td><strong>Цифра серая и перечёркнутая</strong></td>
+                <td>Телефон не присылал свежих данных дольше порога устаревания (15 мин).</td>
+                <td>Это защита от старых цифр. Проверьте Bluetooth и интернет на телефоне с датчиком.</td>
+              </tr>
+              <tr>
+                <td><strong>Нет виджета на конкретном сайте</strong></td>
+                <td>Домен добавлен в исключения или открыта системная страница браузера (<code>chrome://</code>).</td>
+                <td>На системных страницах Chrome расширения не рисуют оверлеи — откройте любой обычный сайт и проверьте список исключений в «Оформление и виджет».</td>
+              </tr>
+              <tr>
+                <td><strong>Nightscout не подключается</strong></td>
+                <td>Не выдано разрешение на личный домен или указан <code>http</code> вместо <code>https</code>.</td>
+                <td>Нажмите «Сохранить настройки» во вкладке «Подключение» и подтвердите запрос доступа браузера к вашему адресу.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </article>
 
       <article id="faq" class="doc-article">
