@@ -1138,3 +1138,180 @@ code {
 @media (max-width: 640px) {
   .xe-mc-grid { grid-template-columns: 1fr; }
 }
+
+/* === BESPOKE ART DIRECTION & DECORATIVE SYSTEM === */
+.hero-band {
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-wave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+.hero-band .container { position: relative; z-index: 2; padding-bottom: 52px; }
+
+
+/* Precision Instrument L-bracket corner marks */
+.console-box, .lab-stage, .panel-box {
+  position: relative;
+}
+.console-box::before, .lab-stage::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  border-radius: 0 3px 0 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.75;
+}
+.lab-stage::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  width: 12px;
+  height: 12px;
+  border-bottom: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 0 0 3px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.75;
+}
+
+/* Editorial Section Header with Leader Line + Subtle Architectural Ghost Numeral */
+.band { position: relative; overflow: hidden; }
+.band[data-num]::before {
+  content: attr(data-num);
+  position: absolute;
+  top: 18px;
+  right: max(24px, calc(50% - 590px));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 108px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  opacity: 0.032;
+  pointer-events: none;
+  user-select: none;
+}
+.sec-idx {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-idx::before {
+  content: "";
+  display: inline-block;
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* Bespoke Dual-Tone Geometric Icon Badges inside Bento Cells */
+.cell-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.bento-cell:hover .cell-icon {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+  transition: all 0.18s ease;
+}
+
+/* Guides Hub Corner Accent Arrow */
+a.bento-cell { position: relative; }
+a.bento-cell::after {
+  content: "↗";
+  position: absolute;
+  top: 20px;
+  right: 22px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--line-strong);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+a.bento-cell:hover::after {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+/* Vertical Precision Timeline Spine on Release Changelog */
+.cl-ledger { position: relative; }
+.cl-row { position: relative; transition: background 0.15s ease; }
+.cl-row:hover { background: var(--surface-2); }
+.cl-ver.current {
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+/* Subtle Concentric Precision Rings behind Support Card */
+.support-grid {
+  position: relative;
+  overflow: hidden;
+}
+.support-grid::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  bottom: -110px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1px dashed var(--accent);
+  box-shadow: 0 0 0 36px transparent, inset 0 0 0 42px transparent;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+/* Bespoke Visual SVG Thumbnails in Articles Catalog */
+.art-item {
+  grid-template-columns: 148px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.art-thumb {
+  width: 148px;
+  height: 112px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.art-item:hover .art-thumb {
+  border-color: var(--accent);
+  transform: scale(1.02);
+}
+
+@media (max-width: 720px) {
+  .band[data-num]::before { display: none; }
+  .calib-label { display: none; }
+  .calib-inner { padding: 8px 14px; font-size: 10px; }
+  .art-item { grid-template-columns: 1fr; gap: 14px; }
+  .art-thumb { width: 100%; height: 96px; }
+}
