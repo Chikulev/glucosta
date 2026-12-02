@@ -106,6 +106,7 @@
 
   // Drag inside Panorama
   const pw = el('pan-widget');
+  if (!pw) return;
   const pc = el('pan-canvas');
   let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
   pw.addEventListener('pointerdown', (e) => {

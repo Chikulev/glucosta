@@ -8,12 +8,22 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
-  <div class="shell" style="padding-top:96px; text-align:center;">
-    <div class="hero-badge"><span class="pulse-dot"></span><span>Ошибка 404</span></div>
-    <h1 style="max-width:16ch;">Страница не найдена</h1>
-    <p class="hero-sub">Возможно, ссылка устарела — вернитесь на главную страницу GlucoSta.ru.</p>
-    <div class="hero-actions"><a href="index.html" class="btn-solid">На главную GlucoSta.ru →</a></div>
-  </div>
+  <header class="portal-header">
+    <div class="ph-inner">
+      <a href="index.html" class="brand"><span class="brand-mark">G</span><span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span></a>
+      <nav class="portal-nav"><a href="index.html">Обзор</a><a href="guides.html">Инструкции</a>
+        <a href="articles.html">Статьи</a></nav>
+    </div>
+  </header>
+  <main class="container" style="padding: 84px 28px; text-align: center;">
+    <div class="eyebrow" style="justify-content:center;"><span class="live-dot"></span><span>Ошибка 404</span></div>
+    <h1>Страница не найдена</h1>
+    <p class="hero-lead" style="margin: 0 auto 24px;">Возможно, ссылка устарела — вернитесь на главную страницу или в раздел инструкций GlucoSta.ru.</p>
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+      <a href="index.html" class="btn-primary">На главную →</a>
+      <a href="guides.html" class="btn-secondary">Открыть инструкции</a>
+    </div>
+  </main>
+  <script src="app.js"></script>
 </body>
 </html>

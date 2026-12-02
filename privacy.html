@@ -5,64 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Политика конфиденциальности — GlucoSta.ru</title>
   <meta name="description" content="Политика конфиденциальности расширения GlucoSta.ru: нулевой сбор данных, отсутствие сторонних серверов и телеметрии.">
+  <link rel="canonical" href="https://glucosta.ru/privacy.html">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient" aria-hidden="true">
-    <span class="blob b1"></span>
-    <span class="blob b2"></span>
-  </div>
-  <div class="shell">
-    <header class="topbar">
+  <header class="portal-header">
+    <div class="ph-inner">
       <a href="index.html" class="brand">
-        <span class="brand-emblem"></span>
+        <span class="brand-mark">G</span>
         <span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span>
       </a>
-      <nav class="nav-menu">
-        <a href="index.html">← На главную</a>
+      <nav class="portal-nav">
+        <a href="index.html">Обзор</a>
+        <a href="guides.html">Инструкции</a>
+        <a href="articles.html">Статьи</a>
+        <a href="index.html#changelog">Обновления</a>
+        <a href="index.html#ecosystem">Проекты</a>
       </nav>
-    </header>
-
-    <section class="sec reveal in" style="border-top:0; padding-top:40px;">
-      <div class="sec-intro">
-        <span class="sec-kicker">Приватность по умолчанию</span>
-        <h1>Политика конфиденциальности</h1>
-        <p>Последнее обновление: декабрь 2026 · GlucoSta.ru</p>
+      <div class="theme-bar" role="group" aria-label="Тема портала">
+        <button type="button" class="th-pill active" data-lt="glass" title="Тема: Фарфор" aria-label="Фарфор">○</button>
+        <button type="button" class="th-pill" data-lt="graphite" title="Тема: Графит" aria-label="Графит">■</button>
+        <button type="button" class="th-pill" data-lt="summer" title="Тема: Тёплая" aria-label="Тёплая">▲</button>
+        <button type="button" class="th-pill" data-lt="asphalt" title="Тема: Асфальт" aria-label="Асфальт">◆</button>
       </div>
+    </div>
+  </header>
 
-      <div class="install-panel" style="border-color: var(--border);">
-        <h2 style="font-size:20px; margin-bottom:10px;">1. Ноль сторонних серверов и телеметрии</h2>
-        <p style="margin:0 0 18px; color:var(--ink-2);">
-          Расширение <strong>GlucoSta</strong> работает исключительно локально в вашем браузере. У проекта нет собственных серверов, баз данных, систем аналитики, рекламных трекеров или сбора статистики использования.
-        </p>
+  <main class="container" style="padding: 44px 28px 72px; max-width: 860px;">
+    <div class="eyebrow"><span class="live-dot"></span><span>Приватность по умолчанию</span></div>
+    <h1 style="font-size: clamp(28px, 3.6vw, 40px); margin-bottom: 10px;">Политика конфиденциальности</h1>
+    <p class="hero-lead" style="margin-bottom: 28px;">Последнее обновление: декабрь 2026 · GlucoSta.ru</p>
 
-        <h2 style="font-size:20px; margin-bottom:10px;">2. Где хранятся ваши данные</h2>
-        <p style="margin:0 0 18px; color:var(--ink-2);">
-          Учётные данные LibreLinkUp / Nightscout, настройки порогов, история замеров глюкозы, записи об инсулине, углеводах и замене канюли хранятся строго локально в защищённом хранилище браузера (<code>chrome.storage.local</code>) на вашем компьютере. Вы можете удалить их в любой момент кнопкой «Очистить статистику» или удалением расширения.
-        </p>
+    <div class="doc-article">
+      <h2>1. Ноль сторонних серверов и телеметрии</h2>
+      <p>Расширение <strong>GlucoSta</strong> работает исключительно локально в вашем браузере. У проекта нет собственных серверов, баз данных, систем аналитики, рекламных трекеров или сбора статистики использования.</p>
 
-        <h2 style="font-size:20px; margin-bottom:10px;">3. Сетевые запросы</h2>
-        <p style="margin:0 0 18px; color:var(--ink-2);">
-          Расширение обращается напрямую только к выбранному вами источнику данных: официальным серверам Abbott LibreLinkUp (включая <code>api.libreview.ru</code>) или вашему собственному адресу Nightscout / локальному Juggluco. Никакие данные не передаются третьим лицам.
-        </p>
+      <h2>2. Где хранятся ваши данные</h2>
+      <p>Учётные данные LibreLinkUp / Nightscout, настройки порогов, история замеров глюкозы, записи об инсулине, углеводах и замене канюли хранятся строго локально в защищённом хранилище браузера (<code>chrome.storage.local</code>) на вашем компьютере. Вы можете удалить их в любой момент кнопкой «Очистить статистику» или удалением расширения.</p>
 
-        <h2 style="font-size:20px; margin-bottom:10px;">4. Медицинский отказ от ответственности</h2>
-        <p style="margin:0 0 18px; color:var(--ink-2);">
-          GlucoSta является бесплатным информационным инструментом, не является медицинским изделием и не предназначен для расчёта доз инсулина или замены официального приложения датчика и глюкометра.
-        </p>
+      <h2>3. Сетевые запросы</h2>
+      <p>Расширение обращается напрямую только к выбранному вами источнику данных: официальным серверам Abbott LibreLinkUp (включая <code>api.libreview.ru</code>) или вашему собственному адресу Nightscout / локальному Juggluco. Никакие данные не передаются третьим лицам.</p>
 
-        <h2 style="font-size:20px; margin-bottom:10px;">5. Контакты автора</h2>
-        <p style="margin:0; color:var(--ink-2);">
-          По всем вопросам, предложениям и поддержке проекта: <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="foot-link">chikulev.ru</a>.
-        </p>
-      </div>
-    </section>
+      <h2>4. Медицинский отказ от ответственности</h2>
+      <p>GlucoSta является бесплатным информационным инструментом, не является медицинским изделием и не предназначен для расчёта доз инсулина или замены официального приложения датчика и глюкометра.</p>
 
-    <footer class="footer">
+      <h2>5. Контакты автора</h2>
+      <p style="margin-bottom: 0;">По всем вопросам, предложениям и поддержке проекта: <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="foot-link">chikulev.ru</a>.</p>
+    </div>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="pf-inner">
       <div><strong>GlucoSta.ru</strong> — Статус и статистика Вашей глюкозы</div>
       <a href="index.html" class="foot-link">Вернуться на главную</a>
-    </footer>
-  </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
 </body>
 </html>

@@ -4,98 +4,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GlucoSta.ru — Статус и статистика Вашей глюкозы</title>
-  <meta name="description" content="Бесплатное локальное расширение для браузера: уровень глюкозы FreeStyle Libre 2 (Россия) и Nightscout в углу экрана, защита от устаревших цифр, поминутная статистика и PDF-отчёты. Без серверов и подписок.">
+  <meta name="description" content="Бесплатное локальное расширение для браузера: баланс и статистика глюкозы FreeStyle Libre 2 (Россия) и Nightscout в углу экрана, защита от устаревших цифр, поминутная история и PDF-отчёты.">
   <meta name="theme-color" content="#0A8F6B">
   <link rel="canonical" href="https://glucosta.ru/">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://glucosta.ru/">
   <meta property="og:title" content="GlucoSta.ru — Статус и статистика Вашей глюкозы">
-  <meta property="og:description" content="Актуальный сахар, стрелка тренда и график в углу экрана, пока вы работаете. Локально, бесплатно, без сторонних серверов.">
+  <meta property="og:description" content="Баланс всегда перед глазами, пока вы просто работаете. Локально, бесплатно, без сторонних серверов.">
   <meta property="og:image" content="https://glucosta.ru/assets/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="ambient" aria-hidden="true">
-    <span class="blob b1"></span>
-    <span class="blob b2"></span>
-    <span class="blob b3"></span>
-  </div>
-
-  <div class="shell">
-    <!-- Compact Floating Navigation (4 concise items — fits any screen!) -->
-    <header class="topbar">
-      <a href="#top" class="brand">
-        <span class="brand-emblem"></span>
+  <!-- FULL-BLEED PORTAL HEADER -->
+  <header class="portal-header">
+    <div class="ph-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">G</span>
         <span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span>
       </a>
 
-      <nav class="nav-menu">
-        <a href="#widget-lab">Виджет</a>
-        <a href="#stats-lab">Статистика</a>
+      <nav class="portal-nav" aria-label="Основная навигация">
+        <a href="index.html" class="active">Обзор</a>
+        <a href="guides.html">Инструкции</a>
+        <a href="articles.html">Статьи</a>
         <a href="#changelog">Обновления</a>
-        <a href="#ecosystem">Другие проекты</a>
+        <a href="#ecosystem">Проекты</a>
       </nav>
 
-      <div class="theme-bar" role="group" aria-label="Тема сайта">
-        <button type="button" class="th-pill active" data-lt="glass" title="Тема: Стекло" aria-label="Стекло">○</button>
+      <div class="theme-bar" role="group" aria-label="Тема портала">
+        <button type="button" class="th-pill active" data-lt="glass" title="Тема: Фарфор" aria-label="Фарфор">○</button>
         <button type="button" class="th-pill" data-lt="graphite" title="Тема: Графит" aria-label="Графит">■</button>
-        <button type="button" class="th-pill" data-lt="summer" title="Тема: Лето" aria-label="Лето">▲</button>
+        <button type="button" class="th-pill" data-lt="summer" title="Тема: Тёплая" aria-label="Тёплая">▲</button>
         <button type="button" class="th-pill" data-lt="asphalt" title="Тема: Асфальт" aria-label="Асфальт">◆</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- HERO: HIGH-IMPACT COMMERCIAL SHOWCASE -->
-    <section id="top" class="hero reveal in">
-      <div class="hero-badge">
-        <span class="pulse-dot"></span>
-        <span>Статус и статистика Вашей глюкозы · FreeStyle Libre 2 (РФ) &amp; Nightscout</span>
+  <!-- ASYMMETRIC SPLIT HERO + LIVE TELEMETRY INSTRUMENT -->
+  <section id="top" class="hero-band">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          <span>Статус и статистика Вашей глюкозы</span>
+        </div>
+        <h1>Баланс всегда перед глазами.<br><span class="accent-line">Пока вы просто работаете.</span></h1>
+        <p class="hero-lead">
+          <strong>GlucoSta</strong> показывает актуальный уровень глюкозы, тренд, дельту за 10 минут и мини-график прямо в углу экрана — без отвлечений на телефон, подписок и сторонних серверов. Для вашего спокойствия и спокойствия близких.
+        </p>
+        <div class="hero-cta-row">
+          <a href="guides.html#libre-ru" class="btn-primary">Установить и подключить →</a>
+          <a href="#widget-lab" class="btn-secondary">Примерить виджет</a>
+        </div>
+        <div class="hero-specs">
+          <span><b>FreeStyle Libre 2 (РФ)</b> · api.libreview.ru</span>
+          <span><b>Nightscout / xDrip+</b> · другие датчики</span>
+          <span><b>100% локально</b> · 0 серверов</span>
+        </div>
       </div>
 
-      <h1>Баланс всегда перед глазами.<br><span class="grad-text">Пока вы просто работаете.</span></h1>
-
-      <p class="hero-sub">
-        <strong>GlucoSta</strong> держит актуальный уровень глюкозы, стрелку тренда и график в углу экрана — без отвлечений на телефон, подписок и сторонних серверов. Для вашего спокойствия и спокойствия близких.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#install" class="btn-solid">Установить бесплатно →</a>
-        <a href="#widget-lab" class="btn-outline">Примерить виджет</a>
-      </div>
-
-      <!-- Wide Full-Width Interactive Desktop Panorama -->
-      <div class="panorama-wrap">
-        <div class="panorama-bar">
-          <div class="p-lights"><span></span><span></span><span></span></div>
-          <div class="p-tab-active">Рабочий проект 2026</div>
-          <div class="p-tab-muted">Почта</div>
-          <div class="p-tab-muted">Календарь</div>
-          <div class="p-demo-pill">Живое демо</div>
-          <div class="p-toolbar-ext" title="Иконка GlucoSta на панели браузера">
-            <span class="p-ext-logo"></span>
+      <!-- Tactile Interactive Telemetry Instrument Console -->
+      <div class="console-box">
+        <div class="console-bar">
+          <div class="c-dots"><span></span><span></span><span></span></div>
+          <span class="c-title">рабочий-проект.doc</span>
+          <div class="c-ext" title="Иконка GlucoSta на панели браузера">
+            <span>Панель:</span>
             <span id="pan-badge" class="p-ext-badge">6.2</span>
           </div>
         </div>
 
         <div id="pan-canvas" class="panorama-canvas">
-          <div class="ws-grid" aria-hidden="true">
-            <div class="ws-side">
-              <div class="ws-bar w80"></div>
-              <div class="ws-bar w60"></div>
-              <div class="ws-bar w70"></div>
-              <div class="ws-bar w50"></div>
-            </div>
-            <div class="ws-main">
-              <div class="ws-title"></div>
-              <div class="ws-row">
-                <div class="ws-tile t1"></div>
-                <div class="ws-tile t2"></div>
-                <div class="ws-tile t3"></div>
-              </div>
-              <div class="ws-bar w90"></div>
-              <div class="ws-bar w75"></div>
-            </div>
+          <div class="ws-doc" aria-hidden="true">
+            <div class="ws-line lg"></div>
+            <div class="ws-line w85"></div>
+            <div class="ws-line w70"></div>
+            <div class="ws-line w85"></div>
+            <div class="ws-line w60"></div>
           </div>
 
           <div id="pan-notif" class="pan-notif hidden">
@@ -106,113 +93,116 @@
             <div id="pan-notif-msg" class="pn-body">Уровень ниже цели (3.9) — проверьте самочувствие и сверьтесь с датчиком.</div>
           </div>
 
-          <div id="pan-widget" class="pan-widget" title="Перетащите виджет мышкой по рабочему столу">
-            <div class="pw-left">
+          <div id="pan-widget" class="pan-widget" title="Перетащите виджет мышкой по рабочему полю">
+            <div>
               <div class="pw-head-row">
                 <span id="pan-dot" class="pw-dot"></span>
                 <span id="pan-val" class="pw-val">6.2</span>
                 <span id="pan-arrow" class="pw-arrow">→</span>
               </div>
-              <div id="pan-meta" class="pw-meta">Δ +0.1 · 1 мин назад · стабильно</div>
+              <div id="pan-meta" class="pw-meta">Δ +0.1/10м · сейчас · стабильно</div>
             </div>
-            <svg class="pw-mini-svg" viewBox="0 0 116 34" width="116" height="34">
-              <rect x="0" y="7" width="116" height="18" rx="4" fill="rgba(16,185,129,0.16)"></rect>
-              <path id="pan-path" d="M3,21 C24,20 44,17 66,18 C84,19 98,15 113,15" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round"/>
+            <svg viewBox="0 0 108 32" width="108" height="32">
+              <rect x="0" y="6" width="108" height="18" rx="4" fill="rgba(16,185,129,0.16)"></rect>
+              <path id="pan-path" d="M3,20 C22,19 42,16 62,17 C80,18 92,14 105,14" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round"/>
             </svg>
           </div>
         </div>
 
-        <div class="panorama-footer">
-          <span class="pf-hint">Перетащите виджет мышкой или проверьте реакцию на реальные ситуации:</span>
+        <div class="console-foot">
+          <span class="pf-hint">Перетащите виджет или проверьте сценарий:</span>
           <div class="pf-btns">
-            <button type="button" class="chip-btn active" data-sim="normal">Спокойно 6.2</button>
-            <button type="button" class="chip-btn" data-sim="rising">Рост 8.8 ↗</button>
-            <button type="button" class="chip-btn" data-sim="low">Снижение 3.5</button>
-            <button type="button" class="chip-btn" data-sim="stale">Нет связи 22м</button>
+            <button type="button" class="chip-btn active" data-sim="normal">6.2 Норма</button>
+            <button type="button" class="chip-btn" data-sim="rising">8.8 ↗</button>
+            <button type="button" class="chip-btn" data-sim="low">3.5 ↘</button>
+            <button type="button" class="chip-btn" data-sim="stale">Нет связи</button>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SECTION 1: BEFORE VS AFTER (INSTANT SALES CLARITY) -->
-    <section id="why" class="sec reveal">
-      <div class="sec-intro">
-        <span class="sec-kicker">Почему это меняет день</span>
-        <h2>Контроль, который больше не выдёргивает вас из дел</h2>
-        <p>Меньше суеты с телефоном, больше ясности и безопасности — на работе, дома и в кругу семьи.</p>
+  <!-- BAND 01: BEFORE VS AFTER -->
+  <section id="why" class="band reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-idx">01 / Зачем это нужно</span>
+        <div>
+          <h2>Контроль, который больше не выдёргивает вас из дел</h2>
+          <p>Меньше суеты с телефоном, больше ясности и безопасности — на работе, дома и в кругу семьи.</p>
+        </div>
       </div>
 
-      <div class="compare-grid">
-        <div class="cmp-card cmp-before">
-          <div class="cmp-head">
-            <span class="cmp-pill bad">Без GlucoSta</span>
-            <h3>Постоянные отвлечения и слепые зоны</h3>
-          </div>
-          <ul class="cmp-list">
-            <li><span class="cmp-mark bad">×</span>Каждые 15 минут тянетесь к телефону, чтобы просто глянуть цифру.</li>
-            <li><span class="cmp-mark bad">×</span>Если телефон потерял связь, легко не заметить, что показание давно устарело.</li>
-            <li><span class="cmp-mark bad">×</span>Короткие просадки сглаживаются в облаке и исчезают из истории к визиту врача.</li>
-            <li><span class="cmp-mark bad">×</span>Близкие переживают и лишний раз звонят с вопросом «как сахар?».</li>
+      <div class="split-table">
+        <div class="st-col">
+          <span class="st-tag bad">Без GlucoSta</span>
+          <h3>Постоянные отвлечения и слепые зоны</h3>
+          <ul class="st-list">
+            <li><span class="st-ico bad">×</span>Каждые 15 минут тянетесь к телефону, чтобы просто глянуть цифру.</li>
+            <li><span class="st-ico bad">×</span>Если телефон потерял связь, легко не заметить, что показание давно устарело.</li>
+            <li><span class="st-ico bad">×</span>Короткие просадки сглаживаются в облаке и исчезают из истории к визиту врача.</li>
+            <li><span class="st-ico bad">×</span>Близкие переживают и лишний раз звонят с вопросом «как сахар?».</li>
           </ul>
         </div>
-
-        <div class="cmp-card cmp-after">
-          <div class="cmp-head">
-            <span class="cmp-pill good">С GlucoSta</span>
-            <h3>Спокойствие за 0.2 секунды взгляда</h3>
-          </div>
-          <ul class="cmp-list">
-            <li><span class="cmp-mark good">✓</span>Актуальный сахар, стрелка тренда и мини-график спокойно лежат в углу экрана.</li>
-            <li><span class="cmp-mark good">✓</span>При обрыве связи цифра мгновенно сереет, перечёркивается и предупреждает.</li>
-            <li><span class="cmp-mark good">✓</span>Минутные данные сохраняются локально и выгружаются в готовый PDF / Excel отчёт.</li>
-            <li><span class="cmp-mark good">✓</span>Родные видят ваш сахар на своём ПК, а снимок тревоги отправляется в 1 клик.</li>
+        <div class="st-col">
+          <span class="st-tag good">С GlucoSta</span>
+          <h3>Спокойствие за 0.2 секунды взгляда</h3>
+          <ul class="st-list">
+            <li><span class="st-ico good">✓</span>Актуальный баланс, тренд и 10-минутная дельта спокойно лежат в углу экрана.</li>
+            <li><span class="st-ico good">✓</span>При обрыве связи цифра мгновенно сереет, перечёркивается и предупреждает.</li>
+            <li><span class="st-ico good">✓</span>Минутные данные сохраняются локально и выгружаются в готовый PDF / Excel отчёт.</li>
+            <li><span class="st-ico good">✓</span>Родные видят ваш статус на своём ПК, а снимок тревоги копируется в 1 клик.</li>
           </ul>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SECTION 2: FAMILY & RELATIVES MONITORING -->
-    <section id="family" class="sec reveal">
-      <div class="sec-intro">
-        <span class="sec-kicker">Забота о близких</span>
-        <h2>Удобно вам — спокойно всей семье</h2>
-        <p>
-          Поставьте GlucoSta на компьютер жены, мужа, родителей или взрослых детей. Они будут видеть сахар ребёнка, супруга или бабушки в фоне, не отвлекая вас звонками.
-        </p>
+  <!-- BAND 02: FAMILY & SCENARIOS -->
+  <section id="family" class="band band-alt reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-idx">02 / Для всей семьи</span>
+        <div>
+          <h2>Удобно вам — спокойно всей семье</h2>
+          <p>Поставьте GlucoSta на компьютер жены, мужа, родителей или взрослых детей. Они будут видеть уровень глюкозы в фоне, не отвлекая вас звонками.</p>
+        </div>
       </div>
-      <div class="details-row">
-        <div class="detail-item">
-          <div class="d-ico-wrap ico-emerald">👨‍👩‍👧</div>
-          <h3>Удалённый контроль без звонков</h3>
-          <p>Близкие видят уровень глюкозы и направление тренда прямо во время работы — достаточно одного взгляда в угол экрана.</p>
+
+      <div class="bento-3">
+        <div class="bento-cell">
+          <span class="cell-k">Удалённо</span>
+          <h3>Контроль без лишних звонков</h3>
+          <p>Близкие видят актуальное значение и стрелку тренда прямо во время работы — достаточно одного взгляда в угол монитора.</p>
         </div>
-        <div class="detail-item">
-          <div class="d-ico-wrap ico-sky">📷</div>
-          <h3>Снимок тревоги в Telegram за 1 клик</h3>
-          <p>Нажмите одну кнопку — в буфер обмена скопируется аккуратная карточка с 3-часовым графиком, трендом и временем замера.</p>
+        <div class="bento-cell">
+          <span class="cell-k">В 1 клик</span>
+          <h3>Снимок в Telegram в цветах вашей темы</h3>
+          <p>Нажмите одну кнопку — в буфер обмена скопируется аккуратная PNG-карточка с 3-часовым графиком, трендом и временем замера.</p>
         </div>
-        <div class="detail-item">
-          <div class="d-ico-wrap ico-amber">🔗</div>
-          <h3>Перенос на другой ПК за 5 секунд</h3>
+        <div class="bento-cell">
+          <span class="cell-k">За 5 секунд</span>
+          <h3>Перенос на другой ПК одной ссылкой</h3>
           <p>Не настраивайте всё с нуля: скопируйте одну ссылку <code>glucosta://v1/...</code> — она перенесёт вход, пороги, калькулятор и дизайн целиком.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SECTION 3: INTERACTIVE WIDGET LAB -->
-    <section id="widget-lab" class="sec reveal">
-      <div class="sec-intro">
-        <span class="sec-kicker">Дизайн под ваш вкус</span>
-        <h2>От незаметной капсулы до приборной панели</h2>
-        <p>Виджет сопровождает вас весь день — он должен радовать глаз. Выберите форму, материал (включая аэрокосмическую изюминку Titanium) и нужные показатели.</p>
+  <!-- BAND 03: INTERACTIVE WIDGET LAB -->
+  <section id="widget-lab" class="band reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-idx">03 / Лаборатория вида</span>
+        <div>
+          <h2>От незаметной капсулы до приборной панели</h2>
+          <p>Виджет сопровождает вас весь день — он должен радовать глаз. Выберите форму, материал (включая Titanium) и нужные показатели.</p>
+        </div>
       </div>
 
       <div class="lab-split">
         <div class="lab-stage">
-          <span class="stage-tag">Интерактивная примерка · 5 форм × 11 тем</span>
-          <div class="lab-bg-pattern" aria-hidden="true">
-            <div class="lb-text">GlucoSta.ru</div>
-          </div>
+          <span class="stage-tag">5 ФОРМ × 11 ТЕМ</span>
           <div id="wl-widget" class="wl form-medium style-glass">
             <div class="wl-card">
               <div class="wl-main">
@@ -224,13 +214,13 @@
                 </div>
                 <div class="wl-trend">Стабильно</div>
                 <div class="wl-meta">
-                  <span id="wl-delta" class="wl-chip">Δ +0.1</span>
-                  <span id="wl-age" class="wl-chip">1м</span>
+                  <span id="wl-delta" class="wl-chip">Δ +0.1/10м</span>
+                  <span id="wl-age" class="wl-chip">сейчас</span>
                   <span id="wl-fc" class="wl-chip wl-fc">→ ~5.8</span>
                   <span id="wl-can" class="wl-chip">Кан. 2д</span>
                 </div>
               </div>
-              <svg id="wl-spark" class="wl-spark" viewBox="0 0 220 64">
+              <svg id="wl-spark" class="wl-spark" viewBox="0 0 220 64" preserveAspectRatio="none">
                 <rect x="0" y="14" width="220" height="32" rx="5" fill="rgba(16,185,129,0.18)"></rect>
                 <path d="M4,40 C42,38 78,30 116,32 C142,34 160,26 180,25" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
                 <path d="M180,25 C195,26 206,29 216,30" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="5,4"/>
@@ -240,7 +230,7 @@
         </div>
 
         <div class="lab-panel">
-          <div class="lp-group">
+          <div>
             <span class="lp-lbl">Форм-фактор (5 архитектур)</span>
             <div class="lp-chips" id="wl-forms">
               <button type="button" class="chip-btn" data-form="pill">Капсула</button>
@@ -251,7 +241,7 @@
             </div>
           </div>
 
-          <div class="lp-group">
+          <div>
             <span class="lp-lbl">Стиль и материал (в расширении — 11 тем)</span>
             <div class="lp-chips" id="wl-styles">
               <button type="button" class="chip-btn active" data-style="glass">🫧 Стекло</button>
@@ -262,7 +252,7 @@
             </div>
           </div>
 
-          <div class="lp-group">
+          <div>
             <span class="lp-lbl">Контент внутри виджета</span>
             <div id="wl-ring-note" class="lp-note hidden">Форма «Кольцо» показывает только цифру, стрелку и цветной ореол зоны.</div>
             <div class="lp-toggles">
@@ -273,24 +263,24 @@
             </div>
           </div>
 
-          <div class="lp-corner-row">
-            <button type="button" id="wl-btn-corner" class="btn-corner-demo">Ещё нагляднее — поставить в угол экрана</button>
-          </div>
+          <button type="button" id="wl-btn-corner" class="btn-corner-demo">Ещё нагляднее — поставить в угол экрана</button>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SECTION 4: CLEAN STATISTICS & PDF REPORTS -->
-    <section id="stats-lab" class="sec reveal">
-      <div class="sec-intro">
-        <span class="sec-kicker">Статистика и отчёты PDF / Excel</span>
-        <h2>Реальные цифры в моменте — и готовый отчёт для врача</h2>
-        <p>
-          Облачные графики удобно показывают общий фон, но со временем сглаживают короткие просадки. GlucoSta бережно хранит минутные показания локально — чтобы вы видели честную картину и могли в 1 клик распечатать PDF за день, неделю или месяц.
-        </p>
+  <!-- BAND 04: STATISTICS & CALCULATOR -->
+  <section id="stats-lab" class="band band-alt reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-idx">04 / Статистика и PDF</span>
+        <div>
+          <h2>Реальные цифры в моменте — и готовый отчёт для врача</h2>
+          <p>Облачные графики со временем сглаживают короткие просадки. GlucoSta бережно хранит минутные показания локально и формирует чистый отчёт PDF / Excel за день, неделю или месяц.</p>
+        </div>
       </div>
 
-      <div class="stats-card">
+      <div class="panel-box">
         <div class="sc-toolbar">
           <div class="sc-switch">
             <button type="button" id="st-btn-smooth" class="chip-btn">Усреднённый график</button>
@@ -305,18 +295,21 @@
         <svg id="st-svg" viewBox="0 0 860 210" width="100%" aria-label="Сравнение усреднённого графика и детальной статистики"></svg>
         <p id="st-caption" class="sc-caption"></p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SECTION 5: OPTIONAL INSULIN & FOOD CALCULATOR -->
-    <section id="calc-lab" class="sec reveal">
-      <div class="sec-intro">
-        <span class="sec-kicker">Умный помощник (по желанию)</span>
-        <h2>Видите траекторию сахара заранее — после укола и еды</h2>
-        <p>Укажите ХЕ или просто вес продукта в граммах и углеводы на 100 г — GlucoSta построит ожидаемую кривую и предупредит, если расчёт выходит за безопасные пределы.</p>
+  <section id="calc-lab" class="band reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-idx">05 / Модуль прогноза</span>
+        <div>
+          <h2>Видите траекторию заранее — после укола и еды</h2>
+          <p>Укажите ХЕ или вес продукта и углеводы на 100 г — GlucoSta построит ожидаемую кривую и предупредит, если расчёт выходит за безопасные пределы. Модуль полностью отключаемый.</p>
+        </div>
       </div>
 
-      <div class="calc-card">
-        <div class="calc-controls">
+      <div class="panel-box calc-grid">
+        <div>
           <div class="lp-chips" id="calc-presets">
             <button type="button" class="chip-btn active" data-p="lunch">Обед: 6.2 + 4 ед. + 4 ХЕ</button>
             <button type="button" class="chip-btn" data-p="chips">Чипсы 70 г (3.6 ХЕ)</button>
@@ -340,112 +333,154 @@
           <div id="c-verdict" class="c-verdict">Ожидается ~6.2 ммоль/л через 4 ч</div>
         </div>
 
-        <div class="calc-chart-wrap">
+        <div>
           <svg id="c-svg" viewBox="0 0 430 210" width="100%" aria-label="График прогноза инсулина и еды"></svg>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SECTION 6: MODULAR SETTINGS -->
-    <section id="modular" class="sec reveal">
-      <div class="sec-intro">
-        <span class="sec-kicker">Гибкая настройка</span>
-        <h2>Ничего лишнего — соберите свой идеальный набор</h2>
-        <p>Каждый модуль включается независимо. На шприц-ручках без помпы или нужен только минималистичный бейдж? Просто оставьте выключенным то, чем не пользуетесь.</p>
+  <!-- BAND 06: PORTAL GUIDES HUB (Gateway into guides.html!) -->
+  <section id="guides-hub" class="band band-alt reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-idx">06 / База знаний</span>
+        <div>
+          <h2>Подробные инструкции и настройка</h2>
+          <p>Отдельный раздел портала с пошаговыми руководствами для FreeStyle Libre 2 (РФ), других датчиков через Nightscout / xDrip+, семейного доступа и PDF-отчётов.</p>
+        </div>
       </div>
 
-      <div class="mod-grid">
-        <div class="mod-item">
-          <div class="mod-top"><strong>Плавающий виджет</strong><span class="mod-badge on">По желанию</span></div>
-          <p>Можно оставить только цифру на иконке браузера или скрывать виджет на выбранных сайтах (YouTube, игры, презентации).</p>
-        </div>
-        <div class="mod-item">
-          <div class="mod-top"><strong>Трекер канюли помпы</strong><span class="mod-badge opt">Отключается</span></div>
-          <p>Удобен для пользователей инсулиновых помп: «Заменил сейчас» или выбор даты и времени суток. Без помпы скрыт.</p>
-        </div>
-        <div class="mod-item">
-          <div class="mod-top"><strong>Калькулятор инсулина и ХЕ</strong><span class="mod-badge opt">Отключается</span></div>
-          <p>Оценивает траекторию после укола и еды. Если нужен только чистый мониторинг — выключается в 1 клик.</p>
-        </div>
-        <div class="mod-item">
-          <div class="mod-top"><strong>Стильные уведомления</strong><span class="mod-badge on">Настраивается</span></div>
-          <p>Аккуратные оповещения в стиле выбранной темы с автозакрытием и кнопкой приглушения на 30 минут.</p>
-        </div>
-        <div class="mod-item">
-          <div class="mod-top"><strong>Пороги и единицы</strong><span class="mod-badge on">ммоль/л · мг/дл</span></div>
-          <p>Точная настройка целевого коридора, критических границ, частоты опроса и защиты от устаревших цифр.</p>
-        </div>
-        <div class="mod-item">
-          <div class="mod-top"><strong>Приватность по умолчанию</strong><span class="mod-badge on">100% локально</span></div>
-          <p>Логин, пароль и вся статистика хранятся только на вашем компьютере и напрямую общаются с <code>api.libreview.ru</code>.</p>
-        </div>
+      <div class="bento-2">
+        <a href="guides.html#libre-ru" class="bento-cell">
+          <span class="cell-k">Инструкция 01</span>
+          <h3>Подключение FreeStyle Libre 2 (Россия · api.libreview.ru)</h3>
+          <p>Как за 2 минуты создать аккаунт наблюдателя в LibreLinkUp, принять приглашение и войти в GlucoSta без ошибок.</p>
+          <span class="cell-link">Открыть руководство →</span>
+        </a>
+        <a href="guides.html#other-sensors" class="bento-cell">
+          <span class="cell-k">Инструкция 02</span>
+          <h3>Sibionics, Ottai, CT14/СТ214, Dexcom через Nightscout / xDrip+</h3>
+          <p>Как подключить к GlucoSta практически любой современный датчик мониторинга через локальный Juggluco, xDrip+ или облако Nightscout.</p>
+          <span class="cell-link">Открыть руководство →</span>
+        </a>
+        <a href="guides.html#family-link" class="bento-cell">
+          <span class="cell-k">Инструкция 03</span>
+          <h3>Семейный контроль и конфиг-ссылка glucosta://v1/...</h3>
+          <p>Как настроить мониторинг на компьютере супруга, родителей или на втором рабочем месте одной ссылкой за 5 секунд.</p>
+          <span class="cell-link">Открыть руководство →</span>
+        </a>
+        <a href="guides.html#faq" class="bento-cell">
+          <span class="cell-k">Инструкция 04</span>
+          <h3>Отчёты врачу, трекер канюли и частые вопросы (FAQ)</h3>
+          <p>Почему цифра перечёркивается при задержке, как скрыть виджет на выбранных сайтах и как распечатать идеальный PDF.</p>
+          <span class="cell-link">Перейти к вопросам →</span>
+        </a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SECTION 7: VERSION CHANGELOG (Clean release history!) -->
-    <section id="changelog" class="sec reveal">
-      <div class="sec-intro">
-        <span class="sec-kicker">Развитие продукта</span>
-        <h2>История обновлений версий</h2>
+  <!-- BAND 07: MODULAR ARCHITECTURE -->
+  <section id="modular" class="band reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-idx">07 / Модульность</span>
+        <div>
+          <h2>Ничего лишнего — оставьте только то, что нужно вам</h2>
+          <p>Каждый модуль работает независимо. На шприц-ручках без помпы или нужен только бейдж? Просто отключите лишнее.</p>
+        </div>
       </div>
-      <div class="cl-list">
-        <div class="cl-item">
+
+      <div class="bento-3">
+        <div class="bento-cell">
+          <div class="mod-head"><h3>Плавающий виджет</h3><span class="mod-pill on">По желанию</span></div>
+          <p>Можно оставить только цифру на иконке браузера или скрывать виджет на выбранных доменах.</p>
+        </div>
+        <div class="bento-cell">
+          <div class="mod-head"><h3>Трекер канюли помпы</h3><span class="mod-pill">Отключается</span></div>
+          <p>«Заменил сейчас» или выбор даты и времени суток. Тем, кто без помпы, не мешает и скрыт.</p>
+        </div>
+        <div class="bento-cell">
+          <div class="mod-head"><h3>Калькулятор инсулина и ХЕ</h3><span class="mod-pill">Отключается</span></div>
+          <p>Оценивает траекторию после укола и еды. При необходимости выключается в 1 клик.</p>
+        </div>
+        <div class="bento-cell">
+          <div class="mod-head"><h3>Встроенные уведомления</h3><span class="mod-pill on">Настраивается</span></div>
+          <p>Аккуратные оповещения в стиле выбранной темы с автозакрытием и приглушением на 30 минут.</p>
+        </div>
+        <div class="bento-cell">
+          <div class="mod-head"><h3>Пороги и единицы</h3><span class="mod-pill on">ммоль/л · мг/дл</span></div>
+          <p>Гибкая настройка целевого коридора, критических границ, частоты опроса и устаревания.</p>
+        </div>
+        <div class="bento-cell">
+          <div class="mod-head"><h3>Приватность</h3><span class="mod-pill on">100% локально</span></div>
+          <p>Логин, пароль и вся статистика хранятся строго на вашем ПК и напрямую общаются с сервером датчика.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 08: VERSION CHANGELOG -->
+  <section id="changelog" class="band band-alt reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-idx">08 / Релизы</span>
+        <div>
+          <h2>История обновлений версий</h2>
+        </div>
+      </div>
+
+      <div class="cl-ledger">
+        <div class="cl-row">
           <span class="cl-ver current">v3.8</span>
           <div class="cl-body">
-            <strong>Вкладка «Дизайн» в попапе, 10-минутная дельта, большие кнопки «− / +» и полная изоляция стилей</strong>
-            <p>Добавлена быстрая настройка 11 тем и виджета прямо из попапа; дельта теперь считается за 10 минут для наглядной динамики; виджет защищён от стилей любых сайтов; график большой панели выровнен вровень с текстом; в быстром вводе появились широкие кнопки «− / +».</p>
+            <strong>Панель «Дизайн» по иконке в попапе, 10-минутная дельта и сегментный ввод</strong>
+            <p>Быстрая смена 11 тем и всех параметров виджета компактными иконками прямо в попапе; дельта считается за ~10 минут; виджет защищён от стилей любых сайтов; график большой панели выровнен вровень с текстом; обновлён блок быстрого ввода с кнопками «− / +».</p>
           </div>
         </div>
-        <div class="cl-item">
+        <div class="cl-row">
           <span class="cl-ver">v3.7</span>
           <div class="cl-body">
-            <strong>Отдельный сайт glucosta.ru, облегчённое расширение и готовность к публикации</strong>
-            <p>Сайт вынесен на собственный домен <code>glucosta.ru</code> (с политикой конфиденциальности и Open Graph), расширение очищено от встроенной промо-страницы, все ссылки ведут напрямую на официальный сайт.</p>
+            <strong>Отдельный портал glucosta.ru, политика приватности и релиз для Chrome Web Store</strong>
+            <p>Сайт вынесен на собственный домен <code>glucosta.ru</code> с разделом инструкций и политикой конфиденциальности, расширение облегчено и подготовлено к публикации в магазине.</p>
           </div>
         </div>
-        <div class="cl-item">
+        <div class="cl-row">
           <span class="cl-ver">v3.6</span>
           <div class="cl-body">
-            <strong>Снимки «Поделиться» в цветах выбранной темы, «Ещё нагляднее» и встроенные отчёты</strong>
-            <p>PNG-карточки для мессенджеров теперь подстраиваются под любую из 11 тем оформления; в примерке на сайте появилась кнопка «Ещё нагляднее» для живого показа в углу окна; статистика и отчёты открываются сразу во вкладке настроек без лишнего клика и внутреннего скролла; добавлен интерактивный блок «Другие проекты».</p>
+            <strong>Снимки «Поделиться» в цветах темы и встроенные отчёты в настройках</strong>
+            <p>PNG-карточки для мессенджеров подстраиваются под выбранную из 11 тем; статистика и PDF-отчёты открываются сразу во вкладке настроек без внутреннего скролла.</p>
           </div>
         </div>
-        <div class="cl-item">
+        <div class="cl-row">
           <span class="cl-ver">v3.5</span>
           <div class="cl-body">
-            <strong>Полный перенос настроек ссылкой, угловое превью и экосистема проектов</strong>
-            <p>Конфиг-ссылка <code>glucosta://v1/...</code> теперь переносит инсулин/ХЕ, канюлю и оформление; превью виджета работает в реальном углу экрана; для формы «Кольцо» автоматически отключаются неподдерживаемые поля; исправлен однострочный «Тикер».</p>
+            <strong>Полный перенос настроек ссылкой и реальное угловое превью</strong>
+            <p>Конфиг-ссылка <code>glucosta://v1/...</code> переносит подключение, инсулин/ХЕ, канюлю и дизайн; исправлен однострочный «Тикер».</p>
           </div>
         </div>
-        <div class="cl-item">
-          <span class="cl-ver">v3.3</span>
-          <div class="cl-body">
-            <strong>Уведомления GlucoSta с живым превью и новый порядок настроек</strong>
-            <p>Добавлены встроенные уведомления в стиле выбранной темы с предпросмотром прямо в настройках, выровнены сетки полей, вкладка «Оформление» перенесена перед «Журналом».</p>
-          </div>
-        </div>
-        <div class="cl-item">
+        <div class="cl-row">
           <span class="cl-ver">v3.1</span>
           <div class="cl-body">
             <strong>Ребрендинг GlucoSta.ru, 11 тем (включая Titanium) и 5 форм-факторов</strong>
-            <p>Новое имя, многоцветная палитра и 5 архитектур виджета (Капсула, Средняя, Большая панель, Кольцо, Тикер), умное раскрытие меню вверх/вниз, выбор даты и времени суток для канюли, предупреждения <code>&lt; 1.8</code> и <code>&gt; 30.0</code>.</p>
+            <p>Новое имя, многоцветная палитра, 5 архитектур виджета, выбор даты и времени суток для канюли, предупреждения <code>&lt; 1.8</code> и <code>&gt; 30.0</code>.</p>
           </div>
         </div>
-        <div class="cl-item">
+        <div class="cl-row">
           <span class="cl-ver">v3.0</span>
           <div class="cl-body">
             <strong>Локальная статистика, PDF/Excel-отчёты, шеринг картинкой и вес еды</strong>
-            <p>Появились окна 1ч–24ч, 3-вкладочный попап без скролла, сохранение минутных замеров, генерация PNG-карточки в буфер обмена, трекер канюли помпы и расчёт ХЕ по весу продукта (г) и углеводам на 100 г.</p>
+            <p>Окна 1ч–24ч, 3-вкладочный попап, сохранение минутных замеров, генерация PNG-карточки, трекер канюли и расчёт ХЕ по весу продукта (г) и углеводам на 100 г.</p>
           </div>
         </div>
-        <div class="cl-item">
+        <div class="cl-row">
           <span class="cl-ver">v2.0</span>
           <div class="cl-body">
             <strong>Российский сервер api.libreview.ru, журнал диагностики и модель IOB/COB</strong>
-            <p>Подключён нативный российский домен Abbott, добавлен безопасный диагностический журнал и первый расчётный модуль инсулина и углеводов.</p>
+            <p>Подключён нативный российский домен Abbott, добавлен безопасный диагностический журнал и расчётный модуль инсулина и углеводов.</p>
           </div>
         </div>
-        <div class="cl-item">
+        <div class="cl-row">
           <span class="cl-ver">v1.0</span>
           <div class="cl-body">
             <strong>Первый релиз</strong>
@@ -453,16 +488,20 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- SECTION 8: OTHER PROJECTS (Stylized Dwina Medallion + Oversized Skvorling Mascot) -->
-    <section id="ecosystem" class="sec reveal">
-      <div class="sec-intro">
-        <span class="sec-kicker">Экосистема</span>
-        <h2>Другие проекты</h2>
+  <!-- BAND 09: OTHER PROJECTS (Dwina Pendant + Skvorling Oversized Mascot) -->
+  <section id="ecosystem" class="band reveal">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-idx">09 / Экосистема</span>
+        <div>
+          <h2>Другие проекты</h2>
+        </div>
       </div>
+
       <div class="eco-grid">
-        <!-- Project 1: Dwina Ozon Medallions (Stylized graphic version of real frosted pendant) -->
         <div class="eco-card eco-ozon">
           <div class="eco-top">
             <span class="eco-tag eco-tag-warm">Скоро на Ozon · Dwina</span>
@@ -492,18 +531,9 @@
                   <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.65"/>
                 </linearGradient>
               </defs>
-
-              <!-- Thin black cord looping out left from the Star-of-Life bead -->
-              <path d="M 52 74 C 24 68, 12 42, 26 24 C 42 6, 86 12, 118 28"
-                    fill="none" stroke="#18181B" stroke-width="2.2" stroke-linecap="round" opacity="0.84"/>
-              <path d="M 50 76 C 18 82, 14 106, 36 116 C 58 124, 92 114, 110 100"
-                    fill="none" stroke="#27272A" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
-
-              <!-- Tight V-cord strands connecting transparent bail straight into the red bead (just like real photo!) -->
-              <path d="M 96 63 L 64 70 M 96 81 L 64 76"
-                    fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
-
-              <!-- Red 3D Star-of-Life bead seated right next to the pendant bail -->
+              <path d="M 52 74 C 24 68, 12 42, 26 24 C 42 6, 86 12, 118 28" fill="none" stroke="#18181B" stroke-width="2.2" stroke-linecap="round" opacity="0.84"/>
+              <path d="M 50 76 C 18 82, 14 106, 36 116 C 58 124, 92 114, 110 100" fill="none" stroke="#27272A" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+              <path d="M 96 63 L 64 70 M 96 81 L 64 76" fill="none" stroke="#18181B" stroke-width="2.5" stroke-linecap="round"/>
               <g transform="translate(56, 73) rotate(-6)">
                 <g fill="#991B1B" transform="translate(1.2, 1.8)">
                   <rect x="-4.2" y="-13" width="8.4" height="26" rx="2"/>
@@ -516,26 +546,13 @@
                   <rect x="-4.2" y="-13" width="8.4" height="26" rx="2" transform="rotate(120)"/>
                 </g>
               </g>
-
-              <!-- Frosted acrylic rectangular pendant (NO artificial drop shadow!) -->
               <g transform="translate(202, 66) rotate(-5)">
-                <!-- Outer clear acrylic edge -->
                 <rect x="-94" y="-40" width="188" height="80" rx="13" fill="#CBD5E1" stroke="#FFFFFF" stroke-width="2"/>
-                <!-- Frosted translucent inner face -->
                 <rect x="-90" y="-36" width="180" height="72" rx="10" fill="url(#medBody)" stroke="rgba(255,255,255,0.92)" stroke-width="1.2"/>
-                <!-- Subtle top-left sheen -->
                 <rect x="-90" y="-36" width="180" height="72" rx="10" fill="url(#medShine)"/>
-
-                <!-- Transparent side loop / bail on left -->
                 <rect x="-108" y="-13" width="28" height="26" rx="6" fill="url(#medLoop)" stroke="#FFFFFF" stroke-width="1.6" opacity="0.94"/>
                 <rect x="-102" y="-7" width="12" height="14" rx="3.5" fill="#1E293B" opacity="0.18"/>
-
-                <!-- Bold raised red lettering: ДИАБЕТ -->
-                <text x="5" y="-5" text-anchor="middle" fill="#C81E1E"
-                      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
-                      font-size="30" font-weight="900" letter-spacing="1.1">ДИАБЕТ</text>
-
-                <!-- Raised red Star of Life on bottom-left -->
+                <text x="5" y="-5" text-anchor="middle" fill="#C81E1E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="900" letter-spacing="1.1">ДИАБЕТ</text>
                 <g transform="translate(-51, 18)">
                   <g fill="#C81E1E">
                     <rect x="-4" y="-12.5" width="8" height="25" rx="1.8"/>
@@ -543,11 +560,7 @@
                     <rect x="-4" y="-12.5" width="8" height="25" rx="1.8" transform="rotate(120)"/>
                   </g>
                 </g>
-
-                <!-- Bold raised red lettering: ТИП 1 / ТИП 2 -->
-                <text id="med-svg-type" x="28" y="28" text-anchor="middle" fill="#C81E1E"
-                      font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif"
-                      font-size="29" font-weight="900" letter-spacing="1.1">ТИП 1</text>
+                <text id="med-svg-type" x="28" y="28" text-anchor="middle" fill="#C81E1E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-size="29" font-weight="900" letter-spacing="1.1">ТИП 1</text>
               </g>
             </svg>
           </div>
@@ -556,17 +569,14 @@
             <li>Если станет плохо на улице — окружающие и скорая сразу поймут причину.</li>
             <li>Матовый акрил и объёмные красные буквы — читается за секунду.</li>
           </ul>
-
           <a href="https://www.ozon.ru/seller/dwina/" target="_blank" rel="noopener noreferrer" class="eco-cta">Магазин Dwina на Ozon →</a>
         </div>
 
-        <!-- Project 2: Skvorling with oversized centered mascot in top-right corner -->
         <div class="eco-card eco-skv">
-          <img src="assets/skvorling-mascot.png" alt="Маскот Скворлинг" class="skv-corner-mascot" width="76" height="76">
+          <img src="assets/skvorling-mascot.png" alt="Маскот Скворлинг" class="skv-corner-mascot" width="78" height="78">
           <div class="eco-top">
             <span class="eco-tag">Расширение · Бесплатно</span>
           </div>
-
           <h3>Скворлинг — английский в фоне</h3>
 
           <div class="skv-demo-box">
@@ -584,55 +594,23 @@
             <li>Мягко подставляет английские слова в нужной форме прямо на сайтах.</li>
             <li>Перевод и озвучка при наведении — без зубрёжки и уроков.</li>
           </ul>
-
           <a href="https://skvorling.ru" target="_blank" rel="noopener noreferrer" class="eco-cta">Открыть skvorling.ru →</a>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- INSTALL: 3-STEP VISUAL FLOW + FINAL CTA -->
-    <section id="install" class="sec reveal">
-      <div class="install-panel">
-        <div class="inst-header">
-          <div>
-            <span class="sec-kicker">Быстрый старт</span>
-            <h2>Запуск занимает меньше 1 минуты</h2>
-          </div>
-          <span class="inst-free-badge">Бесплатно · Chrome / Яндекс / Edge</span>
-        </div>
-
-        <div class="inst-steps">
-          <div class="inst-step">
-            <span class="inst-num">1</span>
-            <strong>Распакуйте архив</strong>
-            <p>Сохраните папку расширения <code>glucosta-chrome-store-v3.8.0.zip</code> в удобном месте на компьютере.</p>
-          </div>
-          <div class="inst-step">
-            <span class="inst-num">2</span>
-            <strong>Загрузите в браузер</strong>
-            <p>Откройте <code>chrome://extensions</code> (или <code>browser://extensions</code>), включите «Режим разработчика» и выберите папку.</p>
-          </div>
-          <div class="inst-step">
-            <span class="inst-num">3</span>
-            <strong>Подключите датчик</strong>
-            <p>Введите логин <strong>LibreLinkUp (Россия · api.libreview.ru)</strong> или вставьте готовую конфиг-ссылку.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SUPPORT & SPONSORS (Classic honest free-project support block) -->
-    <section id="support" class="sec reveal">
-      <div class="support-card">
+  <!-- BAND 10: SUPPORT & SPONSORS -->
+  <section id="support" class="band band-alt reveal">
+    <div class="container">
+      <div class="support-grid">
         <div class="sup-main">
-          <span class="sec-kicker">Поддержка проекта</span>
+          <span class="sec-idx" style="display:block; margin-bottom:8px;">Поддержка проекта</span>
           <h2>GlucoSta бесплатный — но материальная поддержка очень нужна</h2>
           <p>
             Сервис создан для людей и работает без подписок и рекламы, без скрытых платежей. Если GlucoSta помогает вам или вашим близким и у вас есть возможность поддержать разработку — свяжитесь с нами. По вашему желанию мы укажем ваше имя на этой странице в разделе спонсоров проекта.
           </p>
-          <div class="sup-actions">
-            <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="btn-solid">Связаться и поддержать →</a>
-          </div>
+          <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="btn-primary">Связаться и поддержать →</a>
         </div>
 
         <div class="sup-sponsors">
@@ -645,15 +623,18 @@
           </p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <footer class="footer">
+  <!-- PORTAL FOOTER -->
+  <footer class="portal-footer">
+    <div class="pf-inner">
       <div>
-        <strong>GlucoSta.ru</strong> — Статус и статистика Вашей глюкозы · Автор проекта: <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="foot-link">chikulev.ru</a> · <a href="privacy.html" class="foot-link">Конфиденциальность</a>
+        <strong>GlucoSta.ru</strong> — Статус и статистика Вашей глюкозы · Автор: <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="foot-link">chikulev.ru</a> · <a href="guides.html" class="foot-link">Инструкции</a> · <a href="articles.html" class="foot-link">Статьи</a> · <a href="privacy.html" class="foot-link">Конфиденциальность</a>
       </div>
       <span>Информационный инструмент · Не является медицинским изделием и не заменяет консультацию врача.</span>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
   <!-- Live Corner Widget Preview ("Ещё нагляднее") -->
   <div id="wl-live-corner" class="wl-live-corner hidden" aria-live="polite">

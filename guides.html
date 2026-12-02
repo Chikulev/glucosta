@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru" data-ltheme="glass">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Инструкции и база знаний — GlucoSta.ru</title>
+  <meta name="description" content="Пошаговые инструкции GlucoSta.ru: подключение FreeStyle Libre 2 (Россия), Sibionics/Ottai/CT14 через Nightscout и xDrip+, семейный доступ по ссылке, PDF-отчёты и частые вопросы.">
+  <link rel="canonical" href="https://glucosta.ru/guides.html">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="portal-header">
+    <div class="ph-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">G</span>
+        <span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span>
+      </a>
+
+      <nav class="portal-nav" aria-label="Основная навигация">
+        <a href="index.html">Обзор</a>
+        <a href="guides.html" class="active">Инструкции</a>
+        <a href="articles.html">Статьи</a>
+        <a href="index.html#changelog">Обновления</a>
+        <a href="index.html#ecosystem">Проекты</a>
+      </nav>
+
+      <div class="theme-bar" role="group" aria-label="Тема портала">
+        <button type="button" class="th-pill active" data-lt="glass" title="Тема: Фарфор" aria-label="Фарфор">○</button>
+        <button type="button" class="th-pill" data-lt="graphite" title="Тема: Графит" aria-label="Графит">■</button>
+        <button type="button" class="th-pill" data-lt="summer" title="Тема: Тёплая" aria-label="Тёплая">▲</button>
+        <button type="button" class="th-pill" data-lt="asphalt" title="Тема: Асфальт" aria-label="Асфальт">◆</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-band" style="padding: 36px 0 38px;">
+    <div class="container">
+      <div class="eyebrow"><span class="live-dot"></span><span>База знаний GlucoSta.ru</span></div>
+      <h1 style="font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 10px;">Инструкции по установке и настройке</h1>
+      <p class="hero-lead" style="margin-bottom: 0;">Пошаговые руководства без сложных терминов: подключение FreeStyle Libre 2 (Россия), других датчиков через Nightscout / xDrip+, семейного доступа и PDF-отчётов.</p>
+    </div>
+  </section>
+
+  <main class="container docs-layout">
+    <aside class="docs-toc" aria-label="Содержание инструкций">
+      <div class="toc-title">Содержание</div>
+      <nav>
+        <a href="#install">1. Установка расширения</a>
+        <a href="#libre-ru">2. FreeStyle Libre 2 (РФ)</a>
+        <a href="#other-sensors">3. Другие датчики (xDrip+ / Nightscout)</a>
+        <a href="#family-link">4. Семейный доступ ссылкой</a>
+        <a href="#reports-guide">5. Статистика и PDF врачу</a>
+        <a href="#calc-cannula">6. Инсулин, ХЕ и канюля</a>
+        <a href="#faq">7. Частые вопросы (FAQ)</a>
+      </nav>
+    </aside>
+
+    <div class="docs-main">
+      <article id="install" class="doc-article">
+        <span class="cell-k">Шаг 01</span>
+        <h2>Установка в Chrome, Яндекс Браузер и Edge</h2>
+        <p>Расширение работает во всех браузерах на движке Chromium (Google Chrome, Яндекс Браузер, Microsoft Edge, Opera, Vivaldi, Brave).</p>
+        <ol class="doc-steps">
+          <li><strong>Через магазин расширений Chrome Web Store</strong> (рекомендуется) — нажмите «Установить» на странице GlucoSta, расширение будет обновляться автоматически.</li>
+          <li><strong>Ручная установка из архива:</strong> распакуйте архив расширения в постоянную папку на компьютере (не удаляйте её после установки).</li>
+          <li>Откройте <code>chrome://extensions</code> (в Яндекс Браузере — <code>browser://extensions</code>), включите переключатель «Режим разработчика» в правом верхнем углу и нажмите «Загрузить распакованное расширение».</li>
+          <li>Закрепите иконку <strong>GlucoSta</strong> булавкой на панели браузера, чтобы цветной бейдж с цифрой был виден на любой вкладке.</li>
+        </ol>
+      </article>
+
+      <article id="libre-ru" class="doc-article">
+        <span class="cell-k">Шаг 02</span>
+        <h2>Подключение FreeStyle Libre 2 (Россия · api.libreview.ru)</h2>
+        <p>Для работы GlucoSta нужен отдельный бесплатный аккаунт наблюдателя <strong>LibreLinkUp</strong> — это официальный способ Abbott для просмотра данных на другом устройстве.</p>
+        <ol class="doc-steps">
+          <li>На телефоне в официальном приложении <strong>«FreeStyle Libre 2 - RU»</strong> откройте меню ☰ → <strong>«Подключённые приложения»</strong> → <strong>LibreLinkUp</strong> → «Подключиться».</li>
+          <li>Отправьте приглашение на свой второй email (или email супруга / родителя).</li>
+          <li>Установите на телефон приложение <strong>LibreLinkUp</strong>, зарегистрируйтесь под этим вторым email и <strong>примите приглашение</strong> (должны появиться показания датчика).</li>
+          <li>В браузере откройте настройки <strong>GlucoSta</strong> → вкладка <strong>«Подключение»</strong> → выберите <code>LibreLinkUp</code>, регион <strong>Россия (api.libreview.ru)</strong> (или «Автоопределение»), введите email и пароль от аккаунта LibreLinkUp и нажмите «Проверить подключение».</li>
+        </ol>
+        <div class="doc-note">
+          <strong>Важно:</strong> если вы входите впервые, достаточно один раз принять пользовательское соглашение в мобильном приложении LibreLinkUp — после этого GlucoSta подключится мгновенно.
+        </div>
+      </article>
+
+      <article id="other-sensors" class="doc-article">
+        <span class="cell-k">Шаг 03</span>
+        <h2>Другие датчики: Sibionics, Ottai, CT14 / СТ214, Dexcom, LinX</h2>
+        <p>Большинство современных систем мониторинга в диабетическом сообществе подключаются через универсальный протокол <strong>Nightscout API</strong> — и GlucoSta уже умеет с ним работать из коробки.</p>
+        <ol class="doc-steps">
+          <li><strong>Если используете xDrip+ или Juggluco на Android:</strong> включите в приложении локальный веб-сервер (Nightscout / Web Server) или выгрузку в ваш личный Nightscout.</li>
+          <li><strong>Если датчик работает через личный облачный Nightscout:</strong> откройте в настройках GlucoSta вкладку «Подключение» → выберите режим <code>Nightscout / Juggluco</code>.</li>
+          <li>Укажите URL вашего Nightscout (например <code>https://my-site.herokuapp.com</code>) или нажмите пресет <code>http://127.0.0.1:17580</code> для локального Juggluco и при необходимости введите <code>API_SECRET</code>.</li>
+          <li>Нажмите «Сохранить настройки» — GlucoSta запросит разрешение браузера на ваш адрес и сразу начнёт получать данные.</li>
+        </ol>
+      </article>
+
+      <article id="family-link" class="doc-article">
+        <span class="cell-k">Шаг 04</span>
+        <h2>Семейный контроль и перенос за 5 секунд (glucosta://v1/...)</h2>
+        <p>Чтобы не вводить заново логин, пороги, параметры инсулина и оформление на компьютере жены, мужа, родителей или на работе:</p>
+        <ol class="doc-steps">
+          <li>Откройте <strong>Настройки → Подключение → Перенос настроек одной ссылкой</strong>.</li>
+          <li>Нажмите <strong>«Скопировать конфиг-ссылку»</strong> — сформируется строка вида <code>glucosta://v1/...</code>, содержащая подключение, целевой коридор, калькулятор, канюлю и все настройки дизайна.</li>
+          <li>На втором компьютере установите GlucoSta, вставьте эту строку в поле импорта и нажмите «Импортировать настройки».</li>
+        </ol>
+        <div class="doc-note">
+          <strong>Безопасность:</strong> если вы пересылаете ссылку в открытом чате, снимите галочку «Включить пароль в ссылку» — тогда на втором ПК достаточно будет ввести только пароль.
+        </div>
+      </article>
+
+      <article id="reports-guide" class="doc-article">
+        <span class="cell-k">Шаг 05</span>
+        <h2>Статистика, защита от устаревания и PDF-отчёт врачу</h2>
+        <p>Официальное облако со временем усредняет график — из-за этого короткое снижение до 3.3 ммоль/л, которое вы быстро купировали, может исчезнуть из истории. GlucoSta сохраняет минутные точки прямо на вашем компьютере.</p>
+        <ol class="doc-steps">
+          <li>Откройте <strong>Настройки → Статистика и отчёты</strong> — интерактивный отчёт сразу открывается прямо во вкладке.</li>
+          <li>Выберите период: <strong>День (24ч)</strong>, <strong>Неделя (7д)</strong> или <strong>Месяц (30д)</strong>.</li>
+          <li>Нажмите <strong>«Сохранить PDF / Печать»</strong> — страница автоматически переключится в чистый белый клинический вид без лишних кнопок.</li>
+          <li>Для работы в таблицах нажмите <strong>«CSV (Excel)»</strong>, а для резервной копии на другой ПК — <strong>«Бэкап JSON»</strong>.</li>
+        </ol>
+      </article>
+
+      <article id="calc-cannula" class="doc-article">
+        <span class="cell-k">Шаг 06</span>
+        <h2>Калькулятор инсулина/ХЕ, вес еды и трекер канюли</h2>
+        <p>Оба модуля опциональны и отключаются во вкладке <strong>«Контроль, пороги и помпа»</strong>, если вам нужен только чистый мониторинг.</p>
+        <ol class="doc-steps">
+          <li><strong>Быстрый ввод с виджета:</strong> кликните по плавающему виджету на любой странице → нажмите <code>+ Ввод</code>. Можно ввести готовые ХЕ или переключиться на <strong>«Вес (г) + Угл/100г»</strong>.</li>
+          <li><strong>Углеводы по скорости:</strong> выберите <code>Быстрые</code>, <code>Средние</code> или <code>Медленные</code> — пунктирная линия прогноза на графике учтёт профиль усвоения.</li>
+          <li><strong>Защита от опечаток:</strong> если расчёт уходит ниже <code>1.8</code> или выше <code>30.0 ммоль/л</code>, калькулятор выведет явное предупреждение.</li>
+          <li><strong>Канюля помпы:</strong> отмечайте замену кнопкой «Сейчас» или выбирайте дату и время суток («Утро / День / Вечер / Ночь»).</li>
+        </ol>
+      </article>
+
+      <article id="faq" class="doc-article">
+        <span class="cell-k">Шаг 07</span>
+        <h2>Частые вопросы (FAQ)</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Безопасно ли вводить логин и пароль LibreLinkUp?</summary>
+            <p>Да. У GlucoSta нет собственных серверов — ваши учётные данные хранятся только локально в <code>chrome.storage.local</code> на вашем компьютере и отправляются напрямую на официальный домен <code>api.libreview.ru</code>. Подробнее — в <a href="privacy.html" class="foot-link">Политике конфиденциальности</a>.</p>
+          </details>
+          <details>
+            <summary>Почему цифра стала серой и перечёркнутой?</summary>
+            <p>Это встроенная защита от «застывших» показаний: если телефон не присылал свежих данных дольше заданного порога (по умолчанию 15 минут), GlucoSta специально перечёркивает цифру, чтобы вы случайно не приняли старый показатель за актуальный.</p>
+          </details>
+          <details>
+            <summary>Как быстро сменить дизайн или скрыть виджет на YouTube / в играх?</summary>
+            <p>Для быстрой смены темы, формы и материала виджета нажмите иконку <code>◐</code> в правом верхнем углу попапа. Чтобы скрыть виджет на конкретных сайтах, впишите их домены (например <code>youtube.com</code>) в поле исключений во вкладке «Оформление и виджет».</p>
+          </details>
+          <details>
+            <summary>Что означает дельта «Δ +0.4/10м»?</summary>
+            <p>Это изменение уровня глюкозы примерно за последние 10 минут (в отличие от минутной разницы, 10-минутная дельта наглядно показывает реальную скорость роста или снижения).</p>
+          </details>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="portal-footer">
+    <div class="pf-inner">
+      <div>
+        <strong>GlucoSta.ru</strong> — Статус и статистика Вашей глюкозы · <a href="index.html" class="foot-link">Главная</a> · <a href="privacy.html" class="foot-link">Конфиденциальность</a> · Автор: <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="foot-link">chikulev.ru</a>
+      </div>
+      <span>Информационный инструмент · Не является медицинским изделием.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
