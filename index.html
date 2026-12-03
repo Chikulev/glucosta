@@ -7,22 +7,22 @@
   <meta name="description" content="Бесплатное локальное расширение для браузера: баланс и статистика глюкозы FreeStyle Libre 2 (Россия) и Nightscout в углу экрана, защита от устаревших цифр, поминутная история и PDF-отчёты.">
   <meta name="theme-color" content="#0A8F6B">
   <link rel="canonical" href="https://glucosta.ru/">
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=420">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=430">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://glucosta.ru/">
   <meta property="og:title" content="GlucoSta.ru — Статус и Статистика Вашей Глюкозы">
   <meta property="og:description" content="Баланс всегда перед глазами, пока вы просто работаете. Локально, бесплатно, без сторонних серверов.">
-  <meta property="og:image" content="https://glucosta.ru/assets/og-card.png?v=420">
+  <meta property="og:image" content="https://glucosta.ru/assets/og-card.png?v=430">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="theme-init.js?v=420"></script>
-  <link rel="stylesheet" href="styles.css?v=420">
+  <script src="theme-init.js?v=430"></script>
+  <link rel="stylesheet" href="styles.css?v=430">
 </head>
 <body>
   <!-- FULL-BLEED PORTAL HEADER -->
   <header class="portal-header">
     <div class="ph-inner">
       <a href="index.html" class="brand">
-        <img src="assets/favicon.png?v=420" alt="GlucoSta" class="brand-img" width="28" height="28">
+        <img src="assets/favicon.png?v=430" alt="GlucoSta" class="brand-img" width="28" height="28">
         <span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span>
       </a>
 
@@ -65,7 +65,7 @@
           <strong>GlucoSta</strong> — расширение для браузера на компьютере, которое берёт данные напрямую с Вашего датчика (через LibreLinkUp или Nightscout) и показывает актуальный уровень глюкозы, тренд, дельту за 10 минут и мини-график прямо в углу экрана. Для Вашего спокойствия и спокойствия близких.
         </p>
         <div class="hero-cta-row">
-          <a href="downloads/glucosta-v4.2.0.zip" download class="btn-primary">Скачать расширение v4.2.0 ↓</a>
+          <a href="downloads/glucosta-v4.3.0.zip" download class="btn-primary">Скачать расширение v4.3.0 ↓</a>
           <a href="guides.html#install" class="btn-secondary">Инструкция установки</a>
           <a href="#widget-lab" class="btn-secondary">Примерить виджет</a>
         </div>
@@ -285,11 +285,49 @@
     </div>
   </section>
 
-  <!-- BAND 04: STATISTICS & CALCULATOR -->
-  <section id="stats-lab" class="band band-alt reveal" data-num="04">
+    <!-- BAND 04: PICTURE-IN-PICTURE (OVER GAMES & ALL APPS) -->
+  <section id="pip-mode" class="band band-alt reveal" data-num="04">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-idx">04 / Статистика и PDF</span>
+        <span class="sec-idx">04 / Поверх всех окон</span>
+        <div>
+          <h2>Виджет поверх игр и любых программ — режим «Картинка в картинке»</h2>
+          <p>Нужно видеть уровень глюкозы, когда браузер свёрнут? Включите нативный режим «Картинка в картинке» (PiP) — мини-окно GlucoSta выносится за пределы браузера и остаётся на виду поверх игр, видео, Excel, Figma и рабочих приложений.</p>
+        </div>
+      </div>
+
+      <div class="pip-grid">
+        <div class="pip-card">
+          <span class="pip-card-k">Поверх рабочего стола</span>
+          <h3>Работает поверх игр и программ</h3>
+          <p>Перетащите мини-окно в любой угол экрана поверх любимой игры (в режиме «Оконный без рамки») или рабочей программы. Пока PiP открыт, дублирующий виджет внутри браузера прячется автоматически.</p>
+        </div>
+        <div class="pip-card">
+          <span class="pip-card-k">36 комбинаций и ввод +</span>
+          <h3>6 наполнений, 6 стилей и живой прогноз</h3>
+          <p>Переключайте раскладку кнопкой <code>⊞</code> и стиль кнопкой <code>🎨</code> прямо в окне. Наведите курсор на график, чтобы увидеть точное время и значение, или нажмите <code>+</code> для ввода инсулина, ХЕ и веса/100г с прогнозом.</p>
+        </div>
+        <div class="pip-card">
+          <span class="pip-card-k">Простое правило</span>
+          <h3>Не закрывайте браузер и вкладку</h3>
+          <p>Достаточно открыть режим из окна расширения и оставить фоновую вкладку GlucoSta открытой — сам браузер можно свернуть на панель задач. Вкладка автоматически обновляет показания с датчика.</p>
+        </div>
+      </div>
+
+      <div class="pip-warn">
+        <div class="pip-warn-txt">
+          <strong>Важно:</strong> чтобы мини-окно продолжало работать поверх игр и программ, не закрывайте фоновую вкладку GlucoSta и браузер (сворачивать окно браузера можно).
+        </div>
+        <a href="guides.html#pip-guide" class="btn-secondary">Инструкция по PiP →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND 05: STATISTICS & CALCULATOR -->
+  <section id="stats-lab" class="band reveal" data-num="05">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-idx">05 / Статистика и PDF</span>
         <div>
           <h2>Реальные цифры в моменте — и готовый отчёт для врача</h2>
           <p>Облачные графики со временем сглаживают короткие просадки. GlucoSta бережно хранит минутные показания локально и формирует чистый отчёт PDF / Excel за день, неделю или месяц.</p>
@@ -314,10 +352,10 @@
     </div>
   </section>
 
-  <section id="calc-lab" class="band reveal" data-num="05">
+  <section id="calc-lab" class="band band-alt reveal" data-num="06">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-idx">05 / Модуль прогноза</span>
+        <span class="sec-idx">06 / Модуль прогноза</span>
         <div>
           <h2>Видите траекторию заранее — после укола и еды</h2>
           <p>Укажите ХЕ или вес продукта и углеводы на 100 г — GlucoSta построит ожидаемую кривую и предупредит, если расчёт выходит за безопасные пределы. Модуль полностью отключаемый.</p>
@@ -366,10 +404,10 @@
   </section>
 
   <!-- BAND 06: PORTAL GUIDES HUB (Gateway into guides.html!) -->
-  <section id="guides-hub" class="band band-alt reveal" data-num="06">
+  <section id="guides-hub" class="band reveal" data-num="07">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-idx">06 / База знаний</span>
+        <span class="sec-idx">07 / База знаний</span>
         <div>
           <h2>Подробные инструкции и настройка</h2>
           <p>Отдельный раздел портала с пошаговыми руководствами для FreeStyle Libre 2 (РФ), других датчиков через Nightscout / xDrip+, семейного доступа и PDF-отчётов.</p>
@@ -406,10 +444,10 @@
   </section>
 
   <!-- BAND 07: MODULAR ARCHITECTURE -->
-  <section id="modular" class="band reveal" data-num="07">
+  <section id="modular" class="band band-alt reveal" data-num="08">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-idx">07 / Модульность</span>
+        <span class="sec-idx">08 / Модульность</span>
         <div>
           <h2>Ничего лишнего — оставьте только то, что нужно Вам</h2>
           <p>Каждый модуль работает независимо. На шприц-ручках без помпы или нужен только бейдж? Просто отключите лишнее.</p>
@@ -446,10 +484,10 @@
   </section>
 
   <!-- BAND 08: VERSION CHANGELOG -->
-  <section id="changelog" class="band band-alt reveal" data-num="08">
+  <section id="changelog" class="band reveal" data-num="09">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-idx">08 / Релизы</span>
+        <span class="sec-idx">09 / Релизы</span>
         <div>
           <h2>История обновлений версий</h2>
         </div>
@@ -457,7 +495,14 @@
 
       <div class="cl-ledger">
         <div class="cl-row">
-          <span class="cl-ver current">v4.2</span>
+          <span class="cl-ver current">v4.3</span>
+          <div class="cl-body">
+            <strong>Исправлен ввод и живой прогноз в PiP, стабильная однострочная вёрстка, кликабельная ссылка и памятка</strong>
+            <p>Исправлено сохранение инсулина/углеводов и построение пунктирной кривой прогноза с отметкой «сейчас» внутри PiP; убраны подписи «ммоль/л» и лишние тире для ровной однострочной вёрстки во всех 6 раскладках; ссылка <code>GlucoSta.ru</code> в мини-окне стала кликабельной, а на фоновой вкладке появилась крупная памятка не закрывать вкладку и браузер.</p>
+          </div>
+        </div>
+        <div class="cl-row">
+          <span class="cl-ver">v4.2</span>
           <div class="cl-body">
             <strong>36 комбинаций PiP (6 наполнений × 6 стилей) и компактный ввод с весом/угл100</strong>
             <p>Добавлено 6 готовых вариантов наполнения PiP («Классика», «Дзен 62px», «Биржевой график», «Только цифры 6 KPI», «Фокус прогноза», «Шкала коридора») с быстрым переключением кнопкой <code>⊞</code>; полностью пересобран экран ввода в PiP — кнопка «Записать» гарантированно помещается в минимальное окно, а режим «Вес (г) + Угл/100г» вернулся в 1 клик.</p>
@@ -545,10 +590,10 @@
   </section>
 
   <!-- BAND 09: OTHER PROJECTS (Dwina Pendant + Skvorling Oversized Mascot) -->
-  <section id="ecosystem" class="band reveal" data-num="09">
+  <section id="ecosystem" class="band band-alt reveal" data-num="10">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-idx">09 / Экосистема</span>
+        <span class="sec-idx">10 / Экосистема</span>
         <div>
           <h2>Другие проекты</h2>
         </div>
@@ -654,7 +699,7 @@
   </section>
 
   <!-- BAND 10: SUPPORT & SPONSORS -->
-  <section id="support" class="band band-alt reveal">
+  <section id="support" class="band reveal">
     <div class="container">
       <div class="support-grid">
         <div class="sup-main">
@@ -695,6 +740,6 @@
     <div id="wl-corner-slot"></div>
   </div>
 
-  <script src="app.js?v=420"></script>
+  <script src="app.js?v=430"></script>
 </body>
 </html>
