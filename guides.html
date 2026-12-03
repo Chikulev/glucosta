@@ -6,14 +6,15 @@
   <title>Инструкции и база знаний — GlucoSta.ru</title>
   <meta name="description" content="Пошаговые инструкции GlucoSta.ru: подключение FreeStyle Libre 2 (Россия), Sibionics/Ottai/CT14 через Nightscout и xDrip+, семейный доступ по ссылке, PDF-отчёты и частые вопросы.">
   <link rel="canonical" href="https://glucosta.ru/guides.html">
-  <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css?v=388">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=390">
+  <script src="theme-init.js?v=390"></script>
+  <link rel="stylesheet" href="styles.css?v=390">
 </head>
 <body>
   <header class="portal-header">
     <div class="ph-inner">
       <a href="index.html" class="brand">
-        <span class="brand-mark">G</span>
+        <img src="assets/favicon.png?v=390" alt="GlucoSta" class="brand-img" width="28" height="28">
         <span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span>
       </a>
 
@@ -58,10 +59,10 @@
     <div class="docs-main">
       <div class="dl-banner">
         <div>
-          <strong style="font-size:16px; display:block; margin-bottom:3px;">Скачать актуальную версию GlucoSta v3.8.5 (ZIP)</strong>
+          <strong style="font-size:16px; display:block; margin-bottom:3px;">Скачать актуальную версию GlucoSta v3.9.0 (ZIP)</strong>
           <span style="font-size:13px; color:var(--ink-2);">Пока расширение проходит модерацию в Chrome Web Store — установите его вручную за 1 минуту по шагам ниже.</span>
         </div>
-        <a href="downloads/glucosta-v3.8.5.zip" download class="btn-primary">Скачать v3.8.5 ↓</a>
+        <a href="downloads/glucosta-v3.9.0.zip" download class="btn-primary">Скачать v3.9.0 ↓</a>
       </div>
 
       <article id="install" class="doc-article">
@@ -87,7 +88,7 @@
           <li>В браузере откройте настройки <strong>GlucoSta</strong> → вкладка <strong>«Подключение»</strong> → выберите <code>LibreLinkUp</code>, регион <strong>Россия (api.libreview.ru)</strong> (или «Автоопределение»), введите email и пароль от аккаунта LibreLinkUp и нажмите «Проверить подключение».</li>
         </ol>
         <div class="doc-note">
-          <strong>Важно:</strong> если вы входите впервые, достаточно один раз принять пользовательское соглашение в мобильном приложении LibreLinkUp — после этого GlucoSta подключится мгновенно.
+          <strong>Важно:</strong> если Вы входите впервые, достаточно один раз принять пользовательское соглашение в мобильном приложении LibreLinkUp — после этого GlucoSta подключится мгновенно.
         </div>
       </article>
 
@@ -96,10 +97,10 @@
         <h2>Другие датчики: Sibionics, Ottai, CT14 / СТ214, Dexcom, LinX</h2>
         <p>Большинство современных систем мониторинга в диабетическом сообществе подключаются через универсальный протокол <strong>Nightscout API</strong> — и GlucoSta уже умеет с ним работать из коробки.</p>
         <ol class="doc-steps">
-          <li><strong>Если используете xDrip+ или Juggluco на Android:</strong> включите в приложении локальный веб-сервер (Nightscout / Web Server) или выгрузку в ваш личный Nightscout.</li>
+          <li><strong>Если используете xDrip+ или Juggluco на Android:</strong> включите в приложении локальный веб-сервер (Nightscout / Web Server) или выгрузку в Ваш личный Nightscout.</li>
           <li><strong>Если датчик работает через личный облачный Nightscout:</strong> откройте в настройках GlucoSta вкладку «Подключение» → выберите режим <code>Nightscout / Juggluco</code>.</li>
-          <li>Укажите URL вашего Nightscout (например <code>https://my-site.herokuapp.com</code>) или нажмите пресет <code>http://127.0.0.1:17580</code> для локального Juggluco и при необходимости введите <code>API_SECRET</code>.</li>
-          <li>Нажмите «Сохранить настройки» — GlucoSta запросит разрешение браузера на ваш адрес и сразу начнёт получать данные.</li>
+          <li>Укажите URL Вашего Nightscout (например <code>https://my-site.herokuapp.com</code>) или нажмите пресет <code>http://127.0.0.1:17580</code> для локального Juggluco и при необходимости введите <code>API_SECRET</code>.</li>
+          <li>Нажмите «Сохранить настройки» — GlucoSta запросит разрешение браузера на Ваш адрес и сразу начнёт получать данные.</li>
         </ol>
       </article>
 
@@ -113,14 +114,14 @@
           <li>На втором компьютере установите GlucoSta, вставьте эту строку в поле импорта и нажмите «Импортировать настройки».</li>
         </ol>
         <div class="doc-note">
-          <strong>Безопасность:</strong> если вы пересылаете ссылку в открытом чате, снимите галочку «Включить пароль в ссылку» — тогда на втором ПК достаточно будет ввести только пароль.
+          <strong>Безопасность:</strong> если Вы пересылаете ссылку в открытом чате, снимите галочку «Включить пароль в ссылку» — тогда на втором ПК достаточно будет ввести только пароль.
         </div>
       </article>
 
       <article id="reports-guide" class="doc-article">
         <span class="cell-k">Шаг 05</span>
         <h2>Статистика, защита от устаревания и PDF-отчёт врачу</h2>
-        <p>Официальное облако со временем усредняет график — из-за этого короткое снижение до 3.3 ммоль/л, которое вы быстро купировали, может исчезнуть из истории. GlucoSta сохраняет минутные точки прямо на вашем компьютере.</p>
+        <p>Официальное облако со временем усредняет график — из-за этого короткое снижение до 3.3 ммоль/л, которое Вы быстро купировали, может исчезнуть из истории. GlucoSta сохраняет минутные точки прямо на Вашем компьютере.</p>
         <ol class="doc-steps">
           <li>Откройте <strong>Настройки → Статистика и отчёты</strong> — интерактивный отчёт сразу открывается прямо во вкладке.</li>
           <li>Выберите период: <strong>День (24ч)</strong>, <strong>Неделя (7д)</strong> или <strong>Месяц (30д)</strong>.</li>
@@ -132,7 +133,7 @@
       <article id="calc-cannula" class="doc-article">
         <span class="cell-k">Шаг 06</span>
         <h2>Калькулятор инсулина/ХЕ, вес еды и трекер канюли</h2>
-        <p>Оба модуля опциональны и отключаются во вкладке <strong>«Контроль, пороги и помпа»</strong>, если вам нужен только чистый мониторинг.</p>
+        <p>Оба модуля опциональны и отключаются во вкладке <strong>«Контроль, пороги и помпа»</strong>, если Вам нужен только чистый мониторинг.</p>
         <ol class="doc-steps">
           <li><strong>Быстрый ввод с виджета:</strong> кликните по плавающему виджету на любой странице → нажмите <code>+ Ввод</code>. Можно ввести готовые ХЕ или переключиться на <strong>«Вес (г) + Угл/100г»</strong>.</li>
           <li><strong>Углеводы по скорости:</strong> выберите <code>Быстрые</code>, <code>Средние</code> или <code>Медленные</code> — пунктирная линия прогноза на графике учтёт профиль усвоения.</li>
@@ -168,7 +169,7 @@
               <tr>
                 <td><strong>Nightscout не подключается</strong></td>
                 <td>Не выдано разрешение на личный домен или указан <code>http</code> вместо <code>https</code>.</td>
-                <td>Нажмите «Сохранить настройки» во вкладке «Подключение» и подтвердите запрос доступа браузера к вашему адресу.</td>
+                <td>Нажмите «Сохранить настройки» во вкладке «Подключение» и подтвердите запрос доступа браузера к Вашему адресу.</td>
               </tr>
             </tbody>
           </table>
@@ -181,11 +182,11 @@
         <div class="faq-list">
           <details open>
             <summary>Безопасно ли вводить логин и пароль LibreLinkUp?</summary>
-            <p>Да. У GlucoSta нет собственных серверов — ваши учётные данные хранятся только локально в <code>chrome.storage.local</code> на вашем компьютере и отправляются напрямую на официальный домен <code>api.libreview.ru</code>. Подробнее — в <a href="privacy.html" class="foot-link">Политике конфиденциальности</a>.</p>
+            <p>Да. У GlucoSta нет собственных серверов — Ваши учётные данные хранятся только локально в <code>chrome.storage.local</code> на Вашем компьютере и отправляются напрямую на официальный домен <code>api.libreview.ru</code>. Подробнее — в <a href="privacy.html" class="foot-link">Политике конфиденциальности</a>.</p>
           </details>
           <details>
             <summary>Почему цифра стала серой и перечёркнутой?</summary>
-            <p>Это встроенная защита от «застывших» показаний: если телефон не присылал свежих данных дольше заданного порога (по умолчанию 15 минут), GlucoSta специально перечёркивает цифру, чтобы вы случайно не приняли старый показатель за актуальный.</p>
+            <p>Это встроенная защита от «застывших» показаний: если телефон не присылал свежих данных дольше заданного порога (по умолчанию 15 минут), GlucoSta специально перечёркивает цифру, чтобы Вы случайно не приняли старый показатель за актуальный.</p>
           </details>
           <details>
             <summary>Как быстро сменить дизайн или скрыть виджет на YouTube / в играх?</summary>
@@ -203,12 +204,12 @@
   <footer class="portal-footer">
     <div class="pf-inner">
       <div>
-        <strong>GlucoSta.ru</strong> — Статус и статистика Вашей глюкозы · <a href="index.html" class="foot-link">Главная</a> · <a href="privacy.html" class="foot-link">Конфиденциальность</a> · Автор: <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="foot-link">chikulev.ru</a>
+        <strong>GlucoSta.ru</strong> — Статус и Статистика Вашей Глюкозы · <a href="index.html" class="foot-link">Главная</a> · <a href="privacy.html" class="foot-link">Конфиденциальность</a> · Автор: <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="foot-link">chikulev.ru</a>
       </div>
       <span>Информационный инструмент · Не является медицинским изделием.</span>
     </div>
   </footer>
 
-  <script src="app.js?v=388"></script>
+  <script src="app.js?v=390"></script>
 </body>
 </html>

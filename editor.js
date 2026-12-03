@@ -82,16 +82,16 @@
   <meta property="og:url" content="https://glucosta.ru/${filename}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
-  <meta property="og:image" content="https://glucosta.ru/assets/og-card.png?v=388">
+  <meta property="og:image" content="https://glucosta.ru/assets/og-card.png?v=390">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Article","headline":${JSON.stringify(title)},"description":${JSON.stringify(desc)},"inLanguage":"ru","datePublished":"${today}","publisher":{"@type":"Organization","name":"GlucoSta.ru","url":"https://glucosta.ru"}}
   </script>
-  <link rel="stylesheet" href="styles.css?v=388">
+  <link rel="stylesheet" href="styles.css?v=390">
 </head>
 <body>
   <header class="portal-header">
     <div class="ph-inner">
-      <a href="index.html" class="brand"><span class="brand-mark">G</span><span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span></a>
+      <a href="index.html" class="brand"><img src="assets/favicon.png?v=390" alt="GlucoSta" class="brand-img" width="28" height="28"><span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span></a>
       <nav class="portal-nav"><a href="index.html">Обзор</a><a href="guides.html">Инструкции</a><a href="articles.html" class="active">Статьи</a></nav>
       <div class="theme-bar" role="group" aria-label="Тема портала">
         <button type="button" class="th-pill active" data-lt="glass" title="Фарфор">○</button>
@@ -119,7 +119,7 @@
             <strong>Используйте GlucoSta.ru бесплатно</strong>
             <p style="margin:4px 0 0; font-size:13.5px; color:var(--ink-2);">Баланс и статистика глюкозы с вашего датчика прямо в браузере на ПК.</p>
           </div>
-          <a href="downloads/glucosta-v3.8.5.zip" download class="btn-primary">Скачать v3.8.5 ↓</a>
+          <a href="downloads/glucosta-v3.9.0.zip" download class="btn-primary">Скачать v3.9.0 ↓</a>
         </div>
       </div>
     </article>
@@ -127,11 +127,11 @@
 
   <footer class="portal-footer">
     <div class="pf-inner">
-      <div><strong>GlucoSta.ru</strong> — Статус и статистика Вашей глюкозы · <a href="index.html" class="foot-link">Главная</a> · <a href="articles.html" class="foot-link">Статьи</a> · <a href="guides.html" class="foot-link">Инструкции</a></div>
+      <div><strong>GlucoSta.ru</strong> — Статус и Статистика Вашей Глюкозы · <a href="index.html" class="foot-link">Главная</a> · <a href="articles.html" class="foot-link">Статьи</a> · <a href="guides.html" class="foot-link">Инструкции</a></div>
       <span>Автор: <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="foot-link">chikulev.ru</a></span>
     </div>
   </footer>
-  <script src="app.js?v=388"></script>
+  <script src="app.js?v=390"></script>
 </body>
 </html>`;
 

@@ -47,6 +47,26 @@
 
 
 
+
+  // 2. Inline XE Mini-Calculator on article-fchi-he.html (runs before index-only Panorama!)
+  const xeW = el('xe-mc-weight');
+  const xeC = el('xe-mc-carbs');
+  const xeOut = el('xe-mc-out');
+  if (xeW && xeC && xeOut) {
+    const updXe = () => {
+      const w = Math.max(0, Number(xeW.value) || 0);
+      const c = Math.max(0, Math.min(100, Number(xeC.value) || 0));
+      const gramsCarbs = (w * c) / 100;
+      const xe = gramsCarbs / 10;
+      xeOut.textContent = `${xe.toFixed(1)} ХЕ (${gramsCarbs.toFixed(1)} г угл.)`;
+    };
+    xeW.addEventListener('input', updXe);
+    xeW.addEventListener('change', updXe);
+    xeC.addEventListener('input', updXe);
+    xeC.addEventListener('change', updXe);
+    updXe();
+  }
+
   // 3. Scroll Reveal Observer
   const io = new IntersectionObserver(
     (entries) => {
@@ -60,6 +80,8 @@
     { threshold: 0.1 }
   );
   document.querySelectorAll('.reveal').forEach((node) => io.observe(node));
+
+  if (!el('pan-widget')) return;
 
   // 4. Hero Panorama Interactive Desktop Demo + Draggable Widget
   const SIMS = {
@@ -117,22 +139,6 @@
 
   // Drag inside Panorama
   
-  // Inline XE Mini-Calculator on article-fchi-he.html
-  const xeW = el('xe-mc-weight');
-  const xeC = el('xe-mc-carbs');
-  const xeOut = el('xe-mc-out');
-  if (xeW && xeC && xeOut) {
-    const updXe = () => {
-      const w = Math.max(0, Number(xeW.value) || 0);
-      const c = Math.max(0, Math.min(100, Number(xeC.value) || 0));
-      const gramsCarbs = (w * c) / 100;
-      const xe = gramsCarbs / 10;
-      xeOut.textContent = `${xe.toFixed(1)} ХЕ (${gramsCarbs.toFixed(1)} г угл.)`;
-    };
-    xeW.addEventListener('input', updXe);
-    xeC.addEventListener('input', updXe);
-    updXe();
-  }
 
   const pw = el('pan-widget');
   if (!pw) return;
