@@ -7,22 +7,22 @@
   <meta name="description" content="Бесплатное локальное расширение для браузера: баланс и статистика глюкозы FreeStyle Libre 2 (Россия) и Nightscout в углу экрана, защита от устаревших цифр, поминутная история и PDF-отчёты.">
   <meta name="theme-color" content="#0A8F6B">
   <link rel="canonical" href="https://glucosta.ru/">
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=463">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=470">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://glucosta.ru/">
   <meta property="og:title" content="GlucoSta.ru — Статус и Статистика Вашей Глюкозы">
   <meta property="og:description" content="Баланс всегда перед глазами, пока вы просто работаете. Локально, бесплатно, без сторонних серверов.">
-  <meta property="og:image" content="https://glucosta.ru/assets/og-card.png?v=463">
+  <meta property="og:image" content="https://glucosta.ru/assets/og-card.png?v=470">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="theme-init.js?v=463"></script>
-  <link rel="stylesheet" href="styles.css?v=463">
+  <script src="theme-init.js?v=470"></script>
+  <link rel="stylesheet" href="styles.css?v=470">
 </head>
 <body>
   <!-- FULL-BLEED PORTAL HEADER -->
   <header class="portal-header">
     <div class="ph-inner">
       <a href="index.html" class="brand">
-        <img src="assets/favicon.png?v=463" alt="GlucoSta" class="brand-img" width="28" height="28">
+        <img src="assets/favicon.png?v=470" alt="GlucoSta" class="brand-img" width="28" height="28">
         <span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span>
       </a>
 
@@ -65,12 +65,12 @@
           <strong>GlucoSta</strong> — расширение для браузера на компьютере, которое берёт данные напрямую с Вашего датчика (через LibreLinkUp или Nightscout) и показывает актуальный уровень глюкозы, тренд, дельту за 10 минут и мини-график прямо в углу экрана. Для Вашего спокойствия и спокойствия близких.
         </p>
         <div class="hero-cta-row">
-          <a href="downloads/glucosta-v4.6.3.zip" download class="btn-primary">Скачать расширение v4.6.3 ↓</a>
-          <a href="guides.html#install" class="btn-secondary">Инструкция установки</a>
-          <a href="#widget-lab" class="btn-secondary">Примерить виджет</a>
+          <a href="https://chromewebstore.google.com/detail/embejecmcdlkammcjjhapoolmfmmemok" target="_blank" rel="noopener noreferrer" class="btn-primary">Установить из Chrome Web Store →</a>
+          <a href="downloads/glucosta-v4.7.0.zip" download class="btn-secondary">Скачать ZIP v4.7.0 ↓</a>
+          <a href="guides.html#install" class="btn-secondary">Инструкция</a>
         </div>
         <p style="margin:-14px 0 20px; font-size:12.5px; color:var(--mute);">
-          Пока расширение проходит модерацию в Chrome Web Store — его можно скачать архивом и установить за 1 минуту.
+          Официально в Chrome Web Store — установка в 1 клик для Chrome, Яндекс Браузера, Edge, Opera и Brave.
         </p>
         <div class="hero-specs">
           <span><b>Данные с датчика</b> · FreeStyle Libre 2 (РФ) &amp; Nightscout</span>
@@ -495,9 +495,16 @@
 
       <div class="cl-ledger">
         <div class="cl-row">
-          <span class="cl-ver current">v4.6</span>
+          <span class="cl-ver current">v4.7</span>
           <div class="cl-body">
-            <strong>Синхронное закрытие уведомлений на всех вкладках и восстановление страницы настроек (v4.6.3)</strong>
+            <strong>Публикация в Chrome Web Store, надёжное автоскрытие виджета при PiP и закрытие PiP в 1 клик</strong>
+            <p>Исправлено возвращение дублирующего виджета при троттлинге фоновой вкладки PiP (таймаут сердцебиения увеличен с 35 сек до 3 мин + синхронизация при переключении вкладок); из поп-апа теперь можно закрыть активный PiP в 1 клик, кнопка запуска перенесена в самый верх страницы PiP, а на сайте появились прямые кнопки установки из Chrome Web Store.</p>
+          </div>
+        </div>
+        <div class="cl-row">
+          <span class="cl-ver">v4.6</span>
+          <div class="cl-body">
+            <strong>Синхронное закрытие уведомлений на всех вкладках и восстановление страницы настроек (v4.7.0)</strong>
             <p>Всплывающие уведомления (низкая/высокая глюкоза, устаревание, канюля) теперь показываются только на активной вкладке и при нажатии «×» или «Тишина 30м» мгновенно исчезают во всех остальных открытых вкладках и окнах браузера.</p>
           </div>
         </div>
@@ -761,6 +768,6 @@
     <div id="wl-corner-slot"></div>
   </div>
 
-  <script src="app.js?v=463"></script>
+  <script src="app.js?v=470"></script>
 </body>
 </html>
