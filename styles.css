@@ -1394,7 +1394,7 @@ a.bento-cell:hover::after {
   background: #F1F5F9; transition: background 0.25s ease;
 }
 .panorama-canvas.v51.sc-game {
-  background: radial-gradient(circle at 30% 25%, #1E293B 0%, #090D16 65%, #030712 100%);
+  background: #090D16 url('assets/hero-game-bg.jpg?v=520') center/cover no-repeat;
 }
 .panorama-canvas.v51.sc-code {
   background: #0F172A;
@@ -1422,10 +1422,7 @@ a.bento-cell:hover::after {
 /* Scene 2: Realistic Dark Game HUD */
 .sc-game-horizon {
   position: absolute; inset: 0;
-  background:
-    linear-gradient(180deg, rgba(14,165,233,0.08) 0%, rgba(16,185,129,0.05) 55%, rgba(2,6,23,0.92) 100%),
-    repeating-linear-gradient(90deg, rgba(56,189,248,0.06) 0 1px, transparent 1px 44px),
-    repeating-linear-gradient(0deg, rgba(56,189,248,0.05) 0 1px, transparent 1px 44px);
+  background: linear-gradient(180deg, rgba(2,6,23,0.32) 0%, rgba(2,6,23,0.08) 50%, rgba(2,6,23,0.45) 100%);
 }
 .sc-game-hud-tl {
   position: absolute; top: 12px; left: 14px; display: flex; flex-direction: column; gap: 5px;

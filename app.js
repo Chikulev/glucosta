@@ -380,9 +380,9 @@
   // 7. Interactive Forecast Calculator (Starts at 6.2 mmol/L!)
   let calcSpeed = 'medium';
   const CARB_PROFILE = {
-    fast:   { onset: 5,  dur: 70,  pow: 1.12, label: 'быстрые (пик ~35 мин)' },
-    medium: { onset: 15, dur: 155, pow: 1.55, label: 'средние (пик ~75 мин)' },
-    slow:   { onset: 40, dur: 235, pow: 2.05, label: 'медленные (хвост 3–4 ч)' }
+    fast:   { onset: 5,  dur: 75,  pow: 1.15, label: 'быстрые (пик ~35 мин)' },
+    medium: { onset: 15, dur: 165, pow: 1.55, label: 'средние (пик ~75 мин)' },
+    slow:   { onset: 40, dur: 240, pow: 1.95, label: 'медленные (хвост до 4.5 ч)' }
   };
 
   function renderCalc() {
@@ -395,7 +395,7 @@
 
     const cp = CARB_PROFILE[calcSpeed] || CARB_PROFILE.medium;
     const pts = [];
-    for (let m = 0; m <= 240; m += 10) {
+    for (let m = 0; m <= 300; m += 10) {
       const fIns = m <= 15 ? 0 : Math.min(1, Math.pow((m - 15) / 225, 1.35));
       const fCarb = m <= cp.onset ? 0 : Math.min(1, Math.pow((m - cp.onset) / cp.dur, cp.pow));
       const rawVal = cur + xe * 2.0 * fCarb - ins * 2.0 * fIns;
@@ -421,7 +421,7 @@
               ? ` · мин. ~${minPt.val.toFixed(1)} в ${minPt.m}м`
               : ` · пик ~${peakPt.val.toFixed(1)}`)
         : '';
-      verdict.textContent = `Сейчас ${cur.toFixed(1)} → ~${rawEnd.toFixed(1)} через 4 ч${midNote}`;
+      verdict.textContent = `Сейчас ${cur.toFixed(1)} → ~${rawEnd.toFixed(1)} через 5 ч${midNote}`;
       verdict.classList.toggle('danger', rawEnd < 3.9 || rawEnd > 13.9 || minPt.val < 3.9);
     }
 
@@ -432,7 +432,7 @@
 
     const yMin = 1.8;
     const yMax = Math.max(14, ...pts.map((p) => p.val)) + 1.4;
-    const sx = (m) => pL + (m / 240) * pW;
+    const sx = (m) => pL + (m / 300) * pW;
     const sy = (v) => pT + pH - ((v - yMin) / (yMax - yMin)) * pH;
     const coords = pts.map((p) => [sx(p.m), sy(p.val)]);
 
