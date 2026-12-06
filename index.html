@@ -7,22 +7,22 @@
   <meta name="description" content="Бесплатное локальное расширение для браузера: баланс и статистика глюкозы FreeStyle Libre 2 (Россия) и Nightscout в углу экрана, защита от устаревших цифр, поминутная история и PDF-отчёты.">
   <meta name="theme-color" content="#0A8F6B">
   <link rel="canonical" href="https://glucosta.ru/">
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=471">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=500">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://glucosta.ru/">
   <meta property="og:title" content="GlucoSta.ru — Статус и Статистика Вашей Глюкозы">
   <meta property="og:description" content="Баланс всегда перед глазами, пока вы просто работаете. Локально, бесплатно, без сторонних серверов.">
-  <meta property="og:image" content="https://glucosta.ru/assets/og-card.png?v=471">
+  <meta property="og:image" content="https://glucosta.ru/assets/og-card.png?v=500">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="theme-init.js?v=471"></script>
-  <link rel="stylesheet" href="styles.css?v=471">
+  <script src="theme-init.js?v=500"></script>
+  <link rel="stylesheet" href="styles.css?v=500">
 </head>
 <body>
   <!-- FULL-BLEED PORTAL HEADER -->
   <header class="portal-header">
     <div class="ph-inner">
       <a href="index.html" class="brand">
-        <img src="assets/favicon.png?v=471" alt="GlucoSta" class="brand-img" width="28" height="28">
+        <img src="assets/favicon.png?v=500" alt="GlucoSta" class="brand-img" width="28" height="28">
         <span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span>
       </a>
 
@@ -60,13 +60,13 @@
           <span class="live-dot"></span>
           <span>Статус и Статистика Вашей Глюкозы</span>
         </div>
-        <h1>Баланс всегда перед глазами.<br><span class="accent-line">Пока Вы просто работаете.</span></h1>
+        <h1>Баланс всегда перед глазами.<br><span class="accent-line">Поверх игр, работы и всех окон.</span></h1>
         <p class="hero-lead">
-          <strong>GlucoSta</strong> — расширение для браузера на компьютере, которое берёт данные напрямую с Вашего датчика (через LibreLinkUp или Nightscout) и показывает актуальный уровень глюкозы, тренд, дельту за 10 минут и мини-график прямо в углу экрана. Для Вашего спокойствия и спокойствия близких.
+          <strong>GlucoSta</strong> — бесплатное расширение для браузера на компьютере, которое берёт данные напрямую с Вашего датчика (FreeStyle Libre 2 РФ или Nightscout) и выводит нативное мини-окно «Картинка в картинке» (PiP) поверх любых программ, игр и браузера — без доступа к открытым сайтам. Для Вашего спокойствия и спокойствия близких.
         </p>
         <div class="hero-cta-row">
           <a href="https://chromewebstore.google.com/detail/embejecmcdlkammcjjhapoolmfmmemok" target="_blank" rel="noopener noreferrer" class="btn-primary">Установить из Chrome Web Store →</a>
-          <a href="downloads/glucosta-v4.7.1.zip" download class="btn-secondary">Скачать ZIP v4.7.1 ↓</a>
+          <a href="downloads/glucosta-v5.0.0.zip" download class="btn-secondary">Скачать ZIP v5.0.0 ↓</a>
           <a href="guides.html#install" class="btn-secondary">Инструкция</a>
         </div>
         <p style="margin:-14px 0 20px; font-size:12.5px; color:var(--mute);">
@@ -74,7 +74,7 @@
         </p>
         <div class="hero-specs">
           <span><b>Данные с датчика</b> · FreeStyle Libre 2 (РФ) &amp; Nightscout</span>
-          <span>Браузер на компьютере · Chrome, Яндекс Браузер, Edge</span>
+          <span>Ноль доступа к сайтам · Нативное окно PiP (36 видов)</span>
         </div>
       </div>
 
@@ -123,7 +123,7 @@
         </div>
 
         <div class="console-foot">
-          <span class="pf-hint">Перетащите виджет или проверьте сценарий:</span>
+          <span class="pf-hint">Перетащите мини-окно PiP или проверьте сценарий:</span>
           <div class="pf-btns">
             <button type="button" class="chip-btn active" data-sim="normal">6.2 Норма</button>
             <button type="button" class="chip-btn" data-sim="rising">8.8 ↗</button>
@@ -164,7 +164,7 @@
             <li><span class="st-ico good">✓</span>Баланс спокойно виден в углу экрана — пропадает тревога неизвестности, и Вы вовремя реагируете.</li>
             <li><span class="st-ico good">✓</span>Даже если цифра сейчас не идеальна, увидеть её сразу и спокойно скорректировать всегда лучше, чем пропустить.</li>
             <li><span class="st-ico good">✓</span>Родные видят Ваш статус у себя на компьютере, а при необходимости снимок отправляется в 1 клик.</li>
-            <li><span class="st-ico good">✓</span>Удобный калькулятор инсулина, ХЕ и веса еды открывается прямо с виджета — без отвлечения от дел.</li>
+            <li><span class="st-ico good">✓</span>Удобный калькулятор инсулина, ХЕ и веса/угл100 открывается кнопкой <code>+</code> прямо внутри окна PiP — без отвлечения от дел.</li>
           </ul>
         </div>
       </div>
@@ -209,77 +209,53 @@
   <section id="widget-lab" class="band reveal" data-num="03">
     <div class="container">
       <div class="sec-head">
-        <span class="sec-idx">03 / Лаборатория вида</span>
+        <span class="sec-idx">03 / Лаборатория PiP</span>
         <div>
-          <h2>От незаметной капсулы до приборной панели</h2>
-          <p>Виджет сопровождает Вас весь день — он должен радовать глаз. Выберите форму, материал (включая Titanium) и нужные показатели.</p>
+          <h2>36 комбинаций оформления — под Ваш экран и задачи</h2>
+          <p>Окно «Картинка в картинке» сопровождает Вас поверх всех программ весь день. Комбинируйте 6 вариантов наполнения и 6 визуальных стилей прямо здесь.</p>
         </div>
       </div>
 
       <div class="lab-split">
         <div class="lab-stage">
-          <span class="stage-tag">5 ФОРМ × 11 ТЕМ</span>
-          <div id="wl-widget" class="wl form-medium style-glass">
-            <div class="wl-card">
-              <div class="wl-main">
-                <div class="wl-top">
-                  <span class="wl-dot"></span>
-                  <span class="wl-val">6.2</span>
-                  <span class="wl-arrow">→</span>
-                  <span class="wl-unit">ммоль/л</span>
-                </div>
-                <div class="wl-trend">Стабильно</div>
-                <div class="wl-meta">
-                  <span id="wl-delta" class="wl-chip">Δ +0.1/10м</span>
-                  <span id="wl-age" class="wl-chip">сейчас</span>
-                  <span id="wl-fc" class="wl-chip wl-fc">→ ~5.8</span>
-                  <span id="wl-can" class="wl-chip">Кан. 2д</span>
-                </div>
-              </div>
-              <svg id="wl-spark" class="wl-spark" viewBox="0 0 220 64" preserveAspectRatio="none">
-                <rect x="0" y="14" width="220" height="32" rx="5" fill="rgba(16,185,129,0.18)"></rect>
-                <path d="M4,40 C42,38 78,30 116,32 C142,34 160,26 180,25" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M180,25 C195,26 206,29 216,30" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="5,4"/>
-              </svg>
+          <span class="stage-tag">6 НАПОЛНЕНИЙ × 6 СТИЛЕЙ = 36 ВИДОВ</span>
+          <div class="pip-win-chrome">
+            <div class="pip-win-bar">
+              <div class="pip-win-bar-l"><span class="pip-win-g">G</span><span>GlucoSta.ru · Поверх всех окон</span></div>
+              <span style="opacity:0.5;">✕</span>
             </div>
+            <div id="pip-lab-stage" class="pip-win-body"></div>
           </div>
         </div>
 
         <div class="lab-panel">
           <div>
-            <span class="lp-lbl">Форм-фактор (5 архитектур)</span>
-            <div class="lp-chips" id="wl-forms">
-              <button type="button" class="chip-btn" data-form="pill">Капсула</button>
-              <button type="button" class="chip-btn active" data-form="medium">Средняя</button>
-              <button type="button" class="chip-btn" data-form="big">Большая панель</button>
-              <button type="button" class="chip-btn" data-form="ring">Кольцо</button>
-              <button type="button" class="chip-btn" data-form="ticker">Тикер</button>
+            <span class="lp-lbl">Наполнение окна (переключается кнопкой ⊞)</span>
+            <div class="lp-chips" id="pl-layouts">
+              <button type="button" class="chip-btn active" data-playout="classic">Классика</button>
+              <button type="button" class="chip-btn" data-playout="zen">Дзен</button>
+              <button type="button" class="chip-btn" data-playout="pro-chart">Биржевой график</button>
+              <button type="button" class="chip-btn" data-playout="metrics">Только цифры</button>
+              <button type="button" class="chip-btn" data-playout="focus-forecast">Фокус прогноза</button>
+              <button type="button" class="chip-btn" data-playout="strip-range">Шкала коридора</button>
             </div>
           </div>
 
           <div>
-            <span class="lp-lbl">Стиль и материал (в расширении — 11 тем)</span>
-            <div class="lp-chips" id="wl-styles">
-              <button type="button" class="chip-btn active" data-style="glass">🫧 Стекло</button>
-              <button type="button" class="chip-btn" data-style="titanium">🛸 Titanium</button>
-              <button type="button" class="chip-btn" data-style="royal">👑 Рыцарский</button>
-              <button type="button" class="chip-btn" data-style="cyber">⚡ Кибер</button>
-              <button type="button" class="chip-btn" data-style="bauhaus">🎨 Баухаус</button>
+            <span class="lp-lbl">Визуальный стиль (переключается кнопкой 🎨)</span>
+            <div class="lp-chips" id="pl-styles">
+              <button type="button" class="chip-btn active" data-pstyle="cockpit">✈️ Авиаприбор</button>
+              <button type="button" class="chip-btn" data-pstyle="glass">🫧 Liquid Glass</button>
+              <button type="button" class="chip-btn" data-pstyle="titanium">🛸 Titanium Pro</button>
+              <button type="button" class="chip-btn" data-pstyle="royal">👑 Королевский</button>
+              <button type="button" class="chip-btn" data-pstyle="bauhaus">🎨 Баухаус</button>
+              <button type="button" class="chip-btn" data-pstyle="cyber">⚡ Неон Кибер</button>
             </div>
           </div>
 
-          <div>
-            <span class="lp-lbl">Контент внутри виджета</span>
-            <div id="wl-ring-note" class="lp-note hidden">Форма «Кольцо» показывает только цифру, стрелку и цветной ореол зоны.</div>
-            <div class="lp-toggles">
-              <label class="tog-pill"><input type="checkbox" id="wl-t-chart" checked> График</label>
-              <label class="tog-pill"><input type="checkbox" id="wl-t-delta" checked> Дельта</label>
-              <label class="tog-pill"><input type="checkbox" id="wl-t-fc" checked> Прогноз</label>
-              <label class="tog-pill"><input type="checkbox" id="wl-t-can" checked> Канюля</label>
-            </div>
+          <div style="font-size:13px; color:var(--ink-2); line-height:1.5; background:var(--surface-2); border:1px solid var(--border); border-radius:12px; padding:12px 14px;">
+            Внутри настоящего окна PiP в расширении доступны кнопки <code>+</code> (ввод инсулина, ХЕ или веса/100г с прогнозом), <code>⊞</code> (смена наполнения), <code>🎨</code> (смена стиля) и брокерский курсор по точкам графика.
           </div>
-
-          <button type="button" id="wl-btn-corner" class="btn-corner-demo">Ещё нагляднее — поставить в угол экрана</button>
         </div>
       </div>
     </div>
@@ -300,7 +276,7 @@
         <div class="pip-card">
           <span class="pip-card-k">Поверх рабочего стола</span>
           <h3>Работает поверх игр и программ</h3>
-          <p>Перетащите мини-окно в любой угол экрана поверх любимой игры (в режиме «Оконный без рамки») или рабочей программы. Пока PiP открыт, дублирующий виджет внутри браузера прячется автоматически.</p>
+          <p>Перетащите мини-окно в любой угол экрана поверх любимой игры (в режиме «Оконный без рамки») или рабочей программы. Расширение не внедряется в открытые веб-страницы и не запрашивает доступ к истории браузера.</p>
         </div>
         <div class="pip-card">
           <span class="pip-card-k">36 комбинаций и ввод +</span>
@@ -495,7 +471,14 @@
 
       <div class="cl-ledger">
         <div class="cl-row">
-          <span class="cl-ver current">v4.7</span>
+          <span class="cl-ver current">v5.0</span>
+          <div class="cl-body">
+            <strong>Глобальный переход на PiP-First: ноль доступа к сайтам, чистый поп-ап и быстрый старт</strong>
+            <p>Полный отказ от внедрения плавающего виджета в чужие веб-страницы (удалён <code>content_scripts</code> — расширение больше не запрашивает доступ к сайтам, которые Вы открываете); окно «Картинка в картинке» (36 комбинаций) стало главным инструментом прямо с первого экрана поп-апа и настроек; вкладка «Подключение» вынесена на 1-е место, а системные уведомления ОС включены по умолчанию и работают поверх игр и при свёрнутом браузере.</p>
+          </div>
+        </div>
+        <div class="cl-row">
+          <span class="cl-ver">v4.7</span>
           <div class="cl-body">
             <strong>Публикация в Chrome Web Store, надёжное автоскрытие виджета при PiP и закрытие PiP в 1 клик</strong>
             <p>Исправлено возвращение дублирующего виджета при троттлинге фоновой вкладки PiP (таймаут сердцебиения увеличен с 35 сек до 3 мин + синхронизация при переключении вкладок); из поп-апа теперь можно закрыть активный PiP в 1 клик, кнопка запуска перенесена в самый верх страницы PiP, а на сайте появились прямые кнопки установки из Chrome Web Store.</p>
@@ -504,7 +487,7 @@
         <div class="cl-row">
           <span class="cl-ver">v4.6</span>
           <div class="cl-body">
-            <strong>Синхронное закрытие уведомлений на всех вкладках и восстановление страницы настроек (v4.7.1)</strong>
+            <strong>Синхронное закрытие уведомлений на всех вкладках и восстановление страницы настроек (v5.0.0)</strong>
             <p>Всплывающие уведомления (низкая/высокая глюкоза, устаревание, канюля) теперь показываются только на активной вкладке и при нажатии «×» или «Тишина 30м» мгновенно исчезают во всех остальных открытых вкладках и окнах браузера.</p>
           </div>
         </div>
@@ -768,6 +751,6 @@
     <div id="wl-corner-slot"></div>
   </div>
 
-  <script src="app.js?v=471"></script>
+  <script src="app.js?v=500"></script>
 </body>
 </html>

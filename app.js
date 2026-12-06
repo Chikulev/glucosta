@@ -166,40 +166,95 @@
   });
   pw.addEventListener('pointerup', () => { dragging = false; });
 
-  // 5. Widget Lab
-  let wlForm = 'medium';
-  let wlStyle = 'glass';
-  function updateWidgetLab() {
-    const isRing = wlForm === 'ring';
-    el('wl-widget').className = `wl form-${wlForm} style-${wlStyle}`;
-    el('wl-ring-note')?.classList.toggle('hidden', !isRing);
-    ['wl-t-chart', 'wl-t-delta', 'wl-t-fc', 'wl-t-can'].forEach((id) => {
-      const inp = el(id);
-      if (!inp) return;
-      inp.disabled = isRing;
-      inp.closest('.tog-pill')?.classList.toggle('disabled', isRing);
-    });
-    el('wl-spark').classList.toggle('hidden', !el('wl-t-chart').checked);
-    el('wl-delta').classList.toggle('hidden', !el('wl-t-delta').checked);
-    el('wl-fc').classList.toggle('hidden', !el('wl-t-fc').checked);
-    el('wl-can').classList.toggle('hidden', !el('wl-t-can').checked);
-    syncCornerDemo();
+  // 5. Interactive 36-Combination PiP Lab (v5.0 PiP-First)
+  let plLayout = 'classic';
+  let plStyle = 'cockpit';
+
+  function buildLabChartSvg(h) {
+    return `<svg viewBox="0 0 286 ${h}" style="width:100%;height:100%;display:block;">
+      <rect x="28" y="14" width="252" height="${Math.max(24, h - 32)}" rx="4" fill="var(--p-zone)"/>
+      <line x1="28" y1="14" x2="280" y2="14" stroke="var(--p-mute)" stroke-opacity="0.25" stroke-dasharray="3,3"/>
+      <line x1="28" y1="${h - 18}" x2="280" y2="${h - 18}" stroke="var(--p-mute)" stroke-opacity="0.25" stroke-dasharray="3,3"/>
+      <text x="24" y="17" text-anchor="end" fill="var(--p-mute)" font-size="9" font-weight="600">10.0</text>
+      <text x="24" y="${h - 15}" text-anchor="end" fill="var(--p-mute)" font-size="9" font-weight="600">3.9</text>
+      <path d="M30,${h*0.58} C68,${h*0.52} 96,${h*0.36} 130,${h*0.44} C162,${h*0.50} 188,${h*0.38} 218,${h*0.42}" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="218" y1="10" x2="218" y2="${h - 14}" stroke="var(--p-mute)" stroke-opacity="0.4" stroke-dasharray="2,2"/>
+      <path d="M218,${h*0.42} C238,${h*0.45} 258,${h*0.49} 276,${h*0.52}" fill="none" stroke="var(--p-fc)" stroke-width="2.2" stroke-dasharray="5,3.5" stroke-linecap="round"/>
+      <circle cx="276" cy="${h*0.52}" r="3.2" fill="var(--p-fc)" stroke="#FFFFFF" stroke-width="1.2"/>
+      <text x="28" y="${h - 2}" fill="var(--p-mute)" font-size="9" font-weight="600">11:20</text>
+      <text x="218" y="${h - 2}" text-anchor="middle" fill="var(--p-mute)" font-size="9" font-weight="600">сейчас</text>
+      <text x="280" y="${h - 2}" text-anchor="end" fill="var(--p-mute)" font-size="9" font-weight="600">15:20</text>
+    </svg>`;
   }
-  el('wl-forms').querySelectorAll('.chip-btn').forEach((b) => {
-    b.addEventListener('click', () => {
-      wlForm = b.dataset.form;
-      el('wl-forms').querySelectorAll('.chip-btn').forEach((x) => x.classList.toggle('active', x === b));
-      updateWidgetLab();
+
+  function renderPipLab() {
+    const stage = el('pip-lab-stage');
+    if (!stage) return;
+    const btns = '<div class="pl-btns"><span class="pl-ib">+</span><span class="pl-ib">⊞</span><span class="pl-ib">🎨</span><span class="pl-ib">↻</span></div>';
+    const foot = (l) => `<div class="pl-foot"><span>${l}</span><strong>GlucoSta.ru</strong></div>`;
+    let inner = '';
+
+    if (plLayout === 'zen') {
+      inner = `<div class="pl-top"><span class="pl-sub">Δ +0.1/10м · сейчас</span>${btns}</div>
+        <div class="pl-zen-mid">
+          <div class="pl-vrow"><span class="pl-dot"></span><span class="pl-val zen">6.2</span><span class="pl-arr zen">→</span></div>
+          <span class="pl-zen-pill">Прогноз ~5.8 к 15:20 · IOB 1.2</span>
+        </div>
+        <div class="pl-rbar"><div class="pl-rtr"><div class="pl-rzn"></div><div class="pl-rpn"></div></div><div class="pl-rlb"><span>3.9</span><span>Целевой коридор</span><span>10.0</span></div></div>
+        ${foot('В цели 94% · Ср. 6.4')}`;
+    } else if (plLayout === 'pro-chart') {
+      inner = `<div class="pl-top"><div class="pl-vrow"><span class="pl-dot"></span><span class="pl-val sm">6.2</span><span class="pl-arr">→</span><span class="pl-sub">Δ +0.1</span></div>${btns}</div>
+        <div class="pl-cbox">${buildLabChartSvg(136)}</div>
+        ${foot('Прогн. ~5.8 · В цели 94%')}`;
+    } else if (plLayout === 'metrics') {
+      inner = `<div class="pl-top"><div><div class="pl-vrow"><span class="pl-dot"></span><span class="pl-val">6.2</span><span class="pl-arr">→</span></div><div class="pl-sub">Стабильно · сейчас</div></div>${btns}</div>
+        <div class="pl-kpis g6">
+          <div class="pl-kpi"><span>Δ / 10 мин</span><strong>+0.1</strong></div>
+          <div class="pl-kpi"><span>В цели (3ч)</span><strong>94%</strong></div>
+          <div class="pl-kpi"><span>Среднее</span><strong>6.4</strong></div>
+          <div class="pl-kpi"><span>Мин — Макс</span><strong>4.6–8.9</strong></div>
+          <div class="pl-kpi acc"><span>Прогноз</span><strong>~5.8</strong></div>
+          <div class="pl-kpi acc"><span>Активный инс.</span><strong>1.2 ед.</strong></div>
+        </div>
+        ${foot('Коридор 3.9–10.0')}`;
+    } else if (plLayout === 'focus-forecast') {
+      inner = `<div class="pl-top"><div class="pl-vrow"><span class="pl-dot"></span><span class="pl-val">6.2</span><span class="pl-arr">→</span></div>${btns}</div>
+        <div class="pl-fbar"><strong>Прогноз ~5.8 к 15:20</strong><span>IOB 1.2 ед.</span></div>
+        <div class="pl-cbox">${buildLabChartSvg(102)}</div>
+        ${foot('Δ +0.1 · сейчас · В цели 94%')}`;
+    } else if (plLayout === 'strip-range') {
+      inner = `<div class="pl-top"><div class="pl-vrow"><span class="pl-dot"></span><span class="pl-val">6.2</span><span class="pl-arr">→</span><span class="pl-sub">сейчас</span></div>${btns}</div>
+        <div class="pl-rbar"><div class="pl-rtr"><div class="pl-rzn"></div><div class="pl-rpn"></div></div><div class="pl-rlb"><span>3.9</span><span>Целевой коридор</span><span>10.0</span></div></div>
+        <div class="pl-kpis g2"><div class="pl-kpi"><span>Δ / 10 мин</span><strong>+0.1</strong></div><div class="pl-kpi acc"><span>Прогноз (IOB 1.2)</span><strong>~5.8</strong></div></div>
+        <div class="pl-cbox">${buildLabChartSvg(64)}</div>
+        ${foot('Мин 4.6 · Макс 8.9')}`;
+    } else {
+      inner = `<div class="pl-top"><div><div class="pl-vrow"><span class="pl-dot"></span><span class="pl-val">6.2</span><span class="pl-arr">→</span></div><div class="pl-sub">Стабильно · сейчас</div></div>${btns}</div>
+        <div class="pl-kpis">
+          <div class="pl-kpi"><span>Δ / 10 мин</span><strong>+0.1</strong></div>
+          <div class="pl-kpi"><span>В цели (3ч)</span><strong>94%</strong></div>
+          <div class="pl-kpi acc"><span>IOB 1.2 ед.</span><strong>~5.8</strong></div>
+        </div>
+        <div class="pl-cbox">${buildLabChartSvg(80)}</div>
+        ${foot('Мин 4.6 · Макс 8.9 · Ср. 6.4')}`;
+    }
+    stage.innerHTML = `<div class="plab-shell ps-${plStyle}">${inner}</div>`;
+  }
+
+  document.querySelectorAll('#pl-layouts .chip-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      plLayout = btn.dataset.playout;
+      document.querySelectorAll('#pl-layouts .chip-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      renderPipLab();
     });
   });
-  el('wl-styles').querySelectorAll('.chip-btn').forEach((b) => {
-    b.addEventListener('click', () => {
-      wlStyle = b.dataset.style;
-      el('wl-styles').querySelectorAll('.chip-btn').forEach((x) => x.classList.toggle('active', x === b));
-      updateWidgetLab();
+  document.querySelectorAll('#pl-styles .chip-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      plStyle = btn.dataset.pstyle;
+      document.querySelectorAll('#pl-styles .chip-btn').forEach((b) => b.classList.toggle('active', b === btn));
+      renderPipLab();
     });
   });
-  ['wl-t-chart', 'wl-t-delta', 'wl-t-fc', 'wl-t-can'].forEach((id) => el(id).addEventListener('change', updateWidgetLab));
 
   // 6. Clean Smooth Statistics Comparison Chart (Replaces ugly "3.3 (гипо!)" chart!)
   const smoothSeries = [6.3, 6.1, 5.6, 5.0, 4.9, 5.4, 5.9, 6.2, 6.4, 6.1];
@@ -458,7 +513,7 @@
 
   // Init
   applyPanoramaSim('normal');
-  updateWidgetLab();
+  renderPipLab();
   renderStatsChart('detail');
   renderCalc();
 })();
