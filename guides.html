@@ -6,15 +6,15 @@
   <title>Инструкции и база знаний — GlucoSta.ru</title>
   <meta name="description" content="Пошаговые инструкции GlucoSta.ru: подключение FreeStyle Libre 2 (Россия), Sibionics/Ottai/CT14 через Nightscout и xDrip+, семейный доступ по ссылке, PDF-отчёты и частые вопросы.">
   <link rel="canonical" href="https://glucosta.ru/guides.html">
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=500">
-  <script src="theme-init.js?v=500"></script>
-  <link rel="stylesheet" href="styles.css?v=500">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=513">
+  <script src="theme-init.js?v=513"></script>
+  <link rel="stylesheet" href="styles.css?v=513">
 </head>
 <body>
   <header class="portal-header">
     <div class="ph-inner">
       <a href="index.html" class="brand">
-        <img src="assets/favicon.png?v=500" alt="GlucoSta" class="brand-img" width="28" height="28">
+        <img src="assets/favicon.png?v=513" alt="GlucoSta" class="brand-img" width="28" height="28">
         <span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span>
       </a>
 
@@ -51,7 +51,7 @@
         <a href="#family-link">4. Семейный доступ ссылкой</a>
         <a href="#reports-guide">5. Статистика и PDF врачу</a>
         <a href="#calc-cannula">6. Инсулин, ХЕ и канюля</a>
-        <a href="#pip-guide">7. Поверх игр и окон (PiP)</a>
+        <a href="#pip-guide">7. Окно поверх игр и всех программ</a>
         <a href="#troubleshooting">8. Решение проблем</a>
         <a href="#faq">9. Частые вопросы (FAQ)</a>
       </nav>
@@ -60,13 +60,10 @@
     <div class="docs-main">
       <div class="dl-banner">
         <div>
-          <strong style="font-size:16px; display:block; margin-bottom:3px;">GlucoSta v5.0.0 — уже в Chrome Web Store</strong>
-          <span style="font-size:13px; color:var(--ink-2);">Устанавливается в 1 клик в Chrome, Яндекс Браузере, Edge, Opera и Brave с автообновлениями (или скачайте ZIP вручную).</span>
+          <strong style="font-size:16px; display:block; margin-bottom:3px;">GlucoSta v5.1.3 — в официальном магазине Chrome Web Store</strong>
+          <span style="font-size:13px; color:var(--ink-2);">Устанавливается в 1 клик в Google Chrome, Яндекс Браузере, Edge, Opera, Vivaldi и Brave с автообновлениями.</span>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="https://chromewebstore.google.com/detail/embejecmcdlkammcjjhapoolmfmmemok" target="_blank" rel="noopener noreferrer" class="btn-primary">Chrome Web Store →</a>
-          <a href="downloads/glucosta-v5.0.0.zip" download class="btn-secondary">ZIP v5.0.0 ↓</a>
-        </div>
+        <a href="https://chromewebstore.google.com/detail/embejecmcdlkammcjjhapoolmfmmemok" target="_blank" rel="noopener noreferrer" class="btn-primary">Установить бесплатно →</a>
       </div>
 
       <article id="install" class="doc-article">
@@ -75,8 +72,7 @@
         <p>Расширение работает во всех браузерах на движке Chromium (Google Chrome, Яндекс Браузер, Microsoft Edge, Opera, Vivaldi, Brave).</p>
         <ol class="doc-steps">
           <li><strong>Через <a href="https://chromewebstore.google.com/detail/embejecmcdlkammcjjhapoolmfmmemok" target="_blank" rel="noopener noreferrer" class="foot-link">Chrome Web Store</a></strong> (рекомендуется) — откройте страницу GlucoSta и нажмите «Установить», обновления будут приходить автоматически (работает и в Яндекс Браузере, Edge, Opera, Brave).</li>
-          <li><strong>Ручная установка из архива:</strong> распакуйте архив расширения в постоянную папку на компьютере (не удаляйте её после установки).</li>
-          <li>Откройте <code>chrome://extensions</code> (в Яндекс Браузере — <code>browser://extensions</code>), включите переключатель «Режим разработчика» в правом верхнем углу и нажмите «Загрузить распакованное расширение».</li>
+          <li>Нажмите <strong>«Установить»</strong> (в Яндекс Браузере и Edge кнопка также работает напрямую на странице магазина) и подтвердите добавление.</li>
           <li>Закрепите иконку <strong>GlucoSta</strong> булавкой на панели браузера, чтобы цветной бейдж с цифрой был виден на любой вкладке.</li>
         </ol>
       </article>
@@ -139,7 +135,7 @@
         <h2>Калькулятор инсулина/ХЕ, вес еды и трекер канюли</h2>
         <p>Оба модуля опциональны и отключаются во вкладке <strong>«Контроль, пороги и помпа»</strong>, если Вам нужен только чистый мониторинг.</p>
         <ol class="doc-steps">
-          <li><strong>Быстрый ввод прямо в PiP:</strong> нажмите кнопку <code>+</code> в правом верхнем углу мини-окна PiP (или откройте вкладку «Ввод и помпа» в поп-апе). Можно ввести готовые ХЕ или переключиться на <strong>«Вес/100г»</strong>.</li>
+          <li><strong>Быстрый ввод прямо в мини-окне:</strong> нажмите кнопку <code>+</code> в правом верхнем углу мини-окна (или откройте вкладку «Ввод и помпа» в поп-апе). Можно ввести готовые ХЕ или переключиться на <strong>«Вес/100г»</strong>.</li>
           <li><strong>Углеводы по скорости:</strong> выберите <code>Быстрые</code>, <code>Средние</code> или <code>Медленные</code> — пунктирная линия прогноза на графике учтёт профиль усвоения.</li>
           <li><strong>Защита от опечаток:</strong> если расчёт уходит ниже <code>1.8</code> или выше <code>30.0 ммоль/л</code>, калькулятор выведет явное предупреждение.</li>
           <li><strong>Канюля помпы:</strong> отмечайте замену кнопкой «Сейчас» или выбирайте дату и время суток («Утро / День / Вечер / Ночь»).</li>
@@ -148,14 +144,14 @@
 
             <article id="pip-guide" class="doc-article">
         <span class="cell-k">Шаг 07</span>
-        <h2>Режим «Картинка в картинке» (PiP) — поверх игр и всех программ</h2>
-        <p>Режим «Картинка в картинке» выносит мини-окно GlucoSta за пределы браузера. Показания с датчика, график с курсором и прогноз остаются перед глазами поверх игр, фильмов, таблиц и любых программ на компьютере.</p>
+        <h2>Мини-окно поверх игр и любых программ</h2>
+        <p>Мини-окно GlucoSta выносится за пределы браузера и остаётся поверх всех окон. Показания с датчика, график с курсором и прогноз остаются перед глазами поверх игр, фильмов, таблиц и любых программ на компьютере.</p>
         <ol class="doc-steps">
-          <li><strong>Запуск за 2 клика:</strong> откройте окно расширения GlucoSta на панели браузера и нажмите <strong>«Поверх всех окон (PiP)»</strong>.</li>
-          <li><strong>36 вариантов оформления:</strong> на открывшейся странице выберите одно из <strong>6 наполнений</strong> («Классика», «Дзен», «Биржевой график», «Только цифры», «Фокус прогноза», «Шкала коридора») и один из <strong>6 стилей</strong>, затем нажмите <strong>«Открыть поверх всех окон»</strong>.</li>
+          <li><strong>Запуск за 2 клика:</strong> откройте окно расширения GlucoSta на панели браузера и нажмите <strong>«Поверх всех окон»</strong>.</li>
+          <li><strong>36 стилей оформления:</strong> выберите любое из <strong>6 наполнений</strong> («Классика», «Дзен», «Биржевой график», «Только цифры», «Фокус прогноза», «Шкала коридора») и любую из <strong>6 тем</strong>, затем нажмите <strong>«Открыть поверх всех окон»</strong>.</li>
           <li><strong>Главное условие работы:</strong> <strong>не закрывайте эту фоновую вкладку и сам браузер</strong> — именно она обновляет данные с датчика и удерживает мини-окно. Браузер при этом можно спокойно свернуть на панель задач.</li>
           <li><strong>Игры и полноэкранные приложения:</strong> чтобы мини-окно было видно поверх игры, выберите в настройках игры режим <strong>«Оконный без рамки» (Borderless Windowed)</strong>.</li>
-          <li><strong>Управление прямо в окне:</strong> кнопка <code>+</code> открывает быстрый ввод инсулина, ХЕ или веса/угл100 с живым прогнозом; <code>⊞</code> и <code>🎨</code> мгновенно меняют наполнение и стиль. Системные уведомления ОС приходят поверх игр и любых программ.</li>
+          <li><strong>Управление прямо в окне:</strong> кнопка <code>+</code> открывает быстрый ввод инсулина, ХЕ или веса/угл100 с живым прогнозом; <code>⊞</code> и <code>🎨</code> мгновенно меняют наполнение и стиль. Предупреждения о низкой/высокой глюкозе и замене канюли появляются яркой плашкой прямо внутри мини-окна.</li>
         </ol>
       </article>
 
@@ -179,9 +175,9 @@
                 <td>Это защита от старых цифр. Проверьте Bluetooth и интернет на телефоне с датчиком.</td>
               </tr>
               <tr>
-                <td><strong>Нет виджета на конкретном сайте</strong></td>
+                <td><strong>Мини-окно поверх всех окон закрылось само</strong></td>
                 <td>Домен добавлен в исключения или открыта системная страница браузера (<code>chrome://</code>).</td>
-                <td>На системных страницах Chrome расширения не рисуют оверлеи — откройте любой обычный сайт и проверьте список исключений в «Оформление и виджет».</td>
+                <td>Если закрыть фоновую вкладку GlucoSta или сам браузер, браузер автоматически закроет мини-окно — просто оставляйте фоновую вкладку открытой (сам браузер можно свернуть).</td>
               </tr>
               <tr>
                 <td><strong>Nightscout не подключается</strong></td>
@@ -206,8 +202,8 @@
             <p>Это встроенная защита от «застывших» показаний: если телефон не присылал свежих данных дольше заданного порога (по умолчанию 15 минут), GlucoSta специально перечёркивает цифру, чтобы Вы случайно не приняли старый показатель за актуальный.</p>
           </details>
           <details>
-            <summary>Как быстро сменить дизайн или скрыть виджет на YouTube / в играх?</summary>
-            <p>Для быстрой смены темы, формы и материала виджета нажмите иконку <code>◐</code> в правом верхнем углу попапа. Чтобы скрыть виджет на конкретных сайтах, впишите их домены (например <code>youtube.com</code>) в поле исключений во вкладке «Оформление и виджет».</p>
+            <summary>Как быстро сменить стиль или размер мини-окна поверх всех окон?</summary>
+            <p>Нажмите <code>⊞</code> или <code>🎨</code> прямо внутри мини-окна (или иконку <code>◐</code> в правом верхнем углу поп-апа), чтобы мгновенно переключить любой из 36 стилей. Размер окна легко меняется перетаскиванием за край — шрифты и график подстроятся автоматически.</p>
           </details>
           <details>
             <summary>Что означает дельта «Δ +0.4/10м»?</summary>
@@ -227,6 +223,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=500"></script>
+  <script src="app.js?v=513"></script>
 </body>
 </html>

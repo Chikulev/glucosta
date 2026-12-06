@@ -83,88 +83,131 @@
 
   if (!el('pan-widget')) return;
 
-  // 4. Hero Panorama Interactive Desktop Demo + Draggable Widget
+  // 4. Hyper-Realistic Hero Scene Switcher (Game / Spreadsheet / Code) + Real Draggable Mini-Window
   const SIMS = {
-    normal: { val: '6.2', arrow: '→', meta: 'Δ +0.1 · 1 мин назад · стабильно', color: '#0F9D78', stale: false, path: 'M3,21 C24,20 44,17 66,18 C84,19 98,15 113,15', notif: null },
-    rising: { val: '8.8', arrow: '↗', meta: 'Δ +0.5 · 1 мин назад · повышение', color: '#D97706', stale: false, path: 'M3,27 C28,25 52,20 76,14 C94,10 104,7 113,6', notif: null },
+    normal: {
+      val: '6.2', arr: '→', color: '#10B981', badge: '6.2', delta: '+0.1', tir: '94%', fc: '~5.8',
+      meta: 'Стабильно · сейчас', stale: false, alert: null,
+      path: 'M22,34 C56,31 86,23 122,27 C148,30 166,22 184,25',
+      fcPath: 'M184,25 C200,27 216,30 232,32', fcCy: 32
+    },
+    rising: {
+      val: '8.8', arr: '↗', color: '#F59E0B', badge: '8.8', delta: '+0.9', tir: '88%', fc: '~10.2',
+      meta: 'Повышение · сейчас', stale: false,
+      alert: { kind: 'warn', text: 'Рост глюкозы · 8.8 ↗' },
+      path: 'M22,38 C56,36 90,30 124,24 C150,20 168,16 184,15',
+      fcPath: 'M184,15 C200,13 216,11 232,10', fcCy: 10
+    },
     low: {
-      val: '3.5',
-      arrow: '↘',
-      meta: 'Δ -0.4 · 1 мин назад · ниже цели',
-      color: '#DC2626',
-      stale: false,
-      path: 'M3,10 C28,12 52,18 76,23 C92,26 104,28 113,30',
-      notif: { title: 'Низкий сахар: 3.5 ммоль/л ↘', msg: 'Уровень ниже цели (3.9) — проверьте самочувствие и сверьтесь с датчиком.' }
+      val: '3.5', arr: '↘', color: '#EF4444', badge: '3.5', delta: '-0.8', tir: '91%', fc: '~3.2',
+      meta: 'Снижение · сейчас', stale: false,
+      alert: { kind: 'danger', text: 'Низкий уровень · 3.5 ↘' },
+      path: 'M22,26 C56,28 88,33 122,39 C150,43 168,46 184,48',
+      fcPath: 'M184,48 C200,49 216,50 232,51', fcCy: 51
     },
     stale: {
-      val: '6.0',
-      arrow: '?',
-      meta: '22 мин назад · данные устарели',
-      color: '#64748B',
-      stale: true,
-      path: 'M3,17 C36,17 74,17 113,17',
-      notif: { title: 'GlucoSta: нет свежих данных', msg: 'Последнее измерение было 22 мин назад. Проверьте связь телефона с датчиком.' }
+      val: '6.2', arr: '?', color: '#94A3B8', badge: '—', delta: '—', tir: '94%', fc: '—',
+      meta: 'Нет сигнала · 24 мин', stale: true,
+      alert: { kind: 'warn', text: 'Нет связи с датчиком · 24м' },
+      path: 'M22,30 C64,29 104,31 142,30',
+      fcPath: '', fcCy: 30
     }
   };
 
+  let heroDark = true;
+  function applyHeroStyle() {
+    const body = el('hpw-body');
+    if (!body) return;
+    body.classList.toggle('st-dark', heroDark);
+    body.classList.toggle('st-light', !heroDark);
+  }
+
   function applyPanoramaSim(id) {
     const s = SIMS[id] || SIMS.normal;
-    el('pan-badge').textContent = s.stale ? '6.0?' : s.val;
-    el('pan-badge').style.background = s.color;
-    el('pan-dot').style.background = s.color;
+    if (!el('pan-val')) return;
     el('pan-val').textContent = s.val;
-    el('pan-arrow').textContent = s.arrow;
+    el('pan-val').classList.toggle('stale', s.stale);
+    el('pan-arrow').textContent = s.arr;
+    el('pan-arrow').style.color = s.color;
+    el('pan-dot').style.background = s.color;
     el('pan-meta').textContent = s.meta;
+    el('hpw-delta').textContent = s.delta;
+    el('hpw-tir').textContent = s.tir;
+    el('hpw-fc').textContent = s.fc;
     el('pan-path').setAttribute('d', s.path);
     el('pan-path').setAttribute('stroke', s.color);
-    el('pan-widget').classList.toggle('stale', s.stale);
+    el('pan-fc-path').setAttribute('d', s.fcPath);
+    el('pan-fc-dot').style.display = s.fcPath ? '' : 'none';
+    el('pan-fc-dot').setAttribute('cy', String(s.fcCy));
+    el('pan-badge').textContent = s.badge;
+    el('pan-badge').style.background = s.color;
 
-    const notif = el('pan-notif');
-    if (s.notif) {
-      el('pan-notif-title').textContent = s.notif.title;
-      el('pan-notif-msg').textContent = s.notif.msg;
-      notif.classList.remove('hidden');
+    const body = el('hpw-body');
+    const ab = el('hpw-alert');
+    body.classList.remove('alert-danger', 'alert-warn');
+    if (s.alert) {
+      ab.className = `hpw-alert ${s.alert.kind}`;
+      el('hpw-alert-txt').textContent = s.alert.text;
+      body.classList.add(s.alert.kind === 'danger' ? 'alert-danger' : 'alert-warn');
     } else {
-      notif.classList.add('hidden');
+      ab.className = 'hpw-alert hidden';
     }
+    document.querySelectorAll('.pf-btns .chip-btn').forEach((b) => b.classList.toggle('active', b.dataset.sim === id));
   }
 
   document.querySelectorAll('.pf-btns .chip-btn').forEach((btn) => {
+    btn.addEventListener('click', () => applyPanoramaSim(btn.dataset.sim));
+  });
+
+  document.querySelectorAll('#hero-scene-tabs .sc-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.pf-btns .chip-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      applyPanoramaSim(btn.dataset.sim);
+      const sc = btn.dataset.scene;
+      document.querySelectorAll('#hero-scene-tabs .sc-tab').forEach((b) => b.classList.toggle('active', b === btn));
+      const cv = el('pan-canvas');
+      if (cv) {
+        cv.classList.remove('sc-game', 'sc-sheet', 'sc-code');
+        cv.classList.add(`sc-${sc}`);
+        cv.querySelectorAll('.scene-layer').forEach((l) => l.classList.toggle('hidden', l.dataset.sc !== sc));
+      }
+      heroDark = sc !== 'sheet';
+      applyHeroStyle();
     });
   });
-  el('pan-notif-close').addEventListener('click', () => el('pan-notif').classList.add('hidden'));
 
-  // Drag inside Panorama
-  
+  el('hpw-style-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    heroDark = !heroDark;
+    applyHeroStyle();
+  });
 
-  const pw = el('pan-widget');
-  if (!pw) return;
-  const pc = el('pan-canvas');
-  let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
-  pw.addEventListener('pointerdown', (e) => {
-    dragging = true;
-    sx = e.clientX;
-    sy = e.clientY;
-    const r = pw.getBoundingClientRect();
-    const cr = pc.getBoundingClientRect();
-    ol = r.left - cr.left;
-    ot = r.top - cr.top;
-    try { pw.setPointerCapture(e.pointerId); } catch {}
-  });
-  pw.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    const cr = pc.getBoundingClientRect();
-    const nx = Math.max(10, Math.min(cr.width - pw.offsetWidth - 10, ol + (e.clientX - sx)));
-    const ny = Math.max(10, Math.min(cr.height - pw.offsetHeight - 10, ot + (e.clientY - sy)));
-    pw.style.left = `${Math.round(nx)}px`;
-    pw.style.top = `${Math.round(ny)}px`;
-    pw.style.right = 'auto';
-    pw.style.bottom = 'auto';
-  });
-  pw.addEventListener('pointerup', () => { dragging = false; });
+  // Drag mini-window inside Hero canvas
+  const panCanvas = el('pan-canvas');
+  const panWidget = el('pan-widget');
+  if (panCanvas && panWidget) {
+    let dragging = false, ox = 0, oy = 0;
+    panWidget.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      dragging = true;
+      panWidget.setPointerCapture(e.pointerId);
+      const r = panWidget.getBoundingClientRect();
+      ox = e.clientX - r.left;
+      oy = e.clientY - r.top;
+    });
+    panWidget.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const cr = panCanvas.getBoundingClientRect();
+      const wr = panWidget.getBoundingClientRect();
+      const nx = Math.max(8, Math.min(cr.width - wr.width - 8, e.clientX - cr.left - ox));
+      const ny = Math.max(8, Math.min(cr.height - wr.height - 8, e.clientY - cr.top - oy));
+      panWidget.style.left = `${nx}px`;
+      panWidget.style.top = `${ny}px`;
+      panWidget.style.right = 'auto';
+      panWidget.style.bottom = 'auto';
+    });
+    const endDrag = () => { dragging = false; };
+    panWidget.addEventListener('pointerup', endDrag);
+    panWidget.addEventListener('pointercancel', endDrag);
+  }
 
   // 5. Interactive 36-Combination PiP Lab (v5.0 PiP-First)
   let plLayout = 'classic';

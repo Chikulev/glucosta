@@ -1378,3 +1378,123 @@ a.bento-cell:hover::after {
 .pl-foot strong { color: var(--p-accent-ink); font-weight: 800; }
 .pl-zen-mid { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; margin: auto 0; }
 .pl-zen-pill { font-size: 10px; font-weight: 700; color: var(--p-accent-ink); background: var(--p-card); border: 1px solid var(--p-border); border-radius: 999px; padding: 2px 8px; }
+
+/* === v5.1 HYPER-REALISTIC HERO WORKSPACE / GAME / IDE SCENE === */
+.scene-tabs { display: flex; gap: 4px; align-items: center; }
+.sc-tab {
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+  border-radius: 6px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
+  transition: all 0.14s ease;
+}
+.sc-tab:hover { border-color: var(--accent); color: var(--ink); }
+.sc-tab.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+
+.panorama-canvas.v51 {
+  position: relative; height: 292px; overflow: hidden; padding: 0;
+  background: #F1F5F9; transition: background 0.25s ease;
+}
+.panorama-canvas.v51.sc-game {
+  background: radial-gradient(circle at 30% 25%, #1E293B 0%, #090D16 65%, #030712 100%);
+}
+.panorama-canvas.v51.sc-code {
+  background: #0F172A;
+}
+
+.scene-layer { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.22s ease; }
+.scene-layer.hidden { opacity: 0; display: none; }
+
+/* Scene 1: Realistic Spreadsheet */
+.sc-sheet-top {
+  height: 26px; background: #E2E8F0; border-bottom: 1px solid #CBD5E1;
+  display: flex; align-items: center; gap: 10px; padding: 0 12px;
+  font-size: 10.5px; font-weight: 700; color: #475569;
+}
+.sc-sheet-grid {
+  display: grid; grid-template-columns: 32px 1.3fr 1fr 1fr; font-size: 10.5px; color: #475569;
+}
+.sc-sheet-grid div {
+  padding: 6px 8px; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;
+  background: rgba(255,255,255,0.86); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sc-sheet-grid .sh-h { background: #F8FAFC; font-weight: 700; color: #64748B; text-align: center; }
+.sc-sheet-grid .sh-ok { color: #059669; font-weight: 700; }
+
+/* Scene 2: Realistic Dark Game HUD */
+.sc-game-horizon {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14,165,233,0.08) 0%, rgba(16,185,129,0.05) 55%, rgba(2,6,23,0.92) 100%),
+    repeating-linear-gradient(90deg, rgba(56,189,248,0.06) 0 1px, transparent 1px 44px),
+    repeating-linear-gradient(0deg, rgba(56,189,248,0.05) 0 1px, transparent 1px 44px);
+}
+.sc-game-hud-tl {
+  position: absolute; top: 12px; left: 14px; display: flex; flex-direction: column; gap: 5px;
+}
+.sc-game-fps { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 700; color: #34D399; }
+.sc-game-hp { width: 120px; height: 7px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; }
+.sc-game-hp span { display: block; width: 78%; height: 100%; background: linear-gradient(90deg, #10B981, #34D399); }
+.sc-game-radar {
+  position: absolute; bottom: 14px; left: 14px; width: 64px; height: 64px; border-radius: 50%;
+  border: 1.5px solid rgba(56,189,248,0.38); background: rgba(15,23,42,0.72);
+  box-shadow: inset 0 0 14px rgba(56,189,248,0.18);
+}
+.sc-game-radar::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 6px; height: 6px;
+  border-radius: 50%; background: #38BDF8; transform: translate(-50%,-50%);
+}
+
+/* Scene 3: Realistic Dark Code Editor */
+.sc-code-wrap { display: flex; height: 100%; font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; line-height: 1.7; }
+.sc-code-side { width: 88px; background: #0B1120; border-right: 1px solid #1E293B; padding: 10px 8px; color: #64748B; display: flex; flex-direction: column; gap: 4px; }
+.sc-code-side span.act { color: #38BDF8; font-weight: 700; }
+.sc-code-main { flex: 1; padding: 10px 14px; color: #94A3B8; }
+.sc-code-main b { color: #C084FC; font-weight: 600; }
+.sc-code-main i { color: #34D399; font-style: normal; }
+.sc-code-main u { color: #38BDF8; text-decoration: none; }
+
+/* Real Floating GlucoSta Mini-Window inside Hero */
+.hero-pip-win {
+  position: absolute; right: 14px; bottom: 14px; width: 264px;
+  border-radius: 13px; overflow: hidden; cursor: grab; user-select: none; touch-action: none;
+  border: 1px solid rgba(15,23,42,0.28); box-shadow: 0 18px 42px rgba(2,6,23,0.42);
+  z-index: 6; background: #FFFFFF; font-variant-numeric: tabular-nums;
+}
+.hero-pip-win:active { cursor: grabbing; }
+.hpw-bar {
+  height: 24px; padding: 0 9px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0;
+  display: flex; align-items: center; justify-content: space-between; font-size: 10.5px; font-weight: 700; color: #334155;
+}
+.hpw-body { padding: 8px 10px 7px; display: flex; flex-direction: column; gap: 5px; transition: box-shadow 0.2s ease, background 0.2s ease; }
+.hpw-body.st-dark { background: #070A0F; color: #F8FAFC; --hc: #111620; --hb: #1F2937; --hm: #8B98AB; --ha: #34D399; --hz: rgba(16,185,129,0.16); font-family: ui-monospace, Menlo, monospace; }
+.hpw-body.st-light { background: linear-gradient(155deg,#F3F8FF 0%,#E5F3F1 100%); color: #0A1222; --hc: rgba(255,255,255,0.85); --hb: rgba(148,163,184,0.34); --hm: #52637A; --ha: #065F46; --hz: rgba(10,143,107,0.15); }
+.hpw-body.alert-danger { box-shadow: inset 0 0 0 2.5px #EF4444, inset 0 0 24px rgba(239,68,68,0.28); }
+.hpw-body.alert-warn { box-shadow: inset 0 0 0 2.5px #F59E0B, inset 0 0 20px rgba(245,158,11,0.22); }
+.hpw-alert {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  padding: 3px 7px; border-radius: 6px; font-size: 10px; font-weight: 700; color: #FFFFFF;
+}
+.hpw-alert.danger { background: #DC2626; }
+.hpw-alert.warn { background: #D97706; }
+.hpw-alert.hidden { display: none; }
+.hpw-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.hpw-vrow { display: flex; align-items: baseline; gap: 4px; }
+.hpw-dot { width: 8px; height: 8px; border-radius: 50%; background: #10B981; align-self: center; }
+.hpw-val { font-size: 28px; font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; }
+.hpw-val.stale { text-decoration: line-through; opacity: 0.55; }
+.hpw-arr { font-size: 18px; font-weight: 700; color: #10B981; }
+.hpw-sub { font-size: 9.5px; color: var(--hm); font-weight: 600; }
+.hpw-btns { display: flex; gap: 3px; }
+.hpw-ib {
+  width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--hb);
+  background: var(--hc); color: inherit; font-size: 11px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+}
+.hpw-kpis { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; }
+.hpw-kpi { background: var(--hc); border: 1px solid var(--hb); border-radius: 6px; padding: 3px 5px; display: flex; flex-direction: column; }
+.hpw-kpi span { font-size: 8.5px; color: var(--hm); font-weight: 600; }
+.hpw-kpi strong { font-size: 11px; font-weight: 800; }
+.hpw-kpi.acc strong { color: var(--ha); }
+.hpw-cbox { background: var(--hc); border: 1px solid var(--hb); border-radius: 7px; padding: 2px 3px; height: 64px; }
+.hpw-foot { display: flex; justify-content: space-between; font-size: 9px; color: var(--hm); font-weight: 600; }
+.hpw-foot strong { color: var(--ha); font-weight: 800; }
+@media (max-width: 520px) { .hero-pip-win { width: 236px; right: 8px; bottom: 8px; } }
