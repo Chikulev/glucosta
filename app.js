@@ -135,7 +135,7 @@
     el('hpw-tir').textContent = s.tir;
     el('hpw-fc').textContent = s.fc;
     el('pan-path').setAttribute('d', s.path);
-    el('pan-path').setAttribute('stroke', s.color);
+    el('pan-path').setAttribute('stroke', s.stale ? '#94A3B8' : 'url(#heroZG)');
     el('pan-fc-path').setAttribute('d', s.fcPath);
     el('pan-fc-dot').style.display = s.fcPath ? '' : 'none';
     el('pan-fc-dot').setAttribute('cy', String(s.fcCy));
@@ -336,7 +336,13 @@
     const curveD = smoothPath(coords);
     const areaD = `${curveD} L${coords[coords.length - 1][0].toFixed(1)},${(pT + pH).toFixed(1)} L${coords[0][0].toFixed(1)},${(pT + pH).toFixed(1)} Z`;
     svg.appendChild(svgEl('path', { d: areaD, fill: 'url(#stAreaGrad)' }));
-    svg.appendChild(svgEl('path', { d: curveD, fill: 'none', stroke: mode === 'detail' ? '#10B981' : '#94A3B8', 'stroke-width': 3, 'stroke-linecap': 'round' }));
+    if (mode === 'detail') {
+      const zg = svgEl('linearGradient', { id: 'stZoneGrad', gradientUnits: 'userSpaceOnUse', x1: 0, y1: pT, x2: 0, y2: pT + pH });
+      const p39 = `${Math.max(0, Math.min(100, ((sy(3.9) - pT) / pH) * 100)).toFixed(2)}%`;
+      [['0%', '#10B981'], [p39, '#10B981'], [p39, '#EF4444'], ['100%', '#EF4444']].forEach(([o, c]) => zg.appendChild(svgEl('stop', { offset: o, 'stop-color': c })));
+      defs.appendChild(zg);
+    }
+    svg.appendChild(svgEl('path', { d: curveD, fill: 'none', stroke: mode === 'detail' ? 'url(#stZoneGrad)' : '#94A3B8', 'stroke-width': 3, 'stroke-linecap': 'round' }));
 
     // Clean minimalist pin + pill callout for the brief dip in detail mode (NO ugly text below dots!)
     if (mode === 'detail') {
@@ -553,6 +559,20 @@
     cornerActive = false;
     syncCornerDemo();
   });
+
+
+  // Elegant collapsible changelog toggle
+  const clBtn = el('btn-cl-toggle');
+  const clExtra = el('cl-extra');
+  if (clBtn && clExtra) {
+    const collapsedLbl = clBtn.textContent;
+    clBtn.addEventListener('click', () => {
+      const opening = clExtra.classList.contains('hidden');
+      clExtra.classList.toggle('hidden', !opening);
+      clBtn.setAttribute('aria-expanded', String(opening));
+      clBtn.textContent = opening ? 'Свернуть историю обновлений ↑' : collapsedLbl;
+    });
+  }
 
   // Init
   applyPanoramaSim('normal');

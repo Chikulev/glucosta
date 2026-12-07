@@ -7,22 +7,22 @@
   <meta name="description" content="Бесплатное локальное расширение для браузера: баланс и статистика глюкозы FreeStyle Libre 2 (Россия) и Nightscout в углу экрана, защита от устаревших цифр, поминутная история и PDF-отчёты.">
   <meta name="theme-color" content="#0A8F6B">
   <link rel="canonical" href="https://glucosta.ru/">
-  <link rel="icon" type="image/png" href="assets/favicon.png?v=531">
+  <link rel="icon" type="image/png" href="assets/favicon.png?v=542">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://glucosta.ru/">
   <meta property="og:title" content="GlucoSta.ru — Глюкоза: Статус и Статистика">
   <meta property="og:description" content="Баланс всегда перед глазами, пока вы просто работаете. Локально, бесплатно, без сторонних серверов.">
-  <meta property="og:image" content="https://glucosta.ru/assets/og-card.png?v=531">
+  <meta property="og:image" content="https://glucosta.ru/assets/og-card.png?v=542">
   <meta name="twitter:card" content="summary_large_image">
-  <script src="theme-init.js?v=531"></script>
-  <link rel="stylesheet" href="styles.css?v=531">
+  <script src="theme-init.js?v=542"></script>
+  <link rel="stylesheet" href="styles.css?v=542">
 </head>
 <body>
   <!-- FULL-BLEED PORTAL HEADER -->
   <header class="portal-header">
     <div class="ph-inner">
       <a href="index.html" class="brand">
-        <img src="assets/favicon.png?v=531" alt="GlucoSta" class="brand-img" width="28" height="28">
+        <img src="assets/favicon.png?v=542" alt="GlucoSta" class="brand-img" width="28" height="28">
         <span>Gluco<span class="brand-sta">Sta</span><span class="brand-ru">.ru</span></span>
       </a>
 
@@ -163,10 +163,18 @@
               </div>
               <div class="hpw-cbox">
                 <svg viewBox="0 0 240 58" style="width:100%;height:100%;display:block;">
+                  <defs>
+                    <linearGradient id="heroZG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="58">
+                      <stop offset="0%" stop-color="#EF4444"/><stop offset="6%" stop-color="#EF4444"/>
+                      <stop offset="6%" stop-color="#F59E0B"/><stop offset="17.2%" stop-color="#F59E0B"/>
+                      <stop offset="17.2%" stop-color="#10B981"/><stop offset="75.9%" stop-color="#10B981"/>
+                      <stop offset="75.9%" stop-color="#EF4444"/><stop offset="100%" stop-color="#EF4444"/>
+                    </linearGradient>
+                  </defs>
                   <rect x="20" y="10" width="214" height="34" rx="4" fill="var(--hz)"></rect>
                   <text x="17" y="14" text-anchor="end" fill="var(--hm)" font-size="8">10</text>
                   <text x="17" y="45" text-anchor="end" fill="var(--hm)" font-size="8">3.9</text>
-                  <path id="pan-path" d="M22,34 C56,31 86,23 122,27 C148,30 166,22 184,25" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round"/>
+                  <path id="pan-path" d="M22,34 C56,31 86,23 122,27 C148,30 166,22 184,25" fill="none" stroke="url(#heroZG)" stroke-width="2.4" stroke-linecap="round"/>
                   <line x1="184" y1="8" x2="184" y2="46" stroke="var(--hm)" stroke-opacity="0.45" stroke-dasharray="2,2"/>
                   <path id="pan-fc-path" d="M184,25 C200,27 216,30 232,32" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="4,3" stroke-linecap="round"/>
                   <circle id="pan-fc-dot" cx="232" cy="32" r="3" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1"/>
@@ -525,8 +533,27 @@
       </div>
 
       <div class="cl-ledger">
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v5.4.2</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v5.4.2</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения (склейка 15-мин эпизодов и импорт вводов).</p></div>
+        </div>
         <div class="cl-row">
-          <span class="cl-ver current">v5.3</span>
+          <span class="cl-ver current">v5.4</span>
+          <div class="cl-body">
+            <strong>Многоцветные графики по зонам и предупреждения ⚠️ в прогнозе</strong>
+            <p>На всех графиках (мини-окно, поп-ап, отчёт PDF, PNG-снимок и сайт) линия теперь окрашена по реальным зонам каждой точки: зелёная в норме, оранжевая умеренно выше цели, красная ниже цели и выше критического порога; при вводе инсулина/ХЕ прогноз вне коридора подсвечивается знаком <code>⚠️</code>.</p>
+          </div>
+        </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v5.3.1</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения (оптический контраст иконки 16×16).</p></div>
+        </div>
+        <div class="cl-row">
+          <span class="cl-ver">v5.3</span>
           <div class="cl-body">
             <strong>Новый фирменный логотип Titanium Pro и выделенная красная памятка</strong>
             <p>Обновлён единый знак GlucoSta.ru (матовый титан, изумрудное кольцо статуса и чёткая «G») для расширения, фавиконки и превью-карточек сайта; на сайте выделена красная памятка о сохранении фоновой вкладки.</p>
@@ -538,6 +565,20 @@
             <strong>Память позиции и размера мини-окна, живые тревоги со счётчиком длительности</strong>
             <p>Мини-окно поверх всех окон теперь запоминает свой последний размер и положение; плашка предупреждения обновляет цифру в реальном времени и показывает, сколько минут уже длится отклонение; при закрытии плашки цветная окантовка по периметру сохраняется до возврата глюкозы в целевой коридор, а при возврате в норму всё очищается само.</p>
           </div>
+        </div>
+      </div>
+      <div id="cl-extra" class="cl-ledger cl-extra hidden" style="margin-top:8px;">
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v5.1.3</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v5.1.2</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v5.1.1</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
         </div>
         <div class="cl-row">
           <span class="cl-ver">v5.1</span>
@@ -553,6 +594,10 @@
             <p>Полный отказ от внедрения плавающего виджета в чужие веб-страницы (удалён <code>content_scripts</code> — расширение больше не запрашивает доступ к сайтам, которые Вы открываете); окно «Картинка в картинке» (36 комбинаций) стало главным инструментом прямо с первого экрана поп-апа и настроек; вкладка «Подключение» вынесена на 1-е место, а системные уведомления ОС включены по умолчанию и работают поверх игр и при свёрнутом браузере.</p>
           </div>
         </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v4.7.1</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
         <div class="cl-row">
           <span class="cl-ver">v4.7</span>
           <div class="cl-body">
@@ -560,10 +605,22 @@
             <p>Исправлено возвращение дублирующего виджета при троттлинге фоновой вкладки мини-окна (таймаут сердцебиения увеличен с 35 сек до 3 мин + синхронизация при переключении вкладок); из поп-апа теперь можно закрыть активный мини-окна в 1 клик, кнопка запуска перенесена в самый верх страницы мини-окна, а на сайте появились прямые кнопки установки из Chrome Web Store.</p>
           </div>
         </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v4.6.3</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v4.6.2</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v4.6.1</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
         <div class="cl-row">
           <span class="cl-ver">v4.6</span>
           <div class="cl-body">
-            <strong>Синхронное закрытие уведомлений на всех вкладках и восстановление страницы настроек (v5.3.1)</strong>
+            <strong>Синхронное закрытие уведомлений на всех вкладках и восстановление страницы настроек (v5.4.2)</strong>
             <p>Всплывающие уведомления (низкая/высокая глюкоза, устаревание, канюля) теперь показываются только на активной вкладке и при нажатии «×» или «Тишина 30м» мгновенно исчезают во всех остальных открытых вкладках и окнах браузера.</p>
           </div>
         </div>
@@ -616,6 +673,30 @@
             <p>Добавлена кнопка <code>⧉</code> в попапе для выноса живого виджета поверх рабочего стола, программ и игр в оконном режиме (окно поверх всех окон); обновлён единый фирменный знак <code>G</code> для расширения и портала; оптимизированы разрешения для Chrome Web Store.</p>
           </div>
         </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v3.8.6</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v3.8.5</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v3.8.4</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v3.8.3</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v3.8.2</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v3.8.1</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
+        </div>
         <div class="cl-row">
           <span class="cl-ver">v3.8</span>
           <div class="cl-body">
@@ -629,6 +710,10 @@
             <strong>Отдельный портал glucosta.ru, политика приватности и релиз для Chrome Web Store</strong>
             <p>Сайт вынесен на собственный домен <code>glucosta.ru</code> с разделом инструкций и политикой конфиденциальности, расширение облегчено и подготовлено к публикации в магазине.</p>
           </div>
+        </div>
+        <div class="cl-row cl-minor">
+          <span class="cl-ver">v3.6.2</span>
+          <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
         </div>
         <div class="cl-row">
           <span class="cl-ver">v3.6</span>
@@ -672,6 +757,9 @@
             <p>Базовое расширение Manifest V3 с бейджем на панели браузера, защитой от устаревших цифр и демо-симулятором.</p>
           </div>
         </div>
+      </div>
+      <div class="cl-toggle-bar">
+        <button type="button" id="btn-cl-toggle" class="cl-toggle-btn" aria-expanded="false">Показать всю историю обновлений (39 версий) ↓</button>
       </div>
     </div>
   </section>
@@ -827,6 +915,6 @@
     <div id="wl-corner-slot"></div>
   </div>
 
-  <script src="app.js?v=531"></script>
+  <script src="app.js?v=542"></script>
 </body>
 </html>

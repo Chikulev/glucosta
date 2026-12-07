@@ -1500,3 +1500,48 @@ a.bento-cell:hover::after {
 .hpw-foot { display: flex; justify-content: space-between; font-size: 9px; color: var(--hm); font-weight: 600; }
 .hpw-foot strong { color: var(--ha); font-weight: 800; }
 @media (max-width: 520px) { .hero-pip-win { width: 236px; right: 8px; bottom: 8px; } }
+
+/* === v5.4.2 ELEGANT COLLAPSIBLE CHANGELOG & GRAY PATCH ROWS === */
+.cl-wrap { position: relative; }
+.cl-extra.hidden { display: none; }
+.cl-row.cl-minor {
+  padding: 8px 16px;
+  opacity: 0.72;
+  background: transparent;
+}
+.cl-row.cl-minor .cl-ver {
+  background: var(--surface-2);
+  color: var(--mute);
+  border-color: var(--line);
+  font-size: 11px;
+  font-weight: 600;
+}
+.cl-row.cl-minor .cl-body p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.cl-toggle-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+.cl-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.cl-toggle-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
