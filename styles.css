@@ -1505,20 +1505,19 @@ a.bento-cell:hover::after {
 .cl-wrap { position: relative; }
 .cl-extra.hidden { display: none; }
 .cl-row.cl-minor {
-  padding: 8px 16px;
-  opacity: 0.72;
-  background: transparent;
+  padding: 10px 20px;
+  background: var(--surface-2);
+  align-items: center;
 }
 .cl-row.cl-minor .cl-ver {
-  background: var(--surface-2);
+  background: var(--surface);
   color: var(--mute);
   border-color: var(--line);
-  font-size: 11px;
   font-weight: 600;
 }
 .cl-row.cl-minor .cl-body p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13.5px;
   color: var(--mute);
 }
 .cl-toggle-bar {
