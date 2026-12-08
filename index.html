@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://glucosta.ru/assets/og-card.png?v=544">
   <meta name="twitter:card" content="summary_large_image">
   <script src="theme-init.js?v=544"></script>
-  <link rel="stylesheet" href="styles.css?v=544">
+  <link rel="stylesheet" href="styles.css?v=545">
 </head>
 <body>
   <!-- FULL-BLEED PORTAL HEADER -->
@@ -785,10 +785,10 @@
       <div class="eco-grid">
         <div class="eco-card eco-ozon">
           <div class="eco-top">
-            <span class="eco-tag eco-tag-warm">Скоро на Ozon · Dwina</span>
+            <span class="eco-tag eco-tag-live"><span class="eco-live-dot" aria-hidden="true"></span>В продаже на Ozon · Dwina</span>
             <div class="eco-mini-switch" role="group" aria-label="Тип диабета на жетоне">
-              <button type="button" class="eco-sw active" data-med="1">1 тип</button>
-              <button type="button" class="eco-sw" data-med="2">2 тип</button>
+              <button type="button" class="eco-sw active" data-med="1" aria-pressed="true">1 тип</button>
+              <button type="button" class="eco-sw" data-med="2" aria-pressed="false">2 тип</button>
             </div>
           </div>
 
@@ -848,9 +848,15 @@
 
           <ul class="eco-points">
             <li>Если станет плохо на улице — окружающие и скорая сразу поймут причину.</li>
-            <li>Матовый акрил и объёмные красные буквы — читается за секунду.</li>
+            <li>Полупрозрачный корпус под глянцевой УФ-смолой, объёмные красные буквы и бусина «Звезда жизни».</li>
           </ul>
-          <a href="https://www.ozon.ru/seller/dwina/" target="_blank" rel="noopener noreferrer" class="eco-cta">Магазин Dwina на Ozon →</a>
+          <div class="eco-actions">
+            <a href="https://www.ozon.ru/seller/dwina/" target="_blank" rel="noopener noreferrer" class="eco-cta eco-cta-primary">Витрина Dwina на Ozon →</a>
+            <button type="button" class="eco-promo-pill" data-copy-promo="GLUCOSTA" title="Нажмите, чтобы скопировать промокод на скидку 10%">
+              <span class="epp-code">GLUCOSTA</span>
+              <span class="epp-off">−10%</span>
+            </button>
+          </div>
         </div>
 
         <div class="eco-card eco-skv">
@@ -878,11 +884,77 @@
           <a href="https://skvorling.ru" target="_blank" rel="noopener noreferrer" class="eco-cta">Открыть skvorling.ru →</a>
         </div>
       </div>
+
+      <!-- Editorial Lookbook: Dwina Pendant in Real Life -->
+      <div class="dwina-lookbook" id="dwina-lookbook" aria-label="Живая примерка кулона-жетона Dwina">
+        <div class="dlb-stage">
+          <button type="button" class="dlb-zoom-btn" id="dlb-open-lb" aria-label="Открыть фото крупно">
+            <img id="dlb-main-img" src="assets/dwina/sd1-1.jpg" alt="Кулон-жетон диабетика Dwina — 1 тип, в полный рост" width="900" height="1205" loading="lazy" decoding="async">
+            <span class="dlb-zoom-hint" aria-hidden="true">⤢ Крупно</span>
+          </button>
+
+          <div class="dlb-stage-top">
+            <span class="dlb-type-pill" id="dlb-type-badge">ДИАБЕТ · ТИП 1</span>
+            <span class="dlb-counter" id="dlb-counter">01 / 02</span>
+          </div>
+
+          <button type="button" class="dlb-nav dlb-prev" id="dlb-prev" aria-label="Предыдущий ракурс">‹</button>
+          <button type="button" class="dlb-nav dlb-next" id="dlb-next" aria-label="Следующий ракурс">›</button>
+
+          <div class="dlb-stage-cap">
+            <span class="dlb-cap-pose" id="dlb-pose-label">В полный рост</span>
+            <span class="dlb-cap-spec">30 × 65 мм · УФ-смола · Чёрный шнурок</span>
+          </div>
+        </div>
+
+        <div class="dlb-info">
+          <div class="dlb-head-row">
+            <span class="dlb-eyebrow">DWINA × GLUCOSTA · ВЖИВУЮ</span>
+            <div class="dlb-switch" role="group" aria-label="Переключить тип диабета в лукбуке">
+              <button type="button" class="dlb-sw active" data-med="1" aria-pressed="true">1 тип (СД1)</button>
+              <button type="button" class="dlb-sw" data-med="2" aria-pressed="false">2 тип (СД2)</button>
+            </div>
+          </div>
+
+          <h3>За пределами экрана — защита, которую видно за секунду</h3>
+          <p class="dlb-lead">
+            GlucoSta страхует за компьютером, а кулон-жетон Dwina — на улице, в дороге и спорте. Никакой «больничной» эстетики: полупрозрачный корпус под глянцевой УФ-смолой и объёмная «Звезда жизни» смотрятся как современный аксессуар, но при этом мгновенно считываются в экстренной ситуации.
+          </p>
+
+          <div class="dlb-thumbs-wrap">
+            <div class="dlb-thumbs-label">Ракурсы съёмки — нажмите, чтобы переключить</div>
+            <div class="dlb-thumbs" id="dlb-thumbs" role="tablist" aria-label="Выбор ракурса"></div>
+          </div>
+
+          <div class="dlb-coupon">
+            <div class="dlb-coupon-left">
+              <div class="dlb-coupon-title">
+                <span class="dlb-off-badge">−10%</span>
+                <strong>Промокод на любой жетон СД1 и СД2</strong>
+              </div>
+              <p class="dlb-price-note">
+                Сейчас в продаже первая небольшая партия — из-за ограниченного запаса стартовая цена временно выше и будет снижаться по мере пополнения. С промокодом скидка 10% работает уже сейчас.
+              </p>
+            </div>
+            <div class="dlb-coupon-right">
+              <button type="button" class="dlb-code-btn" data-copy-promo="GLUCOSTA" aria-label="Скопировать промокод GLUCOSTA">
+                <span class="dlb-code-val">GLUCOSTA</span>
+                <span class="dlb-code-act">Скопировать</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="dlb-footer-cta">
+            <a href="https://www.ozon.ru/seller/dwina/" target="_blank" rel="noopener noreferrer" class="btn-primary dlb-ozon-btn">Перейти в магазин Dwina на Ozon →</a>
+            <span class="dlb-store-hint">На витрине доступны оба варианта жетонов и другие изделия мастерской Dwina</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- BAND 10: SUPPORT & SPONSORS -->
-  <section id="support" class="band reveal">
+  <!-- <section id="support" class="band reveal">
     <div class="container">
       <div class="support-grid">
         <div class="sup-main">
@@ -905,7 +977,7 @@
         </div>
       </div>
     </div>
-  </section>
+  </section> -->
 
   <!-- PORTAL FOOTER -->
   <footer class="portal-footer">
@@ -917,6 +989,21 @@
     </div>
   </footer>
 
-  <script src="app.js?v=544"></script>
+  <!-- Fullscreen Lightbox for Dwina Lookbook -->
+  <div id="dlb-lightbox" class="dlb-lightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр фото жетона Dwina">
+    <div class="dlb-lb-backdrop" data-lb-close></div>
+    <div class="dlb-lb-dialog">
+      <button type="button" class="dlb-lb-close" data-lb-close aria-label="Закрыть">×</button>
+      <button type="button" class="dlb-lb-nav dlb-lb-prev" id="dlb-lb-prev" aria-label="Предыдущее фото">‹</button>
+      <img id="dlb-lb-img" src="" alt="">
+      <button type="button" class="dlb-lb-nav dlb-lb-next" id="dlb-lb-next" aria-label="Следующее фото">›</button>
+      <div class="dlb-lb-bar">
+        <span id="dlb-lb-caption"></span>
+        <span id="dlb-lb-count"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=545"></script>
 </body>
 </html>

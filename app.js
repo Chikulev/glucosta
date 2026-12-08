@@ -491,13 +491,212 @@
   });
 
 
-  // Interactive Dwina Medallion (1 тип / 2 тип)
+  // Interactive Dwina Medallion + Editorial Lookbook + Promo Copy + Lightbox
+  const DWINA_GALLERY = {
+    '1': [
+      { src: 'assets/dwina/sd1-1.jpg', pose: 'В полный рост', alt: 'Кулон-жетон диабетика Dwina — 1 тип, в полный рост' },
+      { src: 'assets/dwina/sd1-2.jpg', pose: 'Сидя в студии', alt: 'Кулон-жетон диабетика Dwina — 1 тип, сидя в студии' },
+    ],
+    '2': [
+      { src: 'assets/dwina/sd2-1.jpg', pose: 'В полный рост', alt: 'Кулон-жетон диабетика Dwina — 2 тип, в полный рост' },
+      { src: 'assets/dwina/sd2-2.jpg', pose: 'Портрет', alt: 'Кулон-жетон диабетика Dwina — 2 тип, портрет' },
+      { src: 'assets/dwina/sd2-3.jpg', pose: 'Сидя в студии', alt: 'Кулон-жетон диабетика Dwina — 2 тип, сидя в студии' },
+    ],
+  };
+  let dwinaType = '1';
+  let dwinaIdx = 0;
+
+  const dlbMainImg = el('dlb-main-img');
+  const dlbThumbs = el('dlb-thumbs');
+  const dlbCounter = el('dlb-counter');
+  const dlbTypeBadge = el('dlb-type-badge');
+  const dlbPoseLabel = el('dlb-pose-label');
+  const dlbLightbox = el('dlb-lightbox');
+  const dlbLbImg = el('dlb-lb-img');
+  const dlbLbCap = el('dlb-lb-caption');
+  const dlbLbCount = el('dlb-lb-count');
+
+  function syncLightbox() {
+    if (!dlbLightbox || dlbLightbox.hidden) return;
+    const list = DWINA_GALLERY[dwinaType];
+    const item = list[dwinaIdx] || list[0];
+    if (dlbLbImg) { dlbLbImg.src = item.src; dlbLbImg.alt = item.alt; }
+    if (dlbLbCap) dlbLbCap.textContent = `ДИАБЕТ · ТИП ${dwinaType} — ${item.pose}`;
+    if (dlbLbCount) dlbLbCount.textContent = `0${dwinaIdx + 1} / 0${list.length}`;
+  }
+
+  function renderDwinaLookbook(animate) {
+    const list = DWINA_GALLERY[dwinaType] || DWINA_GALLERY['1'];
+    if (dwinaIdx >= list.length) dwinaIdx = 0;
+    const item = list[dwinaIdx];
+
+    if (dlbTypeBadge) dlbTypeBadge.textContent = `ДИАБЕТ · ТИП ${dwinaType}`;
+    if (dlbCounter) dlbCounter.textContent = `0${dwinaIdx + 1} / 0${list.length}`;
+    if (dlbPoseLabel) dlbPoseLabel.textContent = item.pose;
+
+    if (dlbMainImg) {
+      if (animate) {
+        dlbMainImg.classList.add('is-fading');
+        setTimeout(() => {
+          dlbMainImg.src = item.src;
+          dlbMainImg.alt = item.alt;
+          dlbMainImg.classList.remove('is-fading');
+        }, 120);
+      } else {
+        dlbMainImg.src = item.src;
+        dlbMainImg.alt = item.alt;
+      }
+    }
+
+    if (dlbThumbs) {
+      dlbThumbs.innerHTML = list.map((it, i) => `
+        <button type="button" class="dlb-thumb${i === dwinaIdx ? ' active' : ''}" role="tab" aria-selected="${i === dwinaIdx}" data-dlb-idx="${i}">
+          <img src="${it.src}" alt="${it.alt}" loading="lazy" decoding="async">
+          <span>${it.pose}</span>
+        </button>
+      `).join('');
+      dlbThumbs.querySelectorAll('[data-dlb-idx]').forEach((tb) => {
+        tb.addEventListener('click', () => {
+          const next = Number(tb.dataset.dlbIdx);
+          if (next !== dwinaIdx) {
+            dwinaIdx = next;
+            renderDwinaLookbook(true);
+          }
+        });
+      });
+    }
+    syncLightbox();
+  }
+
+  function setDwinaType(nextType) {
+    dwinaType = nextType === '2' ? '2' : '1';
+    dwinaIdx = 0;
+    document.querySelectorAll('[data-med]').forEach((b) => {
+      const isActive = b.dataset.med === dwinaType;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-pressed', String(isActive));
+    });
+    const svgType = el('med-svg-type');
+    if (svgType) svgType.textContent = dwinaType === '1' ? 'ТИП 1' : 'ТИП 2';
+    renderDwinaLookbook(true);
+  }
+
+  function stepDwina(delta) {
+    const list = DWINA_GALLERY[dwinaType];
+    dwinaIdx = (dwinaIdx + delta + list.length) % list.length;
+    renderDwinaLookbook(true);
+  }
+
   document.querySelectorAll('[data-med]').forEach((btn) => {
+    btn.addEventListener('click', () => setDwinaType(btn.dataset.med));
+  });
+
+  if (el('dlb-prev')) el('dlb-prev').addEventListener('click', () => stepDwina(-1));
+  if (el('dlb-next')) el('dlb-next').addEventListener('click', () => stepDwina(1));
+  if (el('dlb-lb-prev')) el('dlb-lb-prev').addEventListener('click', () => stepDwina(-1));
+  if (el('dlb-lb-next')) el('dlb-lb-next').addEventListener('click', () => stepDwina(1));
+
+  function openLightbox() {
+    if (!dlbLightbox) return;
+    dlbLightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    syncLightbox();
+  }
+  function closeLightbox() {
+    if (!dlbLightbox || dlbLightbox.hidden) return;
+    dlbLightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+  if (el('dlb-open-lb')) el('dlb-open-lb').addEventListener('click', openLightbox);
+  document.querySelectorAll('[data-lb-close]').forEach((c) => c.addEventListener('click', closeLightbox));
+  document.addEventListener('keydown', (e) => {
+    if (!dlbLightbox || dlbLightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') stepDwina(-1);
+    if (e.key === 'ArrowRight') stepDwina(1);
+  });
+
+  // Touch swipe support on lookbook stage & lightbox
+  function attachSwipe(targetEl) {
+    if (!targetEl) return;
+    let startX = 0;
+    let startY = 0;
+    targetEl.addEventListener('touchstart', (e) => {
+      if (!e.touches || !e.touches.length) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    targetEl.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        stepDwina(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+  }
+  attachSwipe(el('dwina-lookbook') ? el('dwina-lookbook').querySelector('.dlb-stage') : null);
+  attachSwipe(dlbLightbox);
+
+  // Smart preload of all 5 lookbook photos when section enters viewport
+  let dlbPreloaded = false;
+  function preloadDwina() {
+    if (dlbPreloaded) return;
+    dlbPreloaded = true;
+    Object.values(DWINA_GALLERY).flat().forEach((item) => {
+      const im = new Image();
+      im.src = item.src;
+    });
+  }
+  const dlbRoot = el('dwina-lookbook');
+  if (dlbRoot && 'IntersectionObserver' in window) {
+    const preObs = new IntersectionObserver((entries) => {
+      if (entries.some((en) => en.isIntersecting)) {
+        preloadDwina();
+        preObs.disconnect();
+      }
+    }, { rootMargin: '250px' });
+    preObs.observe(dlbRoot);
+  }
+
+  // Initial lookbook render
+  renderDwinaLookbook(false);
+
+  // One-click Promo Copy (GLUCOSTA)
+  function copyTextSafe(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(txt).catch(() => fallbackCopy(txt));
+    }
+    return fallbackCopy(txt);
+  }
+  function fallbackCopy(txt) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+    return Promise.resolve();
+  }
+  document.querySelectorAll('[data-copy-promo]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-med]').forEach((b) => b.classList.toggle('active', b === btn));
-      const isT1 = btn.dataset.med === '1';
-      const svgType = el('med-svg-type');
-      if (svgType) svgType.textContent = isT1 ? 'ТИП 1' : 'ТИП 2';
+      const code = btn.dataset.copyPromo || 'GLUCOSTA';
+      copyTextSafe(code).then(() => {
+        btn.classList.add('copied');
+        const actEl = btn.querySelector('.dlb-code-act');
+        const offEl = btn.querySelector('.epp-off');
+        if (actEl) {
+          const prev = actEl.textContent;
+          actEl.textContent = 'Скопировано ✓';
+          setTimeout(() => { actEl.textContent = prev; btn.classList.remove('copied'); }, 2200);
+        } else if (offEl) {
+          const prev = offEl.textContent;
+          offEl.textContent = 'Скопировано ✓';
+          setTimeout(() => { offEl.textContent = prev; btn.classList.remove('copied'); }, 2200);
+        }
+      });
     });
   });
 
