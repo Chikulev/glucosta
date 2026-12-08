@@ -521,7 +521,7 @@
     const list = DWINA_GALLERY[dwinaType];
     const item = list[dwinaIdx] || list[0];
     if (dlbLbImg) { dlbLbImg.src = item.src; dlbLbImg.alt = item.alt; }
-    if (dlbLbCap) dlbLbCap.textContent = `ДИАБЕТ · ТИП ${dwinaType} — ${item.pose}`;
+    if (dlbLbCap) dlbLbCap.textContent = `ДИАБЕТ · ТИП ${dwinaType}`;
     if (dlbLbCount) dlbLbCount.textContent = `0${dwinaIdx + 1} / 0${list.length}`;
   }
 
@@ -532,7 +532,6 @@
 
     if (dlbTypeBadge) dlbTypeBadge.textContent = `ДИАБЕТ · ТИП ${dwinaType}`;
     if (dlbCounter) dlbCounter.textContent = `0${dwinaIdx + 1} / 0${list.length}`;
-    if (dlbPoseLabel) dlbPoseLabel.textContent = item.pose;
 
     if (dlbMainImg) {
       if (animate) {
@@ -550,9 +549,8 @@
 
     if (dlbThumbs) {
       dlbThumbs.innerHTML = list.map((it, i) => `
-        <button type="button" class="dlb-thumb${i === dwinaIdx ? ' active' : ''}" role="tab" aria-selected="${i === dwinaIdx}" data-dlb-idx="${i}">
+        <button type="button" class="dlb-thumb${i === dwinaIdx ? ' active' : ''}" role="tab" aria-selected="${i === dwinaIdx}" aria-label="Фото ${i + 1}" data-dlb-idx="${i}">
           <img src="${it.src}" alt="${it.alt}" loading="lazy" decoding="async">
-          <span>${it.pose}</span>
         </button>
       `).join('');
       dlbThumbs.querySelectorAll('[data-dlb-idx]').forEach((tb) => {

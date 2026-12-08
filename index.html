@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://glucosta.ru/assets/og-card.png?v=544">
   <meta name="twitter:card" content="summary_large_image">
   <script src="theme-init.js?v=544"></script>
-  <link rel="stylesheet" href="styles.css?v=545">
+  <link rel="stylesheet" href="styles.css?v=550">
 </head>
 <body>
   <!-- FULL-BLEED PORTAL HEADER -->
@@ -533,6 +533,13 @@
       </div>
 
       <div class="cl-ledger">
+        <div class="cl-row">
+          <span class="cl-ver current">v5.5</span>
+          <div class="cl-body">
+            <strong>Текущее время в мини-окне, прямая поддержка и релиз жетонов Dwina</strong>
+            <p>В подвал мини-окна «Поверх всех окон» добавлены ненавязчивые живые часы (HH:MM) во всех 6 раскладках — удобно сверять время и сразу видно, что окно активно; в поп-апе обновлена плашка поддержки с копированием номера карты и почты в один клик.</p>
+          </div>
+        </div>
         <div class="cl-row cl-minor">
           <span class="cl-ver">v5.4.4</span>
           <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения.</p></div>
@@ -550,7 +557,7 @@
           <div class="cl-body"><p>Устранение недочётов, точечные правки и улучшения (склейка 15-мин эпизодов и импорт вводов).</p></div>
         </div>
         <div class="cl-row">
-          <span class="cl-ver current">v5.4</span>
+          <span class="cl-ver">v5.4</span>
           <div class="cl-body">
             <strong>Многоцветные графики по зонам и предупреждения ⚠️ в прогнозе</strong>
             <p>На всех графиках (мини-окно, поп-ап, отчёт PDF, PNG-снимок и сайт) линия теперь окрашена по реальным зонам каждой точки: зелёная в норме, оранжевая умеренно выше цели, красная ниже цели и выше критического порога; при вводе инсулина/ХЕ прогноз вне коридора подсвечивается знаком <code>⚠️</code>.</p>
@@ -767,7 +774,7 @@
         </div>
       </div>
       <div class="cl-toggle-bar">
-        <button type="button" id="btn-cl-toggle" class="cl-toggle-btn" aria-expanded="false">Показать всю историю обновлений (41 версия) ↓</button>
+        <button type="button" id="btn-cl-toggle" class="cl-toggle-btn" aria-expanded="false">Показать всю историю обновлений (42 версии) ↓</button>
       </div>
     </div>
   </section>
@@ -902,7 +909,6 @@
           <button type="button" class="dlb-nav dlb-next" id="dlb-next" aria-label="Следующий ракурс">›</button>
 
           <div class="dlb-stage-cap">
-            <span class="dlb-cap-pose" id="dlb-pose-label">В полный рост</span>
             <span class="dlb-cap-spec">30 × 65 мм · УФ-смола · Чёрный шнурок</span>
           </div>
         </div>
@@ -918,11 +924,11 @@
 
           <h3>За пределами экрана — защита, которую видно за секунду</h3>
           <p class="dlb-lead">
-            GlucoSta страхует за компьютером, а кулон-жетон Dwina — на улице, в дороге и спорте. Никакой «больничной» эстетики: полупрозрачный корпус под глянцевой УФ-смолой и объёмная «Звезда жизни» смотрятся как современный аксессуар, но при этом мгновенно считываются в экстренной ситуации.
+            GlucoSta страхует за компьютером, а кулон-жетон Dwina — на улице, в дороге и спорте. Носить его поверх одежды не обязательно: он лёгкий, гладкий и комфортно подходит для ношения под одеждой в режиме 24/7 — при этом в экстренной ситуации мгновенно считывается.
           </p>
 
           <div class="dlb-thumbs-wrap">
-            <div class="dlb-thumbs-label">Ракурсы съёмки — нажмите, чтобы переключить</div>
+            <div class="dlb-thumbs-label">Фотографии</div>
             <div class="dlb-thumbs" id="dlb-thumbs" role="tablist" aria-label="Выбор ракурса"></div>
           </div>
 
@@ -953,8 +959,8 @@
     </div>
   </section>
 
-  <!-- BAND 10: SUPPORT & SPONSORS -->
-  <!-- <section id="support" class="band reveal">
+  <!-- BAND 10: SUPPORT & SPONSORS (временно скрыто)
+    <section id="support" class="band reveal">
     <div class="container">
       <div class="support-grid">
         <div class="sup-main">
@@ -977,13 +983,14 @@
         </div>
       </div>
     </div>
-  </section> -->
+  </section>
+  -->
 
   <!-- PORTAL FOOTER -->
   <footer class="portal-footer">
     <div class="pf-inner">
       <div>
-        <strong>GlucoSta.ru</strong> — Глюкоза: Статус и Статистика · <span class="site-ver-tag" style="font-weight:700;opacity:0.78;">v5.4.4</span> · Автор: <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="foot-link">chikulev.ru</a> · <a href="guides.html" class="foot-link">Инструкции</a> · <a href="articles.html" class="foot-link">Статьи</a> · <a href="privacy.html" class="foot-link">Конфиденциальность</a>
+        <strong>GlucoSta.ru</strong> — Глюкоза: Статус и Статистика · <span class="site-ver-tag" style="font-weight:700;opacity:0.78;">v5.5.0</span> · Автор: <a href="https://chikulev.ru" target="_blank" rel="noopener noreferrer" class="foot-link">chikulev.ru</a> · <a href="guides.html" class="foot-link">Инструкции</a> · <a href="articles.html" class="foot-link">Статьи</a> · <a href="privacy.html" class="foot-link">Конфиденциальность</a>
       </div>
       <span>Информационный инструмент · Не является медицинским изделием и не заменяет консультацию врача.</span>
     </div>
@@ -1004,6 +1011,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=545"></script>
+  <script src="app.js?v=550"></script>
 </body>
 </html>
